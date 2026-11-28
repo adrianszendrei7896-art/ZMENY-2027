@@ -75,6 +75,9 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .who div{background:var(--card);border-radius:14px;padding:8px 2px;text-align:center}
 .who div.me{box-shadow:inset 0 0 0 2px var(--mint)}
 .who .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;margin:4px auto;font-size:17px}
+.food{display:flex;align-items:center;gap:12px;margin-top:10px;background:var(--mint);color:var(--mintT);border-radius:14px;padding:10px 14px;min-height:50px;text-decoration:none;font-weight:800;font-size:15px}
+.food small{display:block;font-size:12px;font-weight:600;opacity:.8}
+.food .fi{font-size:22px;line-height:1}
 .who span{display:block;font-size:11px;color:var(--mut);font-weight:600;line-height:1.3}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:12px}
 .stats div{background:var(--card);border-radius:14px;padding:10px 12px}
@@ -166,7 +169,7 @@ after:n=>n?"Potom "+n+" "+pl(n,"deň","dni","dní")+" voľna":"",
 offIn:"Voľno o",offNow:"Dnes",days:n=>n+" "+pl(n,"deň","dni","dní"),nights:m=>"Nočné · "+m,
 vac:"Dovolenka",shut:"Voľno (odstávka)",free:"Voľno",vacS:"dov",
 names:{R:"Ranná",D:"D zmena",N:"Nočná",S:"Sviatok – v práci"},
-tap:"Ťukni na deň a uvidíš, kto vtedy robí.",red:"červené v rozpise",
+tap:"Ťukni na deň a uvidíš, kto vtedy robí.",food:"Objednať jedlo",foodS:"Stravovací systém WEGA – prihlás sa svojím číslom",red:"červené v rozpise",
 st:["zmien","nočných","víkendových","sviatkov","dovolenka"],hol:"sviatok",tv:"Turnusové voľno",tvY:"spolu za rok 2027",tvS:"turnus. voľno",
 remT:"Pripomienky",remP:"Nastav, kedy ti začína a končí zmena a ako dlho vopred ťa má telefón upozorniť. Potom ťukni na tlačidlo a zmeny sa pridajú do kalendára v telefóne aj s pripomienkou.",
 start:"Začiatok",endT:"Koniec",leadL:"Upozorniť vopred",go:"Pridať zmeny do kalendára",
@@ -183,7 +186,7 @@ after:n=>n?"Then "+n+" "+(n===1?"day":"days")+" off":"",
 offIn:"Day off in",offNow:"Today",days:n=>n+" "+(n===1?"day":"days"),nights:m=>"Nights · "+m,
 vac:"Vacation",shut:"Off (shutdown)",free:"Day off",vacS:"vac",
 names:{R:"Morning",D:"D shift",N:"Night",S:"Holiday – working"},
-tap:"Tap a day to see who is working.",red:"red in schedule",
+tap:"Tap a day to see who is working.",food:"Order food",foodS:"WEGA canteen system – log in with your ID number",red:"red in schedule",
 st:["shifts","nights","weekend","holidays","vacation"],hol:"holiday",tv:"Rota days off (TV)",tvY:"total for 2027",tvS:"rota days off",
 remT:"Reminders",remP:"Set when your shift starts and ends and how early your phone should remind you. Then tap the button and your shifts are added to your phone calendar with a reminder.",
 start:"Start",endT:"End",leadL:"Remind me before",go:"Add shifts to calendar",
@@ -200,7 +203,7 @@ after:n=>n?"Потім "+n+" "+pl(n,"вихідний","вихідні","вих�
 offIn:"Вихідний через",offNow:"Сьогодні",days:n=>n+" "+pl(n,"день","дні","днів"),nights:m=>"Нічні · "+m,
 vac:"Відпустка",shut:"Вихідний (простій)",free:"Вихідний",vacS:"відп",
 names:{R:"Ранкова",D:"Зміна D",N:"Нічна",S:"Свято – на роботі"},
-tap:"Торкніться дня, щоб побачити, хто працює.",red:"червоне в графіку",
+tap:"Торкніться дня, щоб побачити, хто працює.",food:"Замовити їжу",foodS:"Система харчування WEGA – увійдіть зі своїм номером",red:"червоне в графіку",
 st:["змін","нічних","у вихідні","свят","відпустка"],hol:"свято",tv:"Турнусні вихідні",tvY:"разом за 2027",tvS:"турн. вихідні",
 remT:"Нагадування",remP:"Вкажіть, коли починається і закінчується зміна та за скільки часу телефон має нагадати. Потім натисніть кнопку – зміни додадуться до календаря телефону з нагадуванням.",
 start:"Початок",endT:"Кінець",leadL:"Нагадати заздалегідь",go:"Додати зміни до календаря",
@@ -295,7 +298,7 @@ function renderDetail(){
   const el=$("detail");
   if(!sel){el.innerHTML=`<p class="note" style="margin:0">${esc(T.tap)}</p>`;return}
   const dt=DT(month,sel),hol=T.H[mOf(month)+"-"+sel];
-  el.innerHTML=`<h3>${T.WDL[dt.getDay()]} ${T.date(sel,mOf(month))}${hol?" · "+esc(hol):""}</h3><div class="who">${[...CREWS].map(c=>{const x=cell(month,sel,c),k=kind(x.c);return `<div class="${c===crew?"me":""}"><span>${T.crew} ${c}</span><div class="ic ${k}">${k==="X"?"–":svg(k)}</div><span>${esc(label(x.c))}${work(x.c)&&x.c!=="S"?"<br>"+tr(x.c):""}</span></div>`}).join("")}</div>`;
+  el.innerHTML=`<h3>${T.WDL[dt.getDay()]} ${T.date(sel,mOf(month))}${hol?" · "+esc(hol):""}</h3><div class="who">${[...CREWS].map(c=>{const x=cell(month,sel,c),k=kind(x.c);return `<div class="${c===crew?"me":""}"><span>${T.crew} ${c}</span><div class="ic ${k}">${k==="X"?"–":svg(k)}</div><span>${esc(label(x.c))}${work(x.c)&&x.c!=="S"?"<br>"+tr(x.c):""}</span></div>`}).join("")}</div>`+(work(cell(month,sel,crew).c)?`<a class="food" href="http://195.168.48.250/stravovanie/index.php?lng=${lang==="en"?"en":"sk"}" target="_blank" rel="noopener"><span class="fi" aria-hidden="true">🍽</span><span>${esc(T.food)} · ${T.date(sel,mOf(month))}<small>${esc(T.foodS)}</small></span></a>`:"");
 }
 function renderStats(){
   const s=[0,0,0,0,0,TVD[month][CREWS.indexOf(crew)]];
