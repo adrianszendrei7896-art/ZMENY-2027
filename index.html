@@ -218,7 +218,7 @@ function renderMonth(){
   }
   $("grid").innerHTML=html;
   $("months").innerHTML=T.MN.map((n,i)=>`<button data-m="${i+1}" aria-current="${i+1===month}">${n.slice(0,3)}</button>`).join("");
-  const cur=$("months").querySelector("[aria-current=true]");if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:"nearest",inline:"center"});
+  const cur=$("months").querySelector("[aria-current=true]");if(cur){const ms=$("months");ms.scrollLeft=cur.offsetLeft-ms.clientWidth/2+cur.offsetWidth/2}
   renderDetail();renderStats();
 }
 function renderDetail(){
