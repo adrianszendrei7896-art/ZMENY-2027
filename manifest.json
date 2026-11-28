@@ -1,1 +1,28 @@
-{"name":"Zmeny 2027","short_name":"Zmeny","start_url":"./","scope":"./","display":"standalone","background_color":"#f4f5f7","theme_color":"#3a347f","lang":"sk","icons":[{"src":"icon-192_1.png","sizes":"192x192","type":"image/png"},{"src":"icon-512_1.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable_1.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{
+  "name": "Rozpis zmien Spilatex",
+  "short_name": "Spilatex zmeny",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1c2433",
+  "theme_color": "#1c2433",
+  "lang": "sk",
+  "icons": [
+    {
+      "src": "icon-192_1.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512_1.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable_1.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
