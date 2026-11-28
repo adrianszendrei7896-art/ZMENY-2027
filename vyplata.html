@@ -60,7 +60,6 @@ details summary::after{content:" ▾";color:var(--mut)}
 <body>
 <div class="wrap">
   <div class="row head" style="justify-content:space-between;gap:12px"><div><small><a class="back" href="./" data-i="back"></a></small><h1 data-i="h1"></h1></div><div class="seg lang" id="lang" role="group" aria-label="Language"><button data-l="sk">SK</button><button data-l="en">EN</button><button data-l="uk">UA</button></div></div>
-  <div class="seg" id="crews"></div>
   <div class="months" id="months"></div>
 
   <div class="hero">
@@ -87,6 +86,8 @@ details summary::after{content:" ▾";color:var(--mut)}
 
   <section class="card">
     <h2 data-i="hH"></h2>
+    <div class="f"><label data-i="crewL" style="display:block;font-size:12px;color:var(--mut);font-weight:700;margin:6px 0 4px"></label></div>
+    <div class="seg" id="crews" role="group" style="margin:0 0 10px"></div>
     <p class="n" id="hnote"></p>
     <div class="fields">
       <div class="f"><label for="h" data-i="l_h"></label><input id="h" inputmode="decimal"></div>
@@ -164,7 +165,7 @@ sk:{title:"Výplata – Spilatex",back:"← Rozpis zmien",h1:"Výplata",gross:"H
 warn1:"<b>Výpočet je len orientačný.</b> Skutočná výplata sa môže líšiť. Záväzná je vždy výplatná páska. Ak ti niečo nesedí, obráť sa na mzdovú účtáreň.",
 warn2:"<b style=\"color:var(--mint)\">Tvoje údaje vidíš len ty.</b> Každý, kto appku používa, vidí iba svoje vlastné údaje. Ukladajú sa len v jeho telefóne a nikto iný k nim nemá prístup, ani kolegovia, ani autor appky.",
 mH:"Tento mesiac zadávaš ty",mP:"Kým nepoznáš sumy, predvyplní sa minulý mesiac.",l_qlp:"QLP (€)",l_odm:"Mesačná odmena (€)",l_ot:"Nadčas (hodiny)",l_otSo:"z toho v sobotu (h)",l_otNe:"z toho v nedeľu (h)",l_obedy:"Obedy (počet)",
-hH:"Hodiny",l_h:"Odpracované (h)",l_hN:"Noc (h)",l_hSo:"Sobota (h)",l_hNe:"Nedeľa (h)",l_hSv:"Sviatok (h)",l_hDov:"Dovolenka (h)",fromSched:"Načítať hodiny z rozpisu zmien",
+hH:"Hodiny",crewL:"Z ktorej zmeny načítať pracovné hodiny",l_h:"Odpracované (h)",l_hN:"Noc (h)",l_hSo:"Sobota (h)",l_hNe:"Nedeľa (h)",l_hSv:"Sviatok (h)",l_hDov:"Dovolenka (h)",fromSched:"Načítať hodiny z rozpisu zmien",
 tH:"Rozpis ako na páske",pH:"Sporenie – 3. pilier",setS:"Nastavenia",setP:"Zadávaš raz. Príplatky sú pre rok",
 l_s_rate:"Hodinovka (€/h)",l_s_hluk:"Hluk (€/h)",l_s_avg:"Priemer z pásky (€/h)",l_s_shift:"Platené h na zmenu",l_y_noc:"Noc (€/h)",l_y_so:"Sobota (€/h)",l_y_ne:"Nedeľa (€/h)",l_y_nczd:"Nezdaniteľná časť (€)",l_s_mas:"Masáže a pod. (€)",l_s_cena:"Zrážka za 1 obed (€)",l_s_bon:"Daňový bonus na deti (€ mesačne)",l_s_dds:"3. pilier – ja (€/mes.)",l_s_ddsF:"3. pilier – firma (€/mes.)",
 privH:"Súkromie",privP:"Údaje sú viditeľné len pre každého zvlášť. Ukladajú sa iba v tomto telefóne a nikam sa neposielajú, takže k nim nikto iný nemá prístup, ani kolegovia, ani autor appky.",
@@ -182,7 +183,7 @@ en:{title:"Pay – Spilatex",back:"← Shift schedule",h1:"Pay",gross:"Gross pay
 warn1:"<b>This is only an estimate.</b> Your actual pay may differ. Your payslip is always what counts. If something doesn't match, ask the payroll office.",
 warn2:"<b style=\"color:var(--mint)\">Only you can see your data.</b> Everyone who uses the app sees only their own data. It is stored only on their phone and nobody else can access it, not coworkers and not the app's author.",
 mH:"You enter this month",mP:"Until you know the amounts, last month's values are filled in.",l_qlp:"QLP (€)",l_odm:"Monthly bonus (€)",l_ot:"Overtime (hours)",l_otSo:"of which Saturday (h)",l_otNe:"of which Sunday (h)",l_obedy:"Lunches (count)",
-hH:"Hours",l_h:"Worked (h)",l_hN:"Night (h)",l_hSo:"Saturday (h)",l_hNe:"Sunday (h)",l_hSv:"Public holiday (h)",l_hDov:"Vacation (h)",fromSched:"Load hours from the shift schedule",
+hH:"Hours",crewL:"Load working hours from shift",l_h:"Worked (h)",l_hN:"Night (h)",l_hSo:"Saturday (h)",l_hNe:"Sunday (h)",l_hSv:"Public holiday (h)",l_hDov:"Vacation (h)",fromSched:"Load hours from the shift schedule",
 tH:"Breakdown like on the payslip",pH:"Savings – 3rd pillar",setS:"Settings",setP:"Enter once. Premiums are for",
 l_s_rate:"Hourly rate (€/h)",l_s_hluk:"Noise allowance (€/h)",l_s_avg:"Average from payslip (€/h)",l_s_shift:"Paid hours per shift",l_y_noc:"Night (€/h)",l_y_so:"Saturday (€/h)",l_y_ne:"Sunday (€/h)",l_y_nczd:"Tax-free allowance (€)",l_s_mas:"Massages etc. (€)",l_s_cena:"Deduction per lunch (€)",l_s_bon:"Child tax bonus (€ per month)",l_s_dds:"3rd pillar – me (€/month)",l_s_ddsF:"3rd pillar – employer (€/month)",
 privH:"Privacy",privP:"Each person's data is visible only to them. It is stored only on this phone and never sent anywhere, so nobody else can access it, not coworkers and not the app's author.",
@@ -200,7 +201,7 @@ uk:{title:"Зарплата – Spilatex",back:"← Графік змін",h1:"�
 warn1:"<b>Розрахунок лише орієнтовний.</b> Фактична зарплата може відрізнятися. Завжди діє розрахунковий листок. Якщо щось не сходиться, зверніться до бухгалтерії.",
 warn2:"<b style=\"color:var(--mint)\">Ваші дані бачите лише ви.</b> Кожен, хто користується застосунком, бачить лише свої дані. Вони зберігаються тільки в його телефоні, і ніхто інший не має до них доступу — ні колеги, ні автор застосунку.",
 mH:"Цього місяця вводите ви",mP:"Поки не знаєте суми, підставляються дані минулого місяця.",l_qlp:"QLP (€)",l_odm:"Місячна премія (€)",l_ot:"Понаднормові (год)",l_otSo:"з них у суботу (год)",l_otNe:"з них у неділю (год)",l_obedy:"Обіди (кількість)",
-hH:"Години",l_h:"Відпрацьовано (год)",l_hN:"Ніч (год)",l_hSo:"Субота (год)",l_hNe:"Неділя (год)",l_hSv:"Свято (год)",l_hDov:"Відпустка (год)",fromSched:"Завантажити години з графіка змін",
+hH:"Години",crewL:"З якої зміни завантажити робочі години",l_h:"Відпрацьовано (год)",l_hN:"Ніч (год)",l_hSo:"Субота (год)",l_hNe:"Неділя (год)",l_hSv:"Свято (год)",l_hDov:"Відпустка (год)",fromSched:"Завантажити години з графіка змін",
 tH:"Розбивка як у розрахунковому листку",pH:"Заощадження – 3-й стовп",setS:"Налаштування",setP:"Вводите один раз. Доплати на рік",
 l_s_rate:"Погодинна ставка (€/год)",l_s_hluk:"Доплата за шум (€/год)",l_s_avg:"Середній заробіток з листка (€/год)",l_s_shift:"Оплачувані год за зміну",l_y_noc:"Ніч (€/год)",l_y_so:"Субота (€/год)",l_y_ne:"Неділя (€/год)",l_y_nczd:"Неоподатковувана сума (€)",l_s_mas:"Масажі тощо (€)",l_s_cena:"Утримання за 1 обід (€)",l_s_bon:"Податковий бонус на дітей (€ на місяць)",l_s_dds:"3-й стовп – я (€/міс.)",l_s_ddsF:"3-й стовп – фірма (€/міс.)",
 privH:"Конфіденційність",privP:"Дані бачить лише кожен сам. Вони зберігаються тільки в цьому телефоні й нікуди не надсилаються, тож ніхто інший не має до них доступу — ні колеги, ні автор застосунку.",
@@ -316,7 +317,7 @@ document.addEventListener("input",e=>{
   else return;
   render();
 });
-$("crews").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;crew=b.dataset.c;store.set("crew",crew);render()});
+$("crews").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;crew=b.dataset.c;store.set("crew",crew);const d=monthData(cur);Object.assign(d,fromSchedule(MONTHS[cur]));saveMonth(d);render()});
 $("months").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=+b.dataset.i;render()});
 $("fromSched").addEventListener("click",()=>{const mo=MONTHS[cur],d=monthData(cur);Object.assign(d,fromSchedule(mo));saveMonth(d);render()});
 function wipeAll(){try{["vy_set","vy_months","vy_pin"].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}
