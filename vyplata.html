@@ -236,6 +236,7 @@ function fromSchedule(mo){
     if("RDN".includes(c)){o.h+=h;if(c==="N")o.hN+=h;if(wd===6)o.hSo+=h;if(wd===0)o.hNe+=h}
     else if(c==="S"){o.h+=h;o.hSv+=h;if(wd===6)o.hSo+=h;if(wd===0)o.hNe+=h}
     else if(c==="d")o.hDov+=h});
+  const fo=store.get("food",[]).filter(k=>k.startsWith(mo.k+"-")).length;if(fo)o.obedy=fo;
   return o;
 }
 function monthData(idx){
