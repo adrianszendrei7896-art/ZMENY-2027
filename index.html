@@ -2,105 +2,114 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zmeny 2027</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#3a347f">
+<meta name="theme-color" content="#0f1222">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Zmeny">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: praktický nástroj z dielne – jasný, rýchly, bez ozdôb
-   IDEA: rozpis zmien na nástenke pri sortimente, ale len pre moju partiu
-   PICTURE: veľká karta "najbližšia zmena" + mesačný kalendár s farebnými zmenami
-   COLOUR+TYPE: R jantárová, D modrá, N tmavá indigo, sviatok žltá; Barlow / Barlow Condensed
-   LAYOUT: hore výber partie, karta, kalendár, detail dňa, súhrn mesiaca */
-:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#101318);--card:light-dark(#fff,#191d24);--ink:light-dark(#15181d,#eef0f3);--mut:light-dark(#646b76,#9aa2ad);--line:light-dark(#e2e5ea,#2a303a);
---R:#f0a31a;--Rt:#3a2600;--D:#2d86d4;--Dt:#fff;--N:#3a347f;--Nt:#fff;--S:#ffd93b;--St:#3a3000;--V:#2f9e6a;--red:#d9342b}
+/* VOICE: moderná appka do vrecka – pokojná, rýchla, čitateľná na prvý pohľad
+   IDEA: ovládací panel stroja – tmavý pás hore so stavom "teraz", pod ním prehľad
+   PICTURE: veľká karta dnešnej zmeny + pás najbližších 7 dní, potom mesačný kalendár
+   COLOUR+TYPE: tmavý atrament #0f1222, R jantár, D modrá, N fialová, sviatok žltá; Manrope
+   LAYOUT: horný tmavý pás (prepínač zmien, karta, 7 dní), pod ním karty na svetlom pozadí */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f5,#0b0d17);--card:light-dark(#ffffff,#161a2b);--ink:light-dark(#121527,#eef0f8);--mut:light-dark(#6b7089,#9097b3);--line:light-dark(#e3e6ef,#262b42);--top:#0f1222;
+--R:#f5a524;--Rt:#2b1a00;--D:#3b82f6;--Dt:#fff;--N:#7c5cff;--Nt:#fff;--S:#ffd43b;--St:#2b2300;--V:#22b07d;--Vt:#fff;--red:#ef4444}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 48px}
-h1{font:700 32px/1.05 "Barlow Condensed",sans-serif;margin:4px 0 12px}
-h2{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:0}
-.crews{display:flex;gap:8px;margin-bottom:14px}
-.crews button,.nav button,.months button{font:600 17px Barlow,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;min-height:44px;cursor:pointer}
-.crews button{flex:1}
-.crews button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--D);outline-offset:2px}
-.hero{border-radius:20px;padding:20px;color:var(--t);background:var(--c);display:grid;gap:4px;margin-bottom:16px;box-shadow:0 8px 24px -14px #0008}
-.hero small{font-size:15px;opacity:.85}
-.hero .big{font:700 clamp(40px,11vw,64px)/1 "Barlow Condensed",sans-serif}
-.hero .sub{font-size:17px;font-weight:600}
-.hero .row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px;font-size:15px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
-.nav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.nav h2{flex:1;text-align:center}
-.nav button{width:48px;font-size:22px}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.wd{font-size:13px;color:var(--mut);text-align:center;font-weight:600}
+.top{background:var(--top);color:#fff;padding:calc(14px + env(safe-area-inset-top)) max(4vw,16px) 22px;border-radius:0 0 28px 28px}
+.in{max-width:760px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.bar h1{flex:1;margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.seg{display:flex;background:#ffffff14;border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:none;color:#c7cbe0;border-radius:999px;min-height:36px;padding:0 12px;font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--top)}
+.crews{margin-bottom:16px}.crews button{flex:1;min-height:42px;font-size:15px}
+.hero{border-radius:22px;padding:20px;background:var(--c);color:var(--t);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:#ffffff26}
+.hero small{display:block;font-size:14px;font-weight:600;opacity:.85}
+.hero .big{font-size:clamp(36px,10vw,54px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:4px 0}
+.hero .sub{font-size:16px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;position:relative;z-index:1}
+.chip{background:#00000022;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.wk{background:#ffffff10;border-radius:14px;padding:8px 0;text-align:center;font-size:12px;color:#c7cbe0}
+.wk b{display:grid;place-items:center;margin:6px auto 0;width:30px;height:30px;border-radius:10px;font-size:14px;color:#fff;background:#ffffff14}
+.wk b.R{background:var(--R);color:var(--Rt)}.wk b.D{background:var(--D)}.wk b.N{background:var(--N)}.wk b.S{background:var(--S);color:var(--St)}.wk b.V{background:var(--V)}
+.main{padding:18px max(4vw,16px) calc(40px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 10px 30px -22px #0b0d1766}
+.nav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.nav h2{flex:1;margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.nav button{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:none;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{font-size:12px;color:var(--mut);text-align:center;font-weight:700;padding-bottom:2px}
 .wd.we{color:var(--red)}
-.day{position:relative;aspect-ratio:1/1.08;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:0;font:inherit}
-.day .n{font-size:13px;line-height:1;opacity:.75}
-.day .s{font:700 clamp(18px,5vw,24px)/1 "Barlow Condensed",sans-serif}
+.day{position:relative;aspect-ratio:1;border-radius:14px;border:0;background:light-dark(#f3f4f8,#1d2236);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;transition:transform .15s}
+.day .n{font-size:11px;line-height:1;opacity:.7;font-weight:600}
+.day .s{font-size:clamp(15px,4.4vw,19px);line-height:1;font-weight:800}
 .day.we .n{color:var(--red);opacity:1}
-.day.R{background:var(--R);color:var(--Rt);border-color:transparent}
-.day.D{background:var(--D);color:var(--Dt);border-color:transparent}
-.day.N{background:var(--N);color:var(--Nt);border-color:transparent}
-.day.S{background:var(--S);color:var(--St);border-color:transparent}
-.day.V{background:var(--V);color:#fff;border-color:transparent}
+.day.R{background:var(--R);color:var(--Rt)}.day.D{background:var(--D);color:var(--Dt)}.day.N{background:var(--N);color:var(--Nt)}.day.S{background:var(--S);color:var(--St)}.day.V{background:var(--V);color:var(--Vt)}
 .day.we:is(.R,.D,.N,.S,.V) .n{color:inherit;text-decoration:underline}
-.day.hol{box-shadow:inset 0 0 0 3px var(--S)}
-.day.red::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 1.5px #fff}
-.day.today{outline:3px solid var(--ink);outline-offset:1px}
-.day.sel{transform:scale(1.06);z-index:1;box-shadow:0 4px 14px -4px #0009}
+.day.hol::before{content:"";position:absolute;left:5px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--S);box-shadow:0 0 0 1.5px #0003}
+.day.red::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 1.5px #fff}
+.day.today{box-shadow:0 0 0 2.5px var(--ink)}
+.day.sel{transform:scale(1.08);z-index:1;box-shadow:0 8px 18px -6px #0008}
 .blank{visibility:hidden}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut);margin-top:12px}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px}
 .detail{margin-top:14px}
-.detail h3{margin:0 0 8px;font:700 20px "Barlow Condensed",sans-serif}
+.detail h3{margin:0 0 10px;font-size:16px;font-weight:800}
 .who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.who div{border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
-.who div.me{border:2px solid var(--ink)}
-.who b{display:block;font:700 22px "Barlow Condensed",sans-serif}
-.who span{font-size:13px;color:var(--mut)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:14px}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.stats b{display:block;font:700 28px/1 "Barlow Condensed",sans-serif}
-.stats span{font-size:14px;color:var(--mut)}
-.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:16px}
-.months button{font-size:15px}
-.months button[aria-current=true]{background:var(--ink);color:var(--bg)}
-details{margin-top:18px}
-summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-.set{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
-.set input{font:16px Barlow,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
-.note{font-size:14px;color:var(--mut);margin-top:10px}
-@media (prefers-reduced-motion:no-preference){.day{transition:transform .15s}}
+.who div{border-radius:14px;padding:10px 4px;text-align:center;background:light-dark(#f3f4f8,#1d2236)}
+.who div.me{box-shadow:inset 0 0 0 2px var(--ink)}
+.who b{display:block;font-size:20px;font-weight:800}
+.who span{font-size:12px;color:var(--mut);line-height:1.3;display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.stats b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.stats span{font-size:13px;color:var(--mut);font-weight:600}
+.months{display:flex;gap:6px;overflow-x:auto;margin-top:14px;padding-bottom:4px;scrollbar-width:none}
+.months button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;font-weight:700}
+.months button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details{margin-top:14px}
+summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.set{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
+.set input{font:16px Manrope,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){.day{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Moje zmeny 2027</h1>
-  <div class="crews" id="crews" role="group" aria-label="Zmena"></div>
+<header class="top"><div class="in">
+  <div class="bar"><h1 id="title"></h1><div class="seg" id="lang" role="group" aria-label="Language"><button data-l="sk">SK</button><button data-l="en">EN</button></div></div>
+  <div class="seg crews" id="crews" role="group"></div>
   <div class="hero" id="hero"></div>
+  <div class="week" id="week"></div>
+</div></header>
+<main class="main"><div class="in">
   <div class="card">
-    <div class="nav"><button id="prev" aria-label="Predchádzajúci mesiac">‹</button><h2 id="mname"></h2><button id="next" aria-label="Ďalší mesiac">›</button></div>
+    <div class="nav"><button id="prev">‹</button><h2 id="mname"></h2><button id="next">›</button></div>
     <div class="grid" id="grid"></div>
     <div class="legend" id="legend"></div>
     <div class="detail" id="detail"></div>
   </div>
   <div class="stats" id="stats"></div>
   <div class="months" id="months"></div>
-  <details>
-    <summary>Nastaviť názvy a časy zmien</summary>
+  <details class="card">
+    <summary id="setsum"></summary>
     <div id="setup"></div>
-    <p class="note">Uloží sa len v tomto prehliadači.</p>
+    <p class="note" id="setnote"></p>
   </details>
-  <p class="note">Prepísané z rozpisu zmien na rok 2027. Červená bodka = v rozpise označené červenou (dovolenkové obdobie). Pri nejasnostiach platí papierový rozpis.</p>
-</div>
+  <p class="note" id="foot"></p>
+</div></main>
 <script>
 {
 const Y=2027;
@@ -117,94 +126,135 @@ const DATA={
 10:["DDDDD..RRRRR.NNNNN..DDDDD..RRRR","..RRRRR.NNNNN..DDDDD..RRRRR.NNN","RR.NNNNN..DDDDD..RRRRR.NNNNN..D","NNN..DDDDD..RRRRR.NNNNN..DDDDD."],
 11:["R.NNNNN..DDDDD..RRRRR.NNNNN..D","NN..DDDDD..RRRRR.NNNNN..DDDDD.","DDDD..RRRRR.NNNNN..DDDDD..RRRR",".RRRRR.NNNNN..DDDDD..RRRRR.NNN"],
 12:["DDDD..RRRRR.NNNNN..DDDRS..R*R*R*R*-",".RRRRR.NNNNN..DDDDD..RRSSSd*N*N*N*N*","R.NNNNN..DDDDD..RRRRR.RSSSN*d*d*D*D*","NN..DDDDD..RRRRR.NNNN-R.SSD*D*D*d*d*"]};
-const HOL={"1-1":"Deň vzniku SR","1-6":"Zjavenie Pána","3-26":"Veľký piatok","3-29":"Veľkonočný pondelok","5-1":"Sviatok práce","5-8":"Deň víťazstva","7-5":"Sv. Cyril a Metod","8-29":"Výročie SNP","9-15":"Sedembolestná P. Mária","11-1":"Sviatok všetkých svätých","12-24":"Štedrý deň","12-25":"1. sviatok vianočný","12-26":"2. sviatok vianočný"};
-const MN=["Január","Február","Marec","Apríl","Máj","Jún","Júl","August","September","Október","November","December"];
-const WD=["Po","Ut","St","Št","Pi","So","Ne"];
-const WDL=["nedeľa","pondelok","utorok","streda","štvrtok","piatok","sobota"];
+const TX={
+sk:{title:"Zmeny 2027",crew:"Zmena",prev:"Predchádzajúci mesiac",next:"Ďalší mesiac",
+MN:["Január","Február","Marec","Apríl","Máj","Jún","Júl","August","September","Október","November","December"],
+WD:["Po","Ut","St","Št","Pi","So","Ne"],WDL:["nedeľa","pondelok","utorok","streda","štvrtok","piatok","sobota"],
+today:"Dnes",next1:"Najbližšie",first:"Prvá zmena v roku 2027",end:"Koniec rozpisu",
+before:y=>"Rozpis platí od 1. 1. 2027",
+off:(d,m,n)=>"Voľno od "+d+". "+m+". · "+n+" "+(n===1?"deň":n<5?"dni":"dní"),
+date:(d,m)=>d+". "+m+".",
+vac:"Dovolenka",shut:"Voľno (odstávka)",free:"Voľno",vacS:"dov",
+names:{R:"Ranná",D:"D – zmena",N:"Nočná",S:"Sviatok – v práci"},
+tap:"Ťukni na deň a uvidíš, kto vtedy robí.",red:"červené",
+st:["zmien","nočných","víkendových","sviatkov v práci","dní dovolenky"],
+hol:"štátny sviatok",dash:"– = voľno / odstávka",
+setsum:"Názvy a časy zmien",setnote:"Uloží sa len v tomto telefóne.",ph:"napr. 6:00–14:00",
+foot:"Prepísané z rozpisu zmien na rok 2027. Červená bodka = v rozpise označené červenou (dovolenkové obdobie). Pri nejasnostiach platí papierový rozpis.",
+H:{"1-1":"Deň vzniku SR","1-6":"Zjavenie Pána","3-26":"Veľký piatok","3-29":"Veľkonočný pondelok","5-1":"Sviatok práce","5-8":"Deň víťazstva","7-5":"Sv. Cyril a Metod","8-29":"Výročie SNP","9-15":"Sedembolestná P. Mária","11-1":"Sviatok všetkých svätých","12-24":"Štedrý deň","12-25":"1. sviatok vianočný","12-26":"2. sviatok vianočný"}},
+en:{title:"Shifts 2027",crew:"Shift",prev:"Previous month",next:"Next month",
+MN:["January","February","March","April","May","June","July","August","September","October","November","December"],
+WD:["Mo","Tu","We","Th","Fr","Sa","Su"],WDL:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+today:"Today",next1:"Next",first:"First shift in 2027",end:"End of schedule",
+before:y=>"Schedule starts on 1 Jan 2027",
+off:(d,m,n)=>"Off from "+d+"/"+m+" · "+n+" "+(n===1?"day":"days"),
+date:(d,m)=>d+"/"+m,
+vac:"Vacation",shut:"Off (shutdown)",free:"Off",vacS:"vac",
+names:{R:"Morning",D:"D shift",N:"Night",S:"Holiday – working"},
+tap:"Tap a day to see who is working.",red:"red",
+st:["shifts","nights","weekend shifts","holidays worked","vacation days"],
+hol:"public holiday",dash:"– = off / shutdown",
+setsum:"Shift names and times",setnote:"Saved only on this phone.",ph:"e.g. 6:00–14:00",
+foot:"Copied from the 2027 shift schedule. Red dot = marked red in the schedule (vacation period). If in doubt, the paper schedule applies.",
+H:{"1-1":"Slovak Republic Day","1-6":"Epiphany","3-26":"Good Friday","3-29":"Easter Monday","5-1":"Labour Day","5-8":"Victory Day","7-5":"Sts Cyril and Methodius","8-29":"Slovak National Uprising","9-15":"Our Lady of Sorrows","11-1":"All Saints' Day","12-24":"Christmas Eve","12-25":"Christmas Day","12-26":"St Stephen's Day"}}};
 const CREWS="ABCD";
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const DEF={R:{n:"Ranná",t:""},D:{n:"D – zmena",t:""},N:{n:"Nočná",t:""},S:{n:"Sviatok – v práci",t:""}};
-let cfg=Object.assign({},DEF,store.get("cfg",{}));
+const nl=(navigator.language||"sk").toLowerCase();
+let lang=store.get("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":"en");
+let T=TX[lang];
+const OLD={R:"Ranná",D:"D – zmena",N:"Nočná",S:"Sviatok – v práci"};
+let cfg={R:{n:"",t:""},D:{n:"",t:""},N:{n:"",t:""},S:{n:"",t:""}};
+const sv=store.get("cfg",{});for(const k in cfg)if(sv[k])cfg[k]={n:sv[k].n===OLD[k]?"":(sv[k].n||""),t:sv[k].t||""};
 let crew=store.get("crew","A");
 const parse=s=>{const o=[];for(const c of s){if(c==="*")o[o.length-1].red=true;else o.push({c,red:false})}return o};
 const P={};for(const m in DATA)P[m]=DATA[m].map(parse);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const $=id=>document.getElementById(id);
 const cell=(m,d,cr)=>P[m][CREWS.indexOf(cr)][d-1];
 const kind=c=>c==="d"?"V":"RDNS".includes(c)?c:"";
-const label=c=>c==="d"?"Dovolenka":c==="-"?"Voľno (odstávka)":c==="."?"Voľno":(cfg[c]||{}).n||c;
-const short=c=>c==="d"?"dov":c==="-"?"–":c==="."?"":c;
+const label=c=>c==="d"?T.vac:c==="-"?T.shut:c==="."?T.free:(cfg[c]&&cfg[c].n)||T.names[c]||c;
+const short=c=>c==="d"?T.vacS:c==="-"?"–":c==="."?"":c;
 const now=new Date();const inY=now.getFullYear()===Y;
-let month=inY?now.getMonth()+1:1, sel=null;
+let month=inY?now.getMonth()+1:1,sel=null;
 const dim=m=>new Date(Y,m,0).getDate();
-
-function renderCrews(){
-  document.getElementById("crews").innerHTML=[...CREWS].map(c=>`<button data-c="${c}" aria-pressed="${c===crew}">Zmena ${c}</button>`).join("");
+function iter(fm,fd,fn){for(let m=fm;m<=12;m++){for(let d=(m===fm?fd:1);d<=dim(m);d++){if(fn(m,d))return}}}
+const sm=inY?now.getMonth()+1:1,sd=inY?now.getDate():1;
+function renderStatic(){
+  document.documentElement.lang=lang;document.title=T.title;
+  $("title").textContent=T.title;
+  for(const b of $("lang").children)b.setAttribute("aria-pressed",b.dataset.l===lang);
+  $("crews").setAttribute("aria-label",T.crew);$("prev").setAttribute("aria-label",T.prev);$("next").setAttribute("aria-label",T.next);
+  $("setsum").textContent=T.setsum;$("setnote").textContent=T.setnote;$("foot").textContent=T.foot;
 }
-function iter(fromM,fromD,fn){for(let m=fromM;m<=12;m++){for(let d=(m===fromM?fromD:1);d<=dim(m);d++){if(fn(m,d))return}}}
+function renderCrews(){$("crews").innerHTML=[...CREWS].map(c=>`<button data-c="${c}" aria-pressed="${c===crew}">${T.crew} ${c}</button>`).join("")}
 function renderHero(){
-  const h=document.getElementById("hero");
-  const sm=inY?now.getMonth()+1:1, sd=inY?now.getDate():1;
-  let todayC=inY?cell(sm,sd,crew).c:null;
+  const h=$("hero");
+  const todayC=inY?cell(sm,sd,crew).c:null;
   let nx=null;iter(sm,inY?sd+1:sd,(m,d)=>{const c=cell(m,d,crew).c;if("RDNS".includes(c)){nx={m,d,c};return true}});
   let off=null;iter(sm,sd,(m,d)=>{const c=cell(m,d,crew).c;if(!"RDNS".includes(c)){let len=0;iter(m,d,(m2,d2)=>{if("RDNS".includes(cell(m2,d2,crew).c))return true;len++});off={m,d,len};return true}});
-  const show=inY&&todayC?{m:sm,d:sd,c:todayC,t:"Dnes"}:nx?{...nx,t:inY?"Najbližšie":"Prvá zmena v roku 2027"}:null;
-  if(!show){h.innerHTML="<div class='big'>Koniec rozpisu</div>";return}
-  const k=kind(show.c)||"X";
-  h.style.setProperty("--c",k==="X"?"var(--card)":`var(--${k==="V"?"V":k})`);
-  h.style.setProperty("--t",k==="X"?"var(--ink)":`var(--${k}t,#fff)`);
-  const dt=new Date(Y,show.m-1,show.d);
-  const time=(cfg[show.c]||{}).t;
-  h.innerHTML=`<small>${esc(show.t)} · Zmena ${crew}</small>
+  const show=inY&&todayC?{m:sm,d:sd,c:todayC,t:T.today}:nx?{...nx,t:inY?T.next1:T.first}:null;
+  if(!show){h.style.setProperty("--c","#ffffff14");h.style.setProperty("--t","#fff");h.innerHTML=`<div class="big">${T.end}</div>`;return}
+  const k=kind(show.c);
+  h.style.setProperty("--c",k?`var(--${k})`:"#ffffff14");
+  h.style.setProperty("--t",k?`var(--${k}t)`:"#fff");
+  const dt=new Date(Y,show.m-1,show.d),time=(cfg[show.c]||{}).t;
+  h.innerHTML=`<small>${esc(show.t)} · ${T.crew} ${crew}</small>
   <div class="big">${esc(label(show.c))}</div>
-  <div class="sub">${WDL[dt.getDay()]} ${show.d}. ${show.m}. ${Y}${time?" · "+esc(time):""}</div>
-  <div class="row">${!inY?"<span>Teraz si v roku "+now.getFullYear()+", rozpis platí od 1. 1. 2027</span>":""}${off?`<span>Najbližšie voľno: od ${off.d}. ${off.m}. · ${off.len} ${off.len===1?"deň":off.len<5?"dni":"dní"}</span>`:""}</div>`;
+  <div class="sub">${T.WDL[dt.getDay()]} ${T.date(show.d,show.m)} ${Y}${time?" · "+esc(time):""}</div>
+  <div class="chips">${!inY?"<span class='chip'>"+esc(T.before())+"</span>":""}${off?"<span class='chip'>"+esc(T.off(off.d,off.m,off.len))+"</span>":""}</div>`;
+}
+function renderWeek(){
+  const out=[];iter(sm,sd,(m,d)=>{const x=cell(m,d,crew),wd=(new Date(Y,m-1,d).getDay()+6)%7;out.push(`<div class="wk">${T.WD[wd]}<b class="${kind(x.c)}">${short(x.c)||d}</b></div>`);return out.length>=7});
+  $("week").innerHTML=out.join("");
 }
 function renderMonth(){
-  document.getElementById("mname").textContent=MN[month-1]+" "+Y;
+  $("mname").textContent=T.MN[month-1]+" "+Y;
   const first=(new Date(Y,month-1,1).getDay()+6)%7;
-  let html=WD.map((w,i)=>`<div class="wd${i>4?" we":""}">${w}</div>`).join("")+"<div class='blank'></div>".repeat(first);
+  let html=T.WD.map((w,i)=>`<div class="wd${i>4?" we":""}">${w}</div>`).join("")+"<div class='blank'></div>".repeat(first);
   for(let d=1;d<=dim(month);d++){
-    const x=cell(month,d,crew),wd=(first+d-1)%7,hol=HOL[month+"-"+d];
-    const cls=["day",kind(x.c),wd>4?"we":"",hol?"hol":"",x.red?"red":"",inY&&month===now.getMonth()+1&&d===now.getDate()?"today":"",sel===d?"sel":""].filter(Boolean).join(" ");
-    html+=`<button class="${cls}" data-d="${d}" aria-label="${d}. ${MN[month-1]}: ${esc(label(x.c))}"><span class="n">${d}</span><span class="s">${short(x.c)}</span></button>`;
+    const x=cell(month,d,crew),wd=(first+d-1)%7,hol=T.H[month+"-"+d];
+    const cls=["day",kind(x.c),wd>4?"we":"",hol?"hol":"",x.red?"red":"",inY&&month===sm&&d===sd?"today":"",sel===d?"sel":""].filter(Boolean).join(" ");
+    html+=`<button class="${cls}" data-d="${d}" aria-label="${T.date(d,month)} ${esc(label(x.c))}"><span class="n">${d}</span><span class="s">${short(x.c)}</span></button>`;
   }
-  document.getElementById("grid").innerHTML=html;
-  document.getElementById("months").innerHTML=MN.map((n,i)=>`<button data-m="${i+1}" aria-current="${i+1===month}">${n.slice(0,3)}</button>`).join("");
+  $("grid").innerHTML=html;
+  $("months").innerHTML=T.MN.map((n,i)=>`<button data-m="${i+1}" aria-current="${i+1===month}">${n.slice(0,3)}</button>`).join("");
+  const cur=$("months").querySelector("[aria-current=true]");if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:"nearest",inline:"center"});
   renderDetail();renderStats();
 }
 function renderDetail(){
-  const el=document.getElementById("detail");
-  if(!sel){el.innerHTML="<p class='note'>Ťukni na deň a uvidíš, kto vtedy robí.</p>";return}
-  const dt=new Date(Y,month-1,sel),hol=HOL[month+"-"+sel];
-  el.innerHTML=`<h3>${WDL[dt.getDay()]} ${sel}. ${month}.${hol?" · "+hol:""}</h3><div class="who">${[...CREWS].map(c=>{const x=cell(month,sel,c);const t=(cfg[x.c]||{}).t;return `<div class="${c===crew?"me":""}"><span>Zmena ${c}</span><b>${short(x.c)||"–"}</b><span>${esc(label(x.c))}${t?"<br>"+esc(t):""}${x.red?"<br>⦁ červené":""}</span></div>`}).join("")}</div>`;
+  const el=$("detail");
+  if(!sel){el.innerHTML=`<p class='note'>${T.tap}</p>`;return}
+  const dt=new Date(Y,month-1,sel),hol=T.H[month+"-"+sel];
+  el.innerHTML=`<h3>${T.WDL[dt.getDay()]} ${T.date(sel,month)}${hol?" · "+hol:""}</h3><div class="who">${[...CREWS].map(c=>{const x=cell(month,sel,c),t=(cfg[x.c]||{}).t;return `<div class="${c===crew?"me":""}"><span>${T.crew} ${c}</span><b>${short(x.c)||"–"}</b><span>${esc(label(x.c))}${t?"<br>"+esc(t):""}${x.red?"<br>● "+T.red:""}</span></div>`}).join("")}</div>`;
 }
 function renderStats(){
-  let s={sm:0,N:0,we:0,S:0,V:0};
+  const s=[0,0,0,0,0];
   for(let d=1;d<=dim(month);d++){const x=cell(month,d,crew),wd=new Date(Y,month-1,d).getDay();
-    if("RDN".includes(x.c))s.sm++;if(x.c==="N")s.N++;if(x.c==="S")s.S++;if(x.c==="d")s.V++;
-    if("RDNS".includes(x.c)&&(wd===0||wd===6))s.we++}
-  const it=[[s.sm,"zmien"],[s.N,"nočných"],[s.we,"víkendových"],[s.S,"sviatkov v práci"],[s.V,"dní dovolenky"]];
-  document.getElementById("stats").innerHTML=it.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+    if("RDN".includes(x.c))s[0]++;if(x.c==="N")s[1]++;if(x.c==="S")s[3]++;if(x.c==="d")s[4]++;
+    if("RDNS".includes(x.c)&&(wd===0||wd===6))s[2]++}
+  $("stats").innerHTML=s.map((v,i)=>`<div><b>${v}</b><span>${T.st[i]}</span></div>`).join("");
 }
 function renderLegend(){
   const L=[["R","var(--R)"],["D","var(--D)"],["N","var(--N)"],["S","var(--S)"],["d","var(--V)"]];
-  document.getElementById("legend").innerHTML=L.map(([c,col])=>`<span><i style="background:${col}"></i>${c==="d"?"dov":c} = ${esc(label(c))}${(cfg[c]||{}).t?" ("+esc(cfg[c].t)+")":""}</span>`).join("")+`<span><i style="box-shadow:inset 0 0 0 3px var(--S)"></i>štátny sviatok</span><span>– = voľno / odstávka</span>`;
+  $("legend").innerHTML=L.map(([c,col])=>`<span><i style="background:${col}"></i>${c==="d"?T.vacS:c} = ${esc(label(c))}${(cfg[c]||{}).t?" ("+esc(cfg[c].t)+")":""}</span>`).join("")+`<span><i style="background:var(--S);border-radius:50%"></i>${T.hol}</span><span>${T.dash}</span>`;
 }
 function renderSetup(){
-  document.getElementById("setup").innerHTML=["R","D","N","S"].map(c=>`<div class="set"><b>${c}</b><input id="n-${c}" value="${esc(cfg[c].n)}" aria-label="Názov ${c}"><input id="t-${c}" value="${esc(cfg[c].t)}" placeholder="napr. 6:00–14:00" aria-label="Čas ${c}"></div>`).join("");
+  $("setup").innerHTML=["R","D","N","S"].map(c=>`<div class="set"><b>${c}</b><input id="n-${c}" value="${esc(cfg[c].n)}" placeholder="${esc(T.names[c])}" aria-label="${c}"><input id="t-${c}" value="${esc(cfg[c].t)}" placeholder="${esc(T.ph)}" aria-label="${c} time"></div>`).join("");
 }
-function all(){renderCrews();renderHero();renderMonth();renderLegend()}
-document.getElementById("crews").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;crew=b.dataset.c;store.set("crew",crew);all()});
-document.getElementById("grid").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;sel=+b.dataset.d;renderMonth()});
-document.getElementById("months").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;month=+b.dataset.m;sel=null;renderMonth()});
-document.getElementById("prev").addEventListener("click",()=>{if(month>1){month--;sel=null;renderMonth()}});
-document.getElementById("next").addEventListener("click",()=>{if(month<12){month++;sel=null;renderMonth()}});
-document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowLeft")document.getElementById("prev").click();if(e.key==="ArrowRight")document.getElementById("next").click()});
-let tx=null;const g=document.getElementById("grid");
+function mine(){renderCrews();renderHero();renderWeek();renderMonth();renderLegend()}
+function all(){renderStatic();mine();renderSetup()}
+$("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;T=TX[lang];store.set("lang",lang);all()});
+$("crews").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;crew=b.dataset.c;store.set("crew",crew);mine()});
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;sel=+b.dataset.d;renderMonth()});
+$("months").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;month=+b.dataset.m;sel=null;renderMonth()});
+$("prev").addEventListener("click",()=>{if(month>1){month--;sel=null;renderMonth()}});
+$("next").addEventListener("click",()=>{if(month<12){month++;sel=null;renderMonth()}});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowLeft")$("prev").click();if(e.key==="ArrowRight")$("next").click()});
+let tx=null;const g=$("grid");
 g.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
-g.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60)document.getElementById(dx<0?"next":"prev").click()});
-document.getElementById("setup").addEventListener("input",e=>{const [k,c]=e.target.id.split("-");cfg[c]={...cfg[c],[k]:e.target.value};store.set("cfg",cfg);renderHero();renderLegend();renderDetail()});
-renderSetup();all();
+g.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60)$(dx<0?"next":"prev").click()});
+$("setup").addEventListener("input",e=>{const [k,c]=e.target.id.split("-");cfg[c]={...cfg[c],[k]:e.target.value};store.set("cfg",cfg);renderHero();renderLegend();renderDetail()});
+all();
 }
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 </script>
