@@ -53,13 +53,13 @@ h1{margin:0;font-size:clamp(26px,7vw,34px);font-weight:800;line-height:1.1;lette
 <script>
 {
 const V=[
- {n:1,src:{sk:"video-cesta-sk.mp4",en:"video-cesta-en.mp4"},dur:"1:12",
+ {n:2,src:{sk:"video-cesta-sk.mp4",en:"video-cesta-en.mp4"},dur:"1:12",
   t:{sk:"Cesta materiálu v prípravni",en:"Material flow in spinning preparation",uk:"Шлях матеріалу в підготовчому цеху"},
   d:{sk:"Od podávacieho pásu cez rozvoľňovač, karde a obe pasáže až po Flyer. Na konci bezpečnosť pri strojoch.",en:"From the feed belt through the opener, card and both drawing passages to the flyer. Ends with machine safety.",uk:"Від подавальної стрічки через розпушувач, кардну машину та обидва пасажі до флаєра. В кінці – безпека біля машин."}},
- {n:2,src:{sk:"video-obsluha-sk.mp4",en:"video-obsluha-en.mp4"},dur:"1:49",
+ {n:3,src:{sk:"video-obsluha-sk.mp4",en:"video-obsluha-en.mp4"},dur:"1:49",
   t:{sk:"Tvoja zmena: rozvoľňovač, karde a 1. pasáž",en:"Your shift: opener, card and passage 1",uk:"Ваша зміна: розпушувач, кардна машина і 1-й пасаж"},
   d:{sk:"Prebratie zmeny, čistenie prieťahu a kief, sito odsávania, nakladanie na pás, koniec zmeny a kontrolný zoznam.",en:"Shift handover, cleaning the drafting zone and brushes, suction screen, loading the belt, end of shift and checklist.",uk:"Прийом зміни, чищення витяжного приладу і щіток, сито відсмоктування, завантаження стрічки, кінець зміни і контрольний список."}},
- {n:3,src:{sk:"video-bale-sk.mp4",en:"video-bale-en.mp4"},dur:"5:37",
+ {n:1,src:{sk:"video-bale-sk.mp4",en:"video-bale-en.mp4"},dur:"5:37",
   t:{sk:"Od balíka po niť – anatómia strojov",en:"From bale to yarn – machine anatomy",uk:"Від тюка до нитки – будова машин"},
   d:{sk:"Podrobná cesta celou výrobou s rezmi strojov: rozvoľňovač, karde TC 15, pasáže s reguláciou, Flyer a ďalej.",en:"A detailed walk through the whole mill with machine cut-aways: opener, TC 15 card, drawing with autoleveller, flyer and beyond.",uk:"Детальний шлях через усе виробництво з розрізами машин: розпушувач, кардна машина TC 15, пасажі з регулюванням, флаєр і далі."}}
 ];
@@ -77,7 +77,7 @@ function render(){
   const T=TX[lang];document.documentElement.lang=lang;
   $("sub").textContent=T.sub;$("ttl").textContent=T.ttl;$("lead").textContent=T.lead;$("note").textContent=T.note;
   for(const b of $("lang").children)b.setAttribute("aria-pressed",b.dataset.l===lang);
-  $("list").innerHTML=V.map(v=>{const vl=vlang(v),poster=v.src[vl].replace(".mp4",".jpg"),langs=Object.keys(v.src);
+  $("list").innerHTML=V.slice().sort((a,b)=>a.n-b.n).map(v=>{const vl=vlang(v),poster=v.src[vl].replace(".mp4",".jpg"),langs=Object.keys(v.src);
     return `<article class="card"><div class="vid"><video controls playsinline preload="none" poster="${poster}" src="${v.src[vl]}"></video><span class="num">${v.n}</span></div>
     <div class="body"><h2>${v.t[lang]}</h2><p>${v.d[lang]}</p>
     <div class="row"><span class="tag m">▶ ${v.dur} ${T.min}</span>${langs.length<2?`<span class="tag">${T.only}</span>`:`<div class="seg vl" role="group" aria-label="${T.vl}">${langs.map(l=>`<button data-v="${v.n}" data-vl="${l}" aria-pressed="${l===vl}">${l.toUpperCase()}</button>`).join("")}</div>`}</div></div></article>`}).join("");
