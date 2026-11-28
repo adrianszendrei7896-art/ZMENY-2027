@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zaškoľovacie videá – Spilatex</title>
+<meta name="theme-color" content="#1c2433">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: pokojná pracovná appka, rovnaká ako Rozpis zmien
+   IDEA: knižnica školení – karty videí ako na tablete pri stroji
+   PICTURE: veľký náhľad videa s číslom a dĺžkou
+   COLOUR+TYPE: #1c2433, mentol #3ee6b8, biela; Manrope
+   LAYOUT: hlavička s jazykom, zoznam kariet, poznámka */
+:root{color-scheme:dark;--bg:#1c2433;--card:#263149;--card2:#222c40;--deep:#151c28;--line:#34425e;--ink:#e8edf5;--mut:#8a97ad;--mint:#3ee6b8;--mintT:#0d2a22}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.head small{display:block;font-size:13px;color:var(--mut);font-weight:700}
+h1{margin:0;font-size:clamp(26px,7vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.lead{color:var(--mut);font-size:15px;margin:6px 0 18px;max-width:60ch}
+.seg{display:flex;background:var(--deep);border-radius:14px;padding:4px;gap:2px}
+.seg button{border:0;background:none;color:var(--mut);border-radius:10px;min-height:36px;padding:0 10px;font-weight:700;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--mint);color:var(--mintT)}
+.card{background:var(--card2);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:16px}
+.vid{position:relative;background:#000;aspect-ratio:16/9}
+.vid video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.num{position:absolute;top:10px;left:10px;background:var(--mint);color:var(--mintT);font-weight:800;border-radius:10px;padding:2px 10px;font-size:14px;pointer-events:none}
+.body{padding:14px 16px 16px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2{margin:0 0 4px;font-size:19px;font-weight:800;line-height:1.25}
+.card p{margin:0 0 10px;color:#b9c3d4;font-size:15px}
+.tag{font-size:12px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:3px 10px}
+.tag.m{color:var(--mint);border-color:#3ee6b855}
+.vl{margin-left:auto}
+.vl button{min-height:34px;padding:0 12px}
+.note{font-size:13px;color:var(--mut);margin:4px 2px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div><small><a id="sub" href="./" style="color:var(--mint);text-decoration:none"></a></small><h1 id="ttl"></h1></div>
+    <div class="seg" id="lang" role="group" aria-label="Language"><button data-l="sk">SK</button><button data-l="en">EN</button><button data-l="uk">UA</button></div>
+  </div>
+  <p class="lead" id="lead"></p>
+  <div id="list"></div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+{
+const V=[
+ {n:1,src:{sk:"video-cesta-sk.mp4",en:"video-cesta-en.mp4"},dur:"1:12",
+  t:{sk:"Cesta materiálu v prípravni",en:"Material flow in spinning preparation",uk:"Шлях матеріалу в підготовчому цеху"},
+  d:{sk:"Od podávacieho pásu cez rozvoľňovač, karde a obe pasáže až po Flyer. Na konci bezpečnosť pri strojoch.",en:"From the feed belt through the opener, card and both drawing passages to the flyer. Ends with machine safety.",uk:"Від подавальної стрічки через розпушувач, кардну машину та обидва пасажі до флаєра. В кінці – безпека біля машин."}},
+ {n:2,src:{sk:"video-obsluha-sk.mp4",en:"video-obsluha-en.mp4"},dur:"1:49",
+  t:{sk:"Tvoja zmena: rozvoľňovač, karde a 1. pasáž",en:"Your shift: opener, card and passage 1",uk:"Ваша зміна: розпушувач, кардна машина і 1-й пасаж"},
+  d:{sk:"Prebratie zmeny, čistenie prieťahu a kief, sito odsávania, nakladanie na pás, koniec zmeny a kontrolný zoznam.",en:"Shift handover, cleaning the drafting zone and brushes, suction screen, loading the belt, end of shift and checklist.",uk:"Прийом зміни, чищення витяжного приладу і щіток, сито відсмоктування, завантаження стрічки, кінець зміни і контрольний список."}},
+ {n:3,src:{sk:"video-bale-sk.mp4",en:"video-bale-en.mp4"},dur:"5:37",
+  t:{sk:"Od balíka po niť – anatómia strojov",en:"From bale to yarn – machine anatomy",uk:"Від тюка до нитки – будова машин"},
+  d:{sk:"Podrobná cesta celou výrobou s rezmi strojov: rozvoľňovač, karde TC 15, pasáže s reguláciou, Flyer a ďalej.",en:"A detailed walk through the whole mill with machine cut-aways: opener, TC 15 card, drawing with autoleveller, flyer and beyond.",uk:"Детальний шлях через усе виробництво з розрізами машин: розпушувач, кардна машина TC 15, пасажі з регулюванням, флаєр і далі."}}
+];
+const TX={
+ sk:{sub:"← Rozpis zmien",ttl:"Zaškoľovacie videá",lead:"Krátke animované videá o práci v prípravni. Pozri si ich pred prvou zmenou alebo keď si chceš niečo pripomenúť.",min:"min",only:"len SK",note:"Videá sú bez zvuku. Pri nejasnostiach platí pracovný návod a pokyny majstra.",vl:"Jazyk videa"},
+ en:{sub:"← Shift schedule",ttl:"Training videos",lead:"Short animated videos about work in spinning preparation. Watch them before your first shift or whenever you need a reminder.",min:"min",only:"Slovak only",note:"The videos have no sound. If in doubt, the work instructions and your foreman's guidance apply.",vl:"Video language"},
+ uk:{sub:"← Графік змін",ttl:"Навчальні відео",lead:"Короткі анімовані відео про роботу в підготовчому цеху. Перегляньте їх перед першою зміною або коли треба щось пригадати.",min:"хв",only:"лише SK",note:"Відео без звуку. Українською мовою відео поки немає, тому показується англійська версія. У разі сумнівів діють робочі інструкції та вказівки майстра.",vl:"Мова відео"}};
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const nl=(navigator.language||"sk").toLowerCase();
+let lang=get("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":nl.startsWith("uk")||nl.startsWith("ru")?"uk":"en");if(!TX[lang])lang="sk";
+const pick={};
+const $=id=>document.getElementById(id);
+function vlang(v){const want=pick[v.n]||(lang==="sk"?"sk":"en");return v.src[want]?want:Object.keys(v.src)[0]}
+function render(){
+  const T=TX[lang];document.documentElement.lang=lang;
+  $("sub").textContent=T.sub;$("ttl").textContent=T.ttl;$("lead").textContent=T.lead;$("note").textContent=T.note;
+  for(const b of $("lang").children)b.setAttribute("aria-pressed",b.dataset.l===lang);
+  $("list").innerHTML=V.map(v=>{const vl=vlang(v),poster=v.src[vl].replace(".mp4",".jpg"),langs=Object.keys(v.src);
+    return `<article class="card"><div class="vid"><video controls playsinline preload="none" poster="${poster}" src="${v.src[vl]}"></video><span class="num">${v.n}</span></div>
+    <div class="body"><h2>${v.t[lang]}</h2><p>${v.d[lang]}</p>
+    <div class="row"><span class="tag m">▶ ${v.dur} ${T.min}</span>${langs.length<2?`<span class="tag">${T.only}</span>`:`<div class="seg vl" role="group" aria-label="${T.vl}">${langs.map(l=>`<button data-v="${v.n}" data-vl="${l}" aria-pressed="${l===vl}">${l.toUpperCase()}</button>`).join("")}</div>`}</div></div></article>`}).join("");
+}
+$("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;set("lang",lang);render()});
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-vl]");if(!b)return;pick[b.dataset.v]=b.dataset.vl;render()});
+render();
+}
+</script>
+</body>
+</html>
