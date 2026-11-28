@@ -3,117 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Zmeny 2027</title>
+<title>Rozpis zmien Spilatex</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f1222">
+<meta name="theme-color" content="#1c2433">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Zmeny">
+<meta name="apple-mobile-web-app-title" content="Rozpis zmien">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: moderná appka do vrecka – pokojná, rýchla, čitateľná na prvý pohľad
-   IDEA: ovládací panel stroja – tmavý pás hore so stavom "teraz", pod ním prehľad
-   PICTURE: veľká karta dnešnej zmeny + pás najbližších 7 dní, potom mesačný kalendár
-   COLOUR+TYPE: tmavý atrament #0f1222, R jantár, D modrá, N fialová, sviatok žltá; Manrope
-   LAYOUT: horný tmavý pás (prepínač zmien, karta, 7 dní), pod ním karty na svetlom pozadí */
-:root{color-scheme:light dark;--bg:light-dark(#eef0f5,#0b0d17);--card:light-dark(#ffffff,#161a2b);--ink:light-dark(#121527,#eef0f8);--mut:light-dark(#6b7089,#9097b3);--line:light-dark(#e3e6ef,#262b42);--top:#0f1222;
---R:#f5a524;--Rt:#2b1a00;--D:#3b82f6;--Dt:#fff;--N:#7c5cff;--Nt:#fff;--S:#ffd43b;--St:#2b2300;--V:#22b07d;--Vt:#fff;--red:#ef4444}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: pokojná pracovná appka, ako graf v TradingView
+   IDEA: obrazovka obchodnej platformy – sivomodrý podklad, mentolová a biela
+   PICTURE: karta dnešnej zmeny s ikonou, dlaždice, kalendár s ikonami
+   COLOUR+TYPE: #1c2433 podklad, mentol #3ee6b8, biela, sivomodrá #3d5478; Manrope
+   LAYOUT: hlavička, prepínač zmien, karta, dlaždice, kalendár, pripomienky, spodná lišta */
+:root{color-scheme:dark;--bg:#1c2433;--card:#263149;--card2:#222c40;--deep:#151c28;--line:#34425e;--ink:#e8edf5;--mut:#8a97ad;--mint:#3ee6b8;--mintT:#0d2a22;--white:#eef2f8;--night:#3d5478;--nightI:#8fb3e8;--red:#ff6b6b}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--D);outline-offset:2px}
-.top{background:var(--top);color:#fff;padding:calc(14px + env(safe-area-inset-top)) max(4vw,16px) 22px;border-radius:0 0 28px 28px}
-.in{max-width:760px;margin:0 auto}
-.bar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.bar h1{flex:1;margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
-.seg{display:flex;background:#ffffff14;border-radius:999px;padding:4px;gap:2px}
-.seg button{border:0;background:none;color:#c7cbe0;border-radius:999px;min-height:36px;padding:0 12px;font-weight:700;font-size:14px}
-.seg button[aria-pressed=true]{background:#fff;color:var(--top)}
-.crews{margin-bottom:16px}.crews button{flex:1;min-height:42px;font-size:14px;padding:0 4px;white-space:nowrap}
-.hero{border-radius:22px;padding:20px;background:var(--c);color:var(--t);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:#ffffff26}
-.hero small{display:block;font-size:14px;font-weight:600;opacity:.85}
-.hero .big{font-size:clamp(36px,10vw,54px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:4px 0}
-.hero .sub{font-size:16px;font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;position:relative;z-index:1}
-.chip{background:#00000022;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
-.wk{background:#ffffff10;border-radius:14px;padding:8px 0;text-align:center;font-size:12px;color:#c7cbe0}
-.wk b{display:grid;place-items:center;margin:6px auto 0;width:30px;height:30px;border-radius:10px;font-size:14px;color:#fff;background:#ffffff14}
-.wk b.R{background:var(--R);color:var(--Rt)}.wk b.D{background:var(--D)}.wk b.N{background:var(--N)}.wk b.S{background:var(--S);color:var(--St)}.wk b.V{background:var(--V)}
-.main{padding:18px max(4vw,16px) calc(40px + env(safe-area-inset-bottom))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 10px 30px -22px #0b0d1766}
-.nav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.nav h2{flex:1;margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
-.nav button{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:none;font-size:20px}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.wd{font-size:12px;color:var(--mut);text-align:center;font-weight:700;padding-bottom:2px}
-.wd.we{color:var(--red)}
-.day{position:relative;aspect-ratio:1;border-radius:14px;border:0;background:light-dark(#f3f4f8,#1d2236);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;transition:transform .15s}
-.day .n{font-size:11px;line-height:1;opacity:.7;font-weight:600}
-.day .s{font-size:clamp(15px,4.4vw,19px);line-height:1;font-weight:800}
-.day.we .n{color:var(--red);opacity:1}
-.day.R{background:var(--R);color:var(--Rt)}.day.D{background:var(--D);color:var(--Dt)}.day.N{background:var(--N);color:var(--Nt)}.day.S{background:var(--S);color:var(--St)}.day.V{background:var(--V);color:var(--Vt)}
-.day.we:is(.R,.D,.N,.S,.V) .n{color:inherit;text-decoration:underline}
-.day.hol::before{content:"";position:absolute;left:5px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--S);box-shadow:0 0 0 1.5px #0003}
-.day.red::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 1.5px #fff}
-.day.today{box-shadow:0 0 0 2.5px var(--ink)}
-.day.sel{transform:scale(1.08);z-index:1;box-shadow:0 8px 18px -6px #0008}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+.row{display:flex;align-items:center;gap:8px}
+.head{justify-content:space-between;margin-bottom:14px}
+.head small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.head h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.seg{display:flex;background:var(--deep);border-radius:14px;padding:4px;gap:2px}
+.seg button{flex:1;border:0;background:none;color:var(--mut);border-radius:10px;min-height:38px;padding:0 10px;font-weight:700;font-size:14px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--mint);color:var(--mintT)}
+.lang button{min-height:34px;padding:0 9px;font-size:13px}
+.crews{margin-bottom:14px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:10px}
+.pill{font-size:12px;font-weight:700;color:var(--mint);border:1px solid #3ee6b855;border-radius:20px;padding:3px 10px}
+.hero .tm{font-size:13px;color:var(--mut);font-weight:600}
+.hero .main{gap:14px;margin-top:12px}
+.big-ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:30px}
+.hero .nm{font-size:clamp(26px,8vw,32px);font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.hero .sub{font-size:14px;color:var(--mut);font-weight:600}
+.R{background:var(--mint);color:var(--mintT)}.D{background:var(--white);color:var(--bg)}.N{background:var(--night);color:var(--ink)}
+.S{background:transparent;color:var(--mint);box-shadow:inset 0 0 0 2px var(--mint)}.V{background:transparent;color:var(--nightI);box-shadow:inset 0 0 0 2px var(--nightI)}
+.X{background:var(--card2);color:#5d6a82}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.tile{background:var(--card2);border-radius:18px;padding:12px 14px}
+.tile .row{font-size:13px;color:var(--mut);font-weight:600;gap:6px}
+.tile b{display:block;font-size:24px;font-weight:800;margin-top:2px}
+.card{background:var(--card2);border-radius:22px;padding:14px;margin-bottom:14px}
+.nav{justify-content:space-between;margin-bottom:10px}
+.nav h2{margin:0;font-size:18px;font-weight:800}
+.nav button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wd{text-align:center;font-size:12px;color:#6f7c94;font-weight:700}
+.wd.we{color:var(--mint)}
+.day{position:relative;aspect-ratio:1;border:0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;transition:transform .15s}
+.day .n{font-size:11px;font-weight:700;opacity:.75;line-height:1}
+.day svg.i{font-size:17px}
+.day .t{font-size:11px;font-weight:800;line-height:1}
+.day.today{outline:2px solid #fff;outline-offset:1px}
+.day.sel{transform:scale(1.1);z-index:1}
+.day.hol::before{content:"";position:absolute;top:4px;left:4px;width:5px;height:5px;border-radius:50%;background:var(--mint)}
+.day.red::after{content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:var(--red)}
 .blank{visibility:hidden}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:14px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px}
-.detail{margin-top:14px}
-.detail h3{margin:0 0 10px;font-size:16px;font-weight:800}
+.legend{flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);font-weight:600;margin-top:12px}
+.legend span{display:flex;align-items:center;gap:5px}
+.detail{margin-top:12px}
+.detail h3{margin:0 0 8px;font-size:15px;font-weight:800}
 .who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.who div{border-radius:14px;padding:10px 4px;text-align:center;background:light-dark(#f3f4f8,#1d2236)}
-.who div.me{box-shadow:inset 0 0 0 2px var(--ink)}
-.who b{display:block;font-size:20px;font-weight:800}
-.who span{font-size:12px;color:var(--mut);line-height:1.3;display:block}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:14px}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
-.stats b{display:block;font-size:26px;font-weight:800;line-height:1.1}
-.stats span{font-size:13px;color:var(--mut);font-weight:600}
-.months{display:flex;gap:6px;overflow-x:auto;margin-top:14px;padding-bottom:4px;scrollbar-width:none}
-.months button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;font-weight:700}
+.who div{background:var(--card);border-radius:14px;padding:8px 2px;text-align:center}
+.who div.me{box-shadow:inset 0 0 0 2px var(--mint)}
+.who .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;margin:4px auto;font-size:17px}
+.who span{display:block;font-size:11px;color:var(--mut);font-weight:600;line-height:1.3}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:12px}
+.stats div{background:var(--card);border-radius:14px;padding:10px 12px}
+.stats b{display:block;font-size:22px;font-weight:800;line-height:1.1}
+.stats span{font-size:12px;color:var(--mut);font-weight:600}
+.months{display:flex;gap:6px;overflow-x:auto;margin-top:12px;scrollbar-width:none}
+.months button{flex:none;border:1px solid var(--line);background:none;border-radius:20px;min-height:36px;padding:0 13px;font-size:13px;font-weight:700;color:var(--mut)}
 .months button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-details{margin-top:14px}
-summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
-.set{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
-.set input{font:16px Manrope,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
-.note{font-size:13px;color:var(--mut);margin:10px 0 0}
-@media (prefers-reduced-motion:reduce){.day{transition:none}}
+.rem h2{margin:0;font-size:18px;font-weight:800}
+.rem p{font-size:13px;color:var(--mut);margin:6px 0 12px}
+.trow{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
+.trow .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px}
+input[type=time],select{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 10px;font-size:16px;color-scheme:dark}
+label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10px 0 4px}
+.go{width:100%;margin-top:14px;min-height:50px;border:0;border-radius:14px;background:var(--mint);color:var(--mintT);font-weight:800;font-size:16px;justify-content:center}
+.ok{font-size:13px;color:var(--mint);font-weight:700;margin-top:8px;min-height:20px}
+.note{font-size:12px;color:var(--mut);margin:8px 2px 0}
+.tab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(528px,calc(100% - 32px));display:flex;justify-content:space-around;background:var(--deep);border:1px solid var(--line);border-radius:20px;padding:6px;z-index:5}
+.tab a{display:grid;place-items:center;width:56px;height:44px;border-radius:14px;color:#5d6a82;font-size:22px}
+.tab a.on{color:var(--mint);background:#3ee6b815}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.day{transition:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in">
-  <div class="bar"><h1 id="title"></h1><div class="seg" id="lang" role="group" aria-label="Language"><button data-l="sk">SK</button><button data-l="en">EN</button></div></div>
+<div class="wrap">
+  <div class="row head" id="top">
+    <div><small id="today"></small><h1 id="title"></h1></div>
+    <div class="seg lang" id="lang" role="group" aria-label="Language"><button data-l="sk">SK</button><button data-l="en">EN</button><button data-l="uk">UA</button></div>
+  </div>
   <div class="seg crews" id="crews" role="group"></div>
   <div class="hero" id="hero"></div>
-  <div class="week" id="week"></div>
-</div></header>
-<main class="main"><div class="in">
-  <div class="card">
-    <div class="nav"><button id="prev">‹</button><h2 id="mname"></h2><button id="next">›</button></div>
+  <div class="tiles" id="tiles"></div>
+  <section class="card" id="cal">
+    <div class="row nav"><button id="prev"></button><h2 id="mname"></h2><button id="next"></button></div>
     <div class="grid" id="grid"></div>
-    <div class="legend" id="legend"></div>
+    <div class="row legend" id="legend"></div>
     <div class="detail" id="detail"></div>
-  </div>
-  <div class="stats" id="stats"></div>
-  <div class="months" id="months"></div>
-  <details class="card">
-    <summary id="setsum"></summary>
-    <div id="setup"></div>
-    <p class="note" id="setnote"></p>
-  </details>
+    <div class="stats" id="stats"></div>
+    <div class="months" id="months"></div>
+  </section>
+  <section class="card rem" id="rem">
+    <div class="row"><span style="font-size:22px;color:var(--mint);display:flex" id="bellic"></span><h2 id="remT"></h2></div>
+    <p id="remP"></p>
+    <div id="times"></div>
+    <label class="l" for="lead" id="leadL"></label>
+    <select id="lead"></select>
+    <button class="go row" id="go"></button>
+    <div class="ok" id="ok" role="status"></div>
+    <p class="note" id="remN"></p>
+  </section>
   <p class="note" id="foot"></p>
-</div></main>
+</div>
+<nav class="tab" aria-label="Menu"><a href="#top" class="on" id="t1"></a><a href="#cal" id="t2"></a><a href="#rem" id="t3"></a></nav>
 <script>
 {
-const Y=2027;
 const DATA={
+0:["NNN..DDDDNN..RRRRRR..DRSSSN.DDD","DDDNN..RRRRRR..DDNNNN.RSSSDNN..",".RRRRRR..DDNNNN..DDDD-R..S-RRRR","R..DDNNNN..DDDDNN..RRRRSS..DDNN"],
 1:["S--RR.NNNNN..DDDDD..RRRRR.NNNNN",".--NNN..DDDDD..RRRRR.NNNNN..DDD","S..DDDDD..RRRRR.NNNNN..DDDDD..R","S--..RRRRR.NNNNN..DDDDD..RRRRR."],
 2:["..DDDDD..RRRRR.NNNNN..DDDDD.","DD..RRRRR.NNNNN..DDDDD..RRRR","RRRR.NNNNN..DDDDD..RRRRR.NNN","NNNNN..DDDDD..RRRRR.NNNNN..D"],
 3:[".RRRRR.NNNNN..DDDDD..RRRRS.-SNN","R.NNNNN..DDDDD..RRRRR.NNN*S-..DD","NN..DDDDD..RRRRR.NNNNN..DSD*D*Sd*.","DDDD..RRRRR.NNNNN..DDDDD..--SRR"],
@@ -126,134 +143,204 @@ const DATA={
 10:["DDDDD..RRRRR.NNNNN..DDDDD..RRRR","..RRRRR.NNNNN..DDDDD..RRRRR.NNN","RR.NNNNN..DDDDD..RRRRR.NNNNN..D","NNN..DDDDD..RRRRR.NNNNN..DDDDD."],
 11:["R.NNNNN..DDDDD..RRRRR.NNNNN..D","NN..DDDDD..RRRRR.NNNNN..DDDDD.","DDDD..RRRRR.NNNNN..DDDDD..RRRR",".RRRRR.NNNNN..DDDDD..RRRRR.NNN"],
 12:["DDDD..RRRRR.NNNNN..DDDRS..R*R*R*R*-",".RRRRR.NNNNN..DDDDD..RRSSSd*N*N*N*N*","R.NNNNN..DDDDD..RRRRR.RSSSN*d*d*D*D*","NN..DDDDD..RRRRR.NNNN-R.SSD*D*D*d*d*"]};
+const IC={
+R:'<path d="M3 19h18M6 19a6 6 0 0 1 12 0M12 5v4M9 7l3-3 3 3M4.9 11.9l1.4 1.4M19.1 11.9l-1.4 1.4"/>',
+D:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+N:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+S:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/>',
+V:'<path d="M3 12a9 9 0 0 1 18 0zM12 12v7a2 2 0 0 0 4 0"/>',
+bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
+cal:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+dash:'<rect x="4" y="4" width="7" height="9" rx="2"/><rect x="13" y="4" width="7" height="5" rx="2"/><rect x="4" y="15" width="7" height="5" rx="2"/><rect x="13" y="11" width="7" height="9" rx="2"/>',
+left:'<path d="M15 6l-6 6 6 6"/>',right:'<path d="M9 6l6 6-6 6"/>',
+dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'};
+const svg=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
+const pl=(n,a,b,c)=>n===1?a:n>=2&&n<=4?b:c;
 const TX={
-sk:{title:"Zmeny 2027",crew:"Zmena",prev:"Predchádzajúci mesiac",next:"Ďalší mesiac",
+sk:{title:"Rozpis zmien Spilatex",crew:"Zmena",prev:"Predchádzajúci mesiac",next:"Ďalší mesiac",
 MN:["Január","Február","Marec","Apríl","Máj","Jún","Júl","August","September","Október","November","December"],
-WD:["Po","Ut","St","Št","Pi","So","Ne"],WDL:["nedeľa","pondelok","utorok","streda","štvrtok","piatok","sobota"],
-today:"Dnes",next1:"Najbližšie",first:"Prvá zmena v roku 2027",end:"Koniec rozpisu",
-before:y=>"Rozpis platí od 1. 1. 2027",
-off:(d,m,n)=>"Voľno od "+d+". "+m+". · "+n+" "+(n===1?"deň":n<5?"dni":"dní"),
-date:(d,m)=>d+". "+m+".",
+WD:["Po","Ut","St","Št","Pi","So","Ne"],WDL:["Nedeľa","Pondelok","Utorok","Streda","Štvrtok","Piatok","Sobota"],
+date:(d,m)=>d+". "+m+".",today:"Dnes",next1:"Najbližšie",first:"Najbližšie",end:"Koniec rozpisu",
+after:n=>n?"Potom "+n+" "+pl(n,"deň","dni","dní")+" voľna":"",
+offIn:"Voľno o",offNow:"Dnes",days:n=>n+" "+pl(n,"deň","dni","dní"),nights:m=>"Nočné · "+m,
 vac:"Dovolenka",shut:"Voľno (odstávka)",free:"Voľno",vacS:"dov",
-names:{R:"Ranná",D:"D – zmena",N:"Nočná",S:"Sviatok – v práci"},
-tap:"Ťukni na deň a uvidíš, kto vtedy robí.",red:"červené",
-st:["zmien","nočných","víkendových","sviatkov v práci","dní dovolenky"],
-hol:"štátny sviatok",dash:"– = voľno / odstávka",
-setsum:"Názvy a časy zmien",setnote:"Uloží sa len v tomto telefóne.",ph:"napr. 6:00–14:00",
-foot:"Prepísané z rozpisu zmien na rok 2027. Červená bodka = v rozpise označené červenou (dovolenkové obdobie). Pri nejasnostiach platí papierový rozpis.",
-H:{"1-1":"Deň vzniku SR","1-6":"Zjavenie Pána","3-26":"Veľký piatok","3-29":"Veľkonočný pondelok","5-1":"Sviatok práce","5-8":"Deň víťazstva","7-5":"Sv. Cyril a Metod","8-29":"Výročie SNP","9-15":"Sedembolestná P. Mária","11-1":"Sviatok všetkých svätých","12-24":"Štedrý deň","12-25":"1. sviatok vianočný","12-26":"2. sviatok vianočný"}},
-en:{title:"Shifts 2027",crew:"Shift",prev:"Previous month",next:"Next month",
+names:{R:"Ranná",D:"D zmena",N:"Nočná",S:"Sviatok – v práci"},
+tap:"Ťukni na deň a uvidíš, kto vtedy robí.",red:"červené v rozpise",
+st:["zmien","nočných","víkendových","sviatkov","dovolenka"],hol:"sviatok",
+remT:"Pripomienky",remP:"Nastav, kedy ti začína a končí zmena a ako dlho vopred ťa má telefón upozorniť. Potom ťukni na tlačidlo a zmeny sa pridajú do kalendára v telefóne aj s pripomienkou.",
+start:"Začiatok",endT:"Koniec",leadL:"Upozorniť vopred",go:"Pridať zmeny do kalendára",
+ok:"Hotovo – otvor stiahnutý súbor a potvrď pridanie do kalendára.",
+remN:"Keď zmeníš čas, ťukni znova. Staré udalosti v kalendári sa prepíšu (v Google kalendári) alebo ich vymaž ručne.",
+lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"Bez pripomienky",
+foot:"Prepísané z papierového rozpisu (december 2026 – december 2027). Pri nejasnostiach platí papierový rozpis.",
+H:{"1-1":"Deň vzniku SR","1-6":"Zjavenie Pána","3-26":"Veľký piatok","3-29":"Veľkonočný pondelok","5-1":"Sviatok práce","5-8":"Deň víťazstva","7-5":"Sv. Cyril a Metod","8-29":"Výročie SNP","9-15":"Sedembolestná P. Mária","11-1":"Všetkých svätých","12-24":"Štedrý deň","12-25":"1. sviatok vianočný","12-26":"2. sviatok vianočný"}},
+en:{title:"Spilatex shift schedule",crew:"Shift",prev:"Previous month",next:"Next month",
 MN:["January","February","March","April","May","June","July","August","September","October","November","December"],
 WD:["Mo","Tu","We","Th","Fr","Sa","Su"],WDL:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-today:"Today",next1:"Next",first:"First shift in 2027",end:"End of schedule",
-before:y=>"Schedule starts on 1 Jan 2027",
-off:(d,m,n)=>"Off from "+d+"/"+m+" · "+n+" "+(n===1?"day":"days"),
-date:(d,m)=>d+"/"+m,
-vac:"Vacation",shut:"Off (shutdown)",free:"Off",vacS:"vac",
+date:(d,m)=>d+"/"+m,today:"Today",next1:"Next",first:"Next",end:"End of schedule",
+after:n=>n?"Then "+n+" "+(n===1?"day":"days")+" off":"",
+offIn:"Day off in",offNow:"Today",days:n=>n+" "+(n===1?"day":"days"),nights:m=>"Nights · "+m,
+vac:"Vacation",shut:"Off (shutdown)",free:"Day off",vacS:"vac",
 names:{R:"Morning",D:"D shift",N:"Night",S:"Holiday – working"},
-tap:"Tap a day to see who is working.",red:"red",
-st:["shifts","nights","weekend shifts","holidays worked","vacation days"],
-hol:"public holiday",dash:"– = off / shutdown",
-setsum:"Shift names and times",setnote:"Saved only on this phone.",ph:"e.g. 6:00–14:00",
-foot:"Copied from the 2027 shift schedule. Red dot = marked red in the schedule (vacation period). If in doubt, the paper schedule applies.",
-H:{"1-1":"Slovak Republic Day","1-6":"Epiphany","3-26":"Good Friday","3-29":"Easter Monday","5-1":"Labour Day","5-8":"Victory Day","7-5":"Sts Cyril and Methodius","8-29":"Slovak National Uprising","9-15":"Our Lady of Sorrows","11-1":"All Saints' Day","12-24":"Christmas Eve","12-25":"Christmas Day","12-26":"St Stephen's Day"}}};
-const CREWS="ABCD";
+tap:"Tap a day to see who is working.",red:"red in schedule",
+st:["shifts","nights","weekend","holidays","vacation"],hol:"holiday",
+remT:"Reminders",remP:"Set when your shift starts and ends and how early your phone should remind you. Then tap the button and your shifts are added to your phone calendar with a reminder.",
+start:"Start",endT:"End",leadL:"Remind me before",go:"Add shifts to calendar",
+ok:"Done – open the downloaded file and confirm adding it to your calendar.",
+remN:"If you change a time, tap again. Old events are replaced (in Google Calendar) or delete them by hand.",
+lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"No reminder",
+foot:"Copied from the paper schedule (December 2026 – December 2027). If in doubt, the paper schedule applies.",
+H:{"1-1":"Slovak Republic Day","1-6":"Epiphany","3-26":"Good Friday","3-29":"Easter Monday","5-1":"Labour Day","5-8":"Victory Day","7-5":"Sts Cyril and Methodius","8-29":"Slovak National Uprising","9-15":"Our Lady of Sorrows","11-1":"All Saints' Day","12-24":"Christmas Eve","12-25":"Christmas Day","12-26":"St Stephen's Day"}},
+uk:{title:"Графік змін Spilatex",crew:"Зміна",prev:"Попередній місяць",next:"Наступний місяць",
+MN:["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"],
+WD:["Пн","Вт","Ср","Чт","Пт","Сб","Нд"],WDL:["Неділя","Понеділок","Вівторок","Середа","Четвер","Пʼятниця","Субота"],
+date:(d,m)=>d+"."+m+".",today:"Сьогодні",next1:"Найближча",first:"Найближча",end:"Кінець графіка",
+after:n=>n?"Потім "+n+" "+pl(n,"вихідний","вихідні","вихідних"):"",
+offIn:"Вихідний через",offNow:"Сьогодні",days:n=>n+" "+pl(n,"день","дні","днів"),nights:m=>"Нічні · "+m,
+vac:"Відпустка",shut:"Вихідний (простій)",free:"Вихідний",vacS:"відп",
+names:{R:"Ранкова",D:"Зміна D",N:"Нічна",S:"Свято – на роботі"},
+tap:"Торкніться дня, щоб побачити, хто працює.",red:"червоне в графіку",
+st:["змін","нічних","у вихідні","свят","відпустка"],hol:"свято",
+remT:"Нагадування",remP:"Вкажіть, коли починається і закінчується зміна та за скільки часу телефон має нагадати. Потім натисніть кнопку – зміни додадуться до календаря телефону з нагадуванням.",
+start:"Початок",endT:"Кінець",leadL:"Нагадати заздалегідь",go:"Додати зміни до календаря",
+ok:"Готово – відкрийте завантажений файл і підтвердьте додавання до календаря.",
+remN:"Якщо змінили час, натисніть ще раз. Старі події замінюються (у Google Календарі) або видаліть їх вручну.",
+lead:m=>m<60?m+" хв":m%60?Math.floor(m/60)+" год "+m%60+" хв":m/60+" год",none:"Без нагадування",
+foot:"Переписано з паперового графіка (грудень 2026 – грудень 2027). У разі сумнівів діє паперовий графік.",
+H:{"1-1":"День Словацької Республіки","1-6":"Богоявлення","3-26":"Страсна пʼятниця","3-29":"Великодній понеділок","5-1":"День праці","5-8":"День перемоги","7-5":"Св. Кирило і Мефодій","8-29":"Річниця СНП","9-15":"Богородиці Семи Скорбот","11-1":"День усіх святих","12-24":"Святвечір","12-25":"Різдво","12-26":"Другий день Різдва"}}};
+const CREWS="ABCD",LEADS=[0,15,30,45,60,90,120,180,240,480,720];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const nl=(navigator.language||"sk").toLowerCase();
-let lang=store.get("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":"en");
+let lang=store.get("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":nl.startsWith("uk")||nl.startsWith("ru")?"uk":"en");
+if(!TX[lang])lang="sk";
 let T=TX[lang];
-const OLD={R:"Ranná",D:"D – zmena",N:"Nočná",S:"Sviatok – v práci"};
-let cfg={R:{n:"",t:""},D:{n:"",t:""},N:{n:"",t:""},S:{n:"",t:""}};
-const sv=store.get("cfg",{});for(const k in cfg)if(sv[k])cfg[k]={n:sv[k].n===OLD[k]?"":(sv[k].n||""),t:sv[k].t||""};
 let crew=store.get("crew","A");
+let times=Object.assign({R:{s:"06:00",e:"14:00"},D:{s:"14:00",e:"22:00"},N:{s:"22:00",e:"06:00"}},store.get("times",{}));
+let lead=store.get("lead",60);
 const parse=s=>{const o=[];for(const c of s){if(c==="*")o[o.length-1].red=true;else o.push({c,red:false})}return o};
 const P={};for(const m in DATA)P[m]=DATA[m].map(parse);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const $=id=>document.getElementById(id);
 const cell=(m,d,cr)=>P[m][CREWS.indexOf(cr)][d-1];
-const kind=c=>c==="d"?"V":"RDNS".includes(c)?c:"";
-const label=c=>c==="d"?T.vac:c==="-"?T.shut:c==="."?T.free:(cfg[c]&&cfg[c].n)||T.names[c]||c;
-const short=c=>c==="d"?T.vacS:c==="-"?"–":c==="."?"":c;
-const now=new Date();const inY=now.getFullYear()===Y;
-let month=inY?now.getMonth()+1:1,sel=null;
-const dim=m=>new Date(Y,m,0).getDate();
-function iter(fm,fd,fn){for(let m=fm;m<=12;m++){for(let d=(m===fm?fd:1);d<=dim(m);d++){if(fn(m,d))return}}}
-const sm=inY?now.getMonth()+1:1,sd=inY?now.getDate():1;
+const work=c=>"RDNS".includes(c);
+const kind=c=>c==="d"?"V":work(c)?c:"X";
+const label=c=>c==="d"?T.vac:c==="-"?T.shut:c==="."?T.free:T.names[c];
+const tr=c=>times[c]?times[c].s+" – "+times[c].e:"";
+const yOf=i=>i===0?2026:2027,mOf=i=>i===0?12:i,LAST=12;
+const now=new Date(),ny=now.getFullYear(),nmo=now.getMonth()+1;
+const nowI=ny===2026&&nmo===12?0:ny===2027?nmo:-1,inY=nowI>=0;
+const sm=inY?nowI:0,sd=inY?now.getDate():1;
+let month=sm,sel=null;
+const dim=i=>new Date(yOf(i),mOf(i),0).getDate();
+const DT=(i,d)=>new Date(yOf(i),mOf(i)-1,d);
+const MNm=i=>T.MN[mOf(i)-1];
+function iter(fm,fd,fn){for(let m=fm;m<=LAST;m++){for(let d=(m===fm?fd:1);d<=dim(m);d++){if(fn(m,d))return}}}
 function renderStatic(){
   document.documentElement.lang=lang;document.title=T.title;
   $("title").textContent=T.title;
+  $("today").textContent=T.WDL[now.getDay()]+" "+T.date(now.getDate(),now.getMonth()+1)+" "+now.getFullYear();
   for(const b of $("lang").children)b.setAttribute("aria-pressed",b.dataset.l===lang);
-  $("crews").setAttribute("aria-label",T.crew);$("prev").setAttribute("aria-label",T.prev);$("next").setAttribute("aria-label",T.next);
-  $("setsum").textContent=T.setsum;$("setnote").textContent=T.setnote;$("foot").textContent=T.foot;
+  $("crews").setAttribute("aria-label",T.crew);
+  $("prev").innerHTML=svg("left");$("next").innerHTML=svg("right");
+  $("prev").setAttribute("aria-label",T.prev);$("next").setAttribute("aria-label",T.next);
+  $("bellic").innerHTML=svg("bell");$("remT").textContent=T.remT;$("remP").textContent=T.remP;
+  $("leadL").textContent=T.leadL;$("go").innerHTML=svg("dl")+"<span>"+esc(T.go)+"</span>";$("remN").textContent=T.remN;$("ok").textContent="";
+  $("lead").innerHTML=LEADS.map(m=>`<option value="${m}"${m===lead?" selected":""}>${m?esc(T.lead(m)):esc(T.none)}</option>`).join("");
+  $("times").innerHTML=["R","D","N"].map(c=>`<div class="trow"><div class="ic ${c}">${svg(c)}</div><label><span class="l" style="margin:0 0 4px;display:block;font-size:12px;color:var(--mut);font-weight:700">${esc(T.names[c])} · ${esc(T.start)}</span><input type="time" id="s-${c}" value="${times[c].s}"></label><label><span style="margin:0 0 4px;display:block;font-size:12px;color:var(--mut);font-weight:700">${esc(T.endT)}</span><input type="time" id="e-${c}" value="${times[c].e}"></label></div>`).join("");
+  $("foot").textContent=T.foot;
+  $("t1").innerHTML=svg("dash");$("t2").innerHTML=svg("cal");$("t3").innerHTML=svg("bell");
+  $("t1").setAttribute("aria-label",T.today);$("t2").setAttribute("aria-label",MNm(month));$("t3").setAttribute("aria-label",T.remT);
 }
 function renderCrews(){$("crews").innerHTML=[...CREWS].map(c=>`<button data-c="${c}" aria-pressed="${c===crew}">${T.crew} ${c}</button>`).join("")}
+function offRun(m,d){let n=0;iter(m,d,(m2,d2)=>{if(work(cell(m2,d2,crew).c))return n>0;n++});return n}
 function renderHero(){
-  const h=$("hero");
+  if(ny>2027){$("hero").innerHTML=`<div class="nm">${esc(T.end)}</div>`;$("tiles").innerHTML="";return}
   const todayC=inY?cell(sm,sd,crew).c:null;
-  let nx=null;iter(sm,inY?sd+1:sd,(m,d)=>{const c=cell(m,d,crew).c;if("RDNS".includes(c)){nx={m,d,c};return true}});
-  let off=null;iter(sm,sd,(m,d)=>{const c=cell(m,d,crew).c;if(!"RDNS".includes(c)){let len=0;iter(m,d,(m2,d2)=>{if("RDNS".includes(cell(m2,d2,crew).c))return true;len++});off={m,d,len};return true}});
-  const show=inY&&todayC?{m:sm,d:sd,c:todayC,t:T.today}:nx?{...nx,t:inY?T.next1:T.first}:null;
-  if(!show){h.style.setProperty("--c","#ffffff14");h.style.setProperty("--t","#fff");h.innerHTML=`<div class="big">${T.end}</div>`;return}
-  const k=kind(show.c);
-  h.style.setProperty("--c",k?`var(--${k})`:"#ffffff14");
-  h.style.setProperty("--t",k?`var(--${k}t)`:"#fff");
-  const dt=new Date(Y,show.m-1,show.d),time=(cfg[show.c]||{}).t;
-  h.innerHTML=`<small>${esc(show.t)} · ${T.crew} ${crew}</small>
-  <div class="big">${esc(label(show.c))}</div>
-  <div class="sub">${T.WDL[dt.getDay()]} ${T.date(show.d,show.m)} ${Y}${time?" · "+esc(time):""}</div>
-  <div class="chips">${!inY?"<span class='chip'>"+esc(T.before())+"</span>":""}${off?"<span class='chip'>"+esc(T.off(off.d,off.m,off.len))+"</span>":""}</div>`;
-}
-function renderWeek(){
-  const out=[];iter(sm,sd,(m,d)=>{const x=cell(m,d,crew),wd=(new Date(Y,m-1,d).getDay()+6)%7;out.push(`<div class="wk">${T.WD[wd]}<b class="${kind(x.c)}">${short(x.c)||d}</b></div>`);return out.length>=7});
-  $("week").innerHTML=out.join("");
+  let show=null;
+  if(inY&&todayC)show={m:sm,d:sd,c:todayC,t:T.today};
+  else iter(sm,sd,(m,d)=>{const c=cell(m,d,crew).c;if(work(c)){show={m,d,c,t:inY?T.next1:T.first};return true}});
+  if(!show){$("hero").innerHTML=`<div class="nm">${T.end}</div>`;return}
+  let nm=show.m,nd=show.d+1;if(nd>dim(nm)){nm++;nd=1}
+  let after=0;if(work(show.c)&&nm<=LAST)after=work(cell(nm,nd,crew).c)?0:offRun(nm,nd);
+  const k=kind(show.c),dt=DT(show.m,show.d);
+  $("hero").innerHTML=`<div class="row" style="justify-content:space-between"><span class="pill">${esc(show.t)}</span><span class="tm">${work(show.c)&&show.c!=="S"?tr(show.c):""}</span></div>
+  <div class="row main"><div class="big-ic ${k}">${svg(k==="X"?"V":k)}</div><div><div class="nm">${esc(label(show.c))}</div><div class="sub">${show.t===T.today?esc(T.after(after)):T.WDL[dt.getDay()]+" "+T.date(show.d,mOf(show.m))+" "+yOf(show.m)}</div></div></div>`;
+  let until=0,found=false;iter(sm,sd,(m,d)=>{if(!work(cell(m,d,crew).c)){found=true;return true}until++});
+  let nights=0;for(let d=1;d<=dim(sm);d++)if(cell(sm,d,crew).c==="N")nights++;
+  $("tiles").innerHTML=`<div class="tile"><div class="row" style="color:var(--mut)"><span style="color:var(--mint);display:flex">${svg("V")}</span>${esc(T.offIn)}</div><b>${found?(until===0?esc(T.offNow):esc(T.days(until))):"–"}</b></div>
+  <div class="tile"><div class="row"><span style="color:var(--nightI);display:flex">${svg("N")}</span>${esc(T.nights(MNm(sm)))}</div><b>${nights}</b></div>`;
 }
 function renderMonth(){
-  $("mname").textContent=T.MN[month-1]+" "+Y;
-  const first=(new Date(Y,month-1,1).getDay()+6)%7;
-  let html=T.WD.map((w,i)=>`<div class="wd${i>4?" we":""}">${w}</div>`).join("")+"<div class='blank'></div>".repeat(first);
+  $("mname").textContent=MNm(month)+" "+yOf(month);
+  const first=(DT(month,1).getDay()+6)%7;
+  let h=T.WD.map((w,i)=>`<div class="wd${i>4?" we":""}">${w}</div>`).join("")+"<div class='blank'></div>".repeat(first);
   for(let d=1;d<=dim(month);d++){
-    const x=cell(month,d,crew),wd=(first+d-1)%7,hol=T.H[month+"-"+d];
-    const cls=["day",kind(x.c),wd>4?"we":"",hol?"hol":"",x.red?"red":"",inY&&month===sm&&d===sd?"today":"",sel===d?"sel":""].filter(Boolean).join(" ");
-    html+=`<button class="${cls}" data-d="${d}" aria-label="${T.date(d,month)} ${esc(label(x.c))}"><span class="n">${d}</span><span class="s">${short(x.c)}</span></button>`;
+    const x=cell(month,d,crew),k=kind(x.c),hol=T.H[mOf(month)+"-"+d];
+    const cls=["day",k,hol?"hol":"",x.red?"red":"",inY&&month===sm&&d===sd?"today":"",sel===d?"sel":""].filter(Boolean).join(" ");
+    const inner=k==="X"?(x.c==="-"?"<span class='t'>–</span>":""):svg(k);
+    h+=`<button class="${cls}" data-d="${d}" aria-label="${T.date(d,mOf(month))} ${esc(label(x.c))}"><span class="n">${d}</span>${inner}</button>`;
   }
-  $("grid").innerHTML=html;
-  $("months").innerHTML=T.MN.map((n,i)=>`<button data-m="${i+1}" aria-current="${i+1===month}">${n.slice(0,3)}</button>`).join("");
+  $("grid").innerHTML=h;
+  $("months").innerHTML=Array.from({length:LAST+1},(_,i)=>`<button data-m="${i}" aria-current="${i===month}">${MNm(i).slice(0,3)}${i===0?" 26":""}</button>`).join("");
   const cur=$("months").querySelector("[aria-current=true]");if(cur){const ms=$("months");ms.scrollLeft=cur.offsetLeft-ms.clientWidth/2+cur.offsetWidth/2}
+  $("t2").setAttribute("aria-label",MNm(month));
   renderDetail();renderStats();
+}
+function renderLegend(){
+  $("legend").innerHTML=["R","D","N","S","V"].map(k=>`<span><span class="${k}" style="width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:12px">${svg(k)}</span>${esc(k==="V"?T.vac:T.names[k])}</span>`).join("")+`<span><span style="width:6px;height:6px;border-radius:50%;background:var(--mint)"></span>${esc(T.hol)}</span><span><span style="width:6px;height:6px;border-radius:50%;background:var(--red)"></span>${esc(T.red)}</span>`;
 }
 function renderDetail(){
   const el=$("detail");
-  if(!sel){el.innerHTML=`<p class='note'>${T.tap}</p>`;return}
-  const dt=new Date(Y,month-1,sel),hol=T.H[month+"-"+sel];
-  el.innerHTML=`<h3>${T.WDL[dt.getDay()]} ${T.date(sel,month)}${hol?" · "+hol:""}</h3><div class="who">${[...CREWS].map(c=>{const x=cell(month,sel,c),t=(cfg[x.c]||{}).t;return `<div class="${c===crew?"me":""}"><span>${T.crew} ${c}</span><b>${short(x.c)||"–"}</b><span>${esc(label(x.c))}${t?"<br>"+esc(t):""}${x.red?"<br>● "+T.red:""}</span></div>`}).join("")}</div>`;
+  if(!sel){el.innerHTML=`<p class="note" style="margin:0">${esc(T.tap)}</p>`;return}
+  const dt=DT(month,sel),hol=T.H[mOf(month)+"-"+sel];
+  el.innerHTML=`<h3>${T.WDL[dt.getDay()]} ${T.date(sel,mOf(month))}${hol?" · "+esc(hol):""}</h3><div class="who">${[...CREWS].map(c=>{const x=cell(month,sel,c),k=kind(x.c);return `<div class="${c===crew?"me":""}"><span>${T.crew} ${c}</span><div class="ic ${k}">${k==="X"?"–":svg(k)}</div><span>${esc(label(x.c))}${work(x.c)&&x.c!=="S"?"<br>"+tr(x.c):""}</span></div>`}).join("")}</div>`;
 }
 function renderStats(){
   const s=[0,0,0,0,0];
-  for(let d=1;d<=dim(month);d++){const x=cell(month,d,crew),wd=new Date(Y,month-1,d).getDay();
+  for(let d=1;d<=dim(month);d++){const x=cell(month,d,crew),wd=DT(month,d).getDay();
     if("RDN".includes(x.c))s[0]++;if(x.c==="N")s[1]++;if(x.c==="S")s[3]++;if(x.c==="d")s[4]++;
-    if("RDNS".includes(x.c)&&(wd===0||wd===6))s[2]++}
-  $("stats").innerHTML=s.map((v,i)=>`<div><b>${v}</b><span>${T.st[i]}</span></div>`).join("");
+    if(work(x.c)&&(wd===0||wd===6))s[2]++}
+  $("stats").innerHTML=s.map((v,i)=>`<div><b>${v}</b><span>${esc(T.st[i])}</span></div>`).join("");
 }
-function renderLegend(){
-  const L=[["R","var(--R)"],["D","var(--D)"],["N","var(--N)"],["S","var(--S)"],["d","var(--V)"]];
-  $("legend").innerHTML=L.map(([c,col])=>`<span><i style="background:${col}"></i>${c==="d"?T.vacS:c} = ${esc(label(c))}${(cfg[c]||{}).t?" ("+esc(cfg[c].t)+")":""}</span>`).join("")+`<span><i style="background:var(--S);border-radius:50%"></i>${T.hol}</span><span>${T.dash}</span>`;
+const p2=n=>String(n).padStart(2,"0");
+function makeICS(){
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Rozpis zmien Spilatex//SK","CALSCALE:GREGORIAN","X-WR-CALNAME:"+T.title+" "+crew];
+  const stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+  for(let m=0;m<=LAST;m++)for(let d=1;d<=dim(m);d++){
+    const c=cell(m,d,crew).c;if(!work(c))continue;
+    const uid="spilatex-"+crew+"-"+yOf(m)+"-"+mOf(m)+"-"+d+"@github.io";
+    L.push("BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+stamp,"SUMMARY:"+label(c)+" ("+T.crew+" "+crew+")");
+    if(c==="S"){const e=DT(m,d+1);L.push("DTSTART;VALUE=DATE:"+yOf(m)+p2(mOf(m))+p2(d),"DTEND;VALUE=DATE:"+e.getFullYear()+p2(e.getMonth()+1)+p2(e.getDate()),"TRANSP:TRANSPARENT")}
+    else{
+      const [sh,smin]=times[c].s.split(":").map(Number),[eh,emin]=times[c].e.split(":").map(Number);
+      const st=new Date(yOf(m),mOf(m)-1,d,sh,smin),en=new Date(yOf(m),mOf(m)-1,d,eh,emin);if(en<=st)en.setDate(en.getDate()+1);
+      const f=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())+"T"+p2(x.getHours())+p2(x.getMinutes())+"00";
+      L.push("DTSTART:"+f(st),"DTEND:"+f(en));
+      if(lead>0)L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+label(c),"TRIGGER:-PT"+lead+"M","END:VALARM");
+    }
+    L.push("END:VEVENT");
+  }
+  L.push("END:VCALENDAR");return L.join(String.fromCharCode(13,10))+String.fromCharCode(13,10);
 }
-function renderSetup(){
-  $("setup").innerHTML=["R","D","N","S"].map(c=>`<div class="set"><b>${c}</b><input id="n-${c}" value="${esc(cfg[c].n)}" placeholder="${esc(T.names[c])}" aria-label="${c}"><input id="t-${c}" value="${esc(cfg[c].t)}" placeholder="${esc(T.ph)}" aria-label="${c} time"></div>`).join("");
-}
-function mine(){renderCrews();renderHero();renderWeek();renderMonth();renderLegend()}
-function all(){renderStatic();mine();renderSetup()}
+function mine(){renderCrews();renderHero();renderMonth()}
+function all(){renderStatic();mine();renderLegend()}
 $("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;T=TX[lang];store.set("lang",lang);all()});
 $("crews").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;crew=b.dataset.c;store.set("crew",crew);mine()});
 $("grid").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;sel=+b.dataset.d;renderMonth()});
 $("months").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;month=+b.dataset.m;sel=null;renderMonth()});
-$("prev").addEventListener("click",()=>{if(month>1){month--;sel=null;renderMonth()}});
-$("next").addEventListener("click",()=>{if(month<12){month++;sel=null;renderMonth()}});
-document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowLeft")$("prev").click();if(e.key==="ArrowRight")$("next").click()});
+$("prev").addEventListener("click",()=>{if(month>0){month--;sel=null;renderMonth()}});
+$("next").addEventListener("click",()=>{if(month<LAST){month++;sel=null;renderMonth()}});
 let tx=null;const g=$("grid");
 g.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
 g.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60)$(dx<0?"next":"prev").click()});
-$("setup").addEventListener("input",e=>{const [k,c]=e.target.id.split("-");cfg[c]={...cfg[c],[k]:e.target.value};store.set("cfg",cfg);renderHero();renderLegend();renderDetail()});
+$("times").addEventListener("change",e=>{const [k,c]=e.target.id.split("-");if(!e.target.value)return;times[c]={...times[c],[k==="s"?"s":"e"]:e.target.value};store.set("times",times);renderHero();renderDetail()});
+$("lead").addEventListener("change",e=>{lead=+e.target.value;store.set("lead",lead)});
+$("go").addEventListener("click",()=>{
+  const txt=makeICS(),name="rozpis-zmien-"+crew+".ics";
+  try{const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(txt);a.download=name;document.body.appendChild(a);a.click();a.remove();$("ok").textContent=T.ok}catch(err){$("ok").textContent="–"}
+});
+const tabs=[["t1","top"],["t2","cal"],["t3","rem"]];
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){for(const [t,s] of tabs)$(t).classList.toggle("on",s===en.target.id)}},{rootMargin:"-40% 0px -55% 0px"});for(const [,s] of tabs)io.observe($(s))}
 all();
 }
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
