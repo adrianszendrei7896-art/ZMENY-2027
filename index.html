@@ -347,5 +347,31 @@ all();
 }
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 </script>
+<div id="payTip" role="dialog" aria-live="polite" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));width:min(528px,calc(100% - 32px));background:var(--card);border:1px solid #3ee6b855;border-radius:18px;padding:12px 14px;z-index:6;box-shadow:0 10px 30px #0008;gap:12px;align-items:center">
+<div style="width:40px;height:40px;border-radius:12px;background:var(--mint);color:var(--mintT);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none" aria-hidden="true">€</div>
+<div style="flex:1"><b id="ptT" style="display:block;font-size:14px"></b><span id="ptP" style="font-size:12px;color:var(--mut);font-weight:600"></span></div>
+<a id="ptGo" href="vyplata.html" style="background:var(--mint);color:var(--mintT);font-weight:800;font-size:13px;border-radius:12px;padding:10px 12px;text-decoration:none;white-space:nowrap"></a>
+<button id="ptX" style="border:0;background:none;color:var(--mut);font-size:20px;width:32px;height:44px;flex:none">×</button>
+</div>
+<script>
+{
+const L={sk:["Vieš si vyrátať výplatu?","Pozri si, koľko ti príde budúci mesiac.","Pozrieť","Zavrieť"],
+en:["Want to know your next pay?","See roughly what you will get next month.","Open","Close"],
+uk:["Хочете знати наступну зарплату?","Подивіться, скільки приблизно отримаєте.","Відкрити","Закрити"]};
+const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const DAY=864e5,now=Date.now(),last=g("payTipLast",0),used=g("payTipUsed",false);
+const gap=(used?21:5)*DAY;
+if(now-last>gap){
+  setTimeout(()=>{
+    const nl=(navigator.language||"sk").toLowerCase(),t=L[g("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":nl.startsWith("uk")||nl.startsWith("ru")?"uk":"en")]||L.sk,el=document.getElementById("payTip");
+    document.getElementById("ptT").textContent=t[0];document.getElementById("ptP").textContent=t[1];
+    document.getElementById("ptGo").textContent=t[2];document.getElementById("ptX").setAttribute("aria-label",t[3]);
+    el.style.display="flex";s("payTipLast",now);
+  },2500);
+}
+document.getElementById("ptX").addEventListener("click",()=>{document.getElementById("payTip").style.display="none"});
+document.getElementById("ptGo").addEventListener("click",()=>{s("payTipUsed",true)});
+}
+</script>
 </body>
 </html>
