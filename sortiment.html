@@ -40,20 +40,11 @@ h1{margin:0;font-size:24px;font-weight:800;line-height:1.15}
   <p class="lead" id="lead"></p>
 
   <section class="card">
-    <h2 data-i="c1"></h2><p class="n" data-i="c1n"></p>
-    <div class="fields">
-      <div class="f"><label for="j_v" data-i="val"></label><input id="j_v" inputmode="decimal" value="5"></div>
-      <div class="f"><label for="j_u" data-i="unit"></label><select id="j_u"><option value="ktex">ktex</option><option value="tex">tex</option><option value="Nm">Nm</option><option value="Ne">Ne</option><option value="den">den</option></select></div>
-    </div>
-    <div class="res" id="r1"></div>
-  </section>
-
-  <section class="card">
     <h2 data-i="c2"></h2><p class="n" data-i="c2n"></p>
     <div class="fields">
       <div class="f"><label for="d_n" data-i="dn"></label><input id="d_n" inputmode="numeric" value="6"></div>
-      <div class="f"><label for="d_in" data-i="din"></label><input id="d_in" inputmode="decimal" value="5"></div>
-      <div class="f"><label for="d_out" data-i="dout"></label><input id="d_out" inputmode="decimal" value="5"></div>
+      <div class="f"><label for="d_in" data-i="din"></label><input id="d_in" inputmode="decimal" value="0.2"></div>
+      <div class="f"><label for="d_out" data-i="dout"></label><input id="d_out" inputmode="decimal" value="0.2"></div>
       <div class="f"><label for="d_d" data-i="dd"></label><input id="d_d" inputmode="decimal" placeholder="–"></div>
     </div>
     <div class="res" id="r2"></div>
@@ -64,7 +55,7 @@ h1{margin:0;font-size:24px;font-weight:800;line-height:1.15}
     <div class="fields">
       <div class="f"><label for="w_g" data-i="wg"></label><input id="w_g" inputmode="decimal" value="25.4"></div>
       <div class="f"><label for="w_m" data-i="wm"></label><input id="w_m" inputmode="decimal" value="5"></div>
-      <div class="f"><label for="w_t" data-i="wt"></label><input id="w_t" inputmode="decimal" value="5"></div>
+      <div class="f"><label for="w_t" data-i="wt"></label><input id="w_t" inputmode="decimal" value="0.2"></div>
       <div class="f"><label for="w_tol" data-i="wtol"></label><input id="w_tol" inputmode="decimal" value="2"></div>
     </div>
     <div class="res" id="r3"></div>
@@ -84,7 +75,7 @@ h1{margin:0;font-size:24px;font-weight:800;line-height:1.15}
     <h2 data-i="c5"></h2><p class="n" data-i="c5n"></p>
     <div class="fields">
       <div class="f"><label for="v_s" data-i="vs"></label><input id="v_s" inputmode="decimal" value="400"></div>
-      <div class="f"><label for="v_t" data-i="vt"></label><input id="v_t" inputmode="decimal" value="5"></div>
+      <div class="f"><label for="v_t" data-i="vt"></label><input id="v_t" inputmode="decimal" value="0.2"></div>
       <div class="f"><label for="v_e" data-i="ve"></label><input id="v_e" inputmode="decimal" value="85"></div>
       <div class="f"><label for="v_h" data-i="vh"></label><input id="v_h" inputmode="decimal" value="7.5"></div>
     </div>
@@ -97,65 +88,61 @@ h1{margin:0;font-size:24px;font-weight:800;line-height:1.15}
 const TX={
 sk:{back:"← Spilatex",ttl:"Pre zoraďovačov",lead:"Rýchle výpočty na sortimente. Hodnoty sú orientačné – platí technologický predpis a pokyn majstra.",
 c1:"Prevodník jemnosti",c1n:"Zadaj jemnosť v jednej jednotke a uvidíš ostatné.",val:"Hodnota",unit:"Jednotka",
-c2:"Prieťah",c2n:"Prieťah = zdvojenie × vstupná jemnosť ÷ výstupná jemnosť. Ak zadáš prieťah, vypočíta sa výstup.",dn:"Zdvojenie (počet konví)",din:"Vstupný prameň (ktex)",dout:"Požadovaný výstup (ktex)",dd:"Nastavený prieťah (voliteľné)",need:"Potrebný prieťah",outD:"Výstup pri zadanom prieťahu",
-c3:"Hmotnosť prameňa (navažovanie)",c3n:"Odváž vzorku a porovnaj s cieľom. g/m = ktex.",wg:"Hmotnosť vzorky (g)",wm:"Dĺžka vzorky (m)",wt:"Cieľová jemnosť (ktex)",wtol:"Tolerancia (± %)",meas:"Nameraná jemnosť",dev:"Odchýlka od cieľa",inTol:"V tolerancii",outTol:"Mimo tolerancie – skontroluj",
+c2:"Prieťah",c2n:"Prieťah = zdvojenie × výstupné Nm ÷ vstupné Nm. Ak zadáš prieťah, vypočíta sa výstup.",dn:"Zdvojenie (počet konví)",din:"Vstupný prameň (Nm)",dout:"Požadovaný výstup (Nm)",dd:"Nastavený prieťah (voliteľné)",need:"Potrebný prieťah",outD:"Výstup pri zadanom prieťahu",
+c3:"Hmotnosť prameňa (navažovanie)",c3n:"Odváž vzorku a porovnaj s cieľom. Nm = metre ÷ gramy.",wg:"Hmotnosť vzorky (g)",wm:"Dĺžka vzorky (m)",wt:"Cieľová jemnosť (Nm)",wtol:"Tolerancia (± %)",meas:"Nameraná jemnosť",dev:"Odchýlka od cieľa",inTol:"V tolerancii",outTol:"Mimo tolerancie – skontroluj",
 c4:"Odpad na partiu",c4n:"Najviac povolený odpad na partiu podľa percenta.",op:"Partia (kg)",opct:"Povolený odpad (%)",oa:"Skutočný odpad (kg, voliteľné)",max:"Max. odpad",act:"Skutočný odpad",okW:"V poriadku",overW:"Prekročené",
-c5:"Produkcia stroja",c5n:"kg za hodinu a za zmenu podľa rýchlosti a jemnosti.",vs:"Rýchlosť (m/min)",vt:"Jemnosť (ktex)",ve:"Účinnosť (%)",vh:"Hodín na zmenu",kgh:"kg / hod",kgs:"kg / zmenu",
+c5:"Produkcia stroja",c5n:"kg za hodinu a za zmenu podľa rýchlosti a jemnosti.",vs:"Rýchlosť (m/min)",vt:"Jemnosť (Nm)",ve:"Účinnosť (%)",vh:"Hodín na zmenu",kgh:"kg / hod",kgs:"kg / zmenu",
 foot:"Výpočty bežia len v tvojom telefóne. Pri nejasnostiach sa riaď technologickým predpisom."},
 en:{back:"← Spilatex",ttl:"For setters",lead:"Quick calculations for spinning preparation. Values are indicative – the technical specification and the foreman's instructions apply.",
 c1:"Count converter",c1n:"Enter the count in one unit and see the others.",val:"Value",unit:"Unit",
-c2:"Draft",c2n:"Draft = doubling × input count ÷ output count. If you enter a draft, the output is calculated.",dn:"Doubling (number of cans)",din:"Input sliver (ktex)",dout:"Required output (ktex)",dd:"Set draft (optional)",need:"Required draft",outD:"Output at set draft",
-c3:"Sliver weight (wrapping)",c3n:"Weigh a sample and compare with the target. g/m = ktex.",wg:"Sample weight (g)",wm:"Sample length (m)",wt:"Target count (ktex)",wtol:"Tolerance (± %)",meas:"Measured count",dev:"Deviation from target",inTol:"Within tolerance",outTol:"Out of tolerance – check",
+c2:"Draft",c2n:"Draft = doubling × output Nm ÷ input Nm. If you enter a draft, the output is calculated.",dn:"Doubling (number of cans)",din:"Input sliver (Nm)",dout:"Required output (Nm)",dd:"Set draft (optional)",need:"Required draft",outD:"Output at set draft",
+c3:"Sliver weight (wrapping)",c3n:"Weigh a sample and compare with the target. Nm = metres ÷ grams.",wg:"Sample weight (g)",wm:"Sample length (m)",wt:"Target count (Nm)",wtol:"Tolerance (± %)",meas:"Measured count",dev:"Deviation from target",inTol:"Within tolerance",outTol:"Out of tolerance – check",
 c4:"Waste per lot",c4n:"Maximum allowed waste per lot by percentage.",op:"Lot (kg)",opct:"Allowed waste (%)",oa:"Actual waste (kg, optional)",max:"Max. waste",act:"Actual waste",okW:"OK",overW:"Exceeded",
-c5:"Machine production",c5n:"kg per hour and per shift from speed and count.",vs:"Speed (m/min)",vt:"Count (ktex)",ve:"Efficiency (%)",vh:"Hours per shift",kgh:"kg / h",kgs:"kg / shift",
+c5:"Machine production",c5n:"kg per hour and per shift from speed and count.",vs:"Speed (m/min)",vt:"Count (Nm)",ve:"Efficiency (%)",vh:"Hours per shift",kgh:"kg / h",kgs:"kg / shift",
 foot:"Calculations run only on your phone. If in doubt, follow the technical specification."},
 uk:{back:"← Spilatex",ttl:"Для наладчиків",lead:"Швидкі розрахунки для підготовчого цеху. Значення орієнтовні – діє технологічний регламент і вказівки майстра.",
 c1:"Перетворювач лінійної густини",c1n:"Введіть значення в одній одиниці й побачите інші.",val:"Значення",unit:"Одиниця",
-c2:"Витягування",c2n:"Витягування = складання × вхідна густина ÷ вихідна густина. Якщо введете витягування, розрахується вихід.",dn:"Складання (кількість тазів)",din:"Вхідна стрічка (ktex)",dout:"Потрібний вихід (ktex)",dd:"Встановлене витягування (необов'язково)",need:"Потрібне витягування",outD:"Вихід при встановленому витягуванні",
-c3:"Маса стрічки (зважування)",c3n:"Зважте зразок і порівняйте з ціллю. г/м = ktex.",wg:"Маса зразка (г)",wm:"Довжина зразка (м)",wt:"Цільова густина (ktex)",wtol:"Допуск (± %)",meas:"Виміряна густина",dev:"Відхилення від цілі",inTol:"У межах допуску",outTol:"Поза допуском – перевірте",
+c2:"Витягування",c2n:"Витягування = складання × вихідний Nm ÷ вхідний Nm. Якщо введете витягування, розрахується вихід.",dn:"Складання (кількість тазів)",din:"Вхідна стрічка (Nm)",dout:"Потрібний вихід (Nm)",dd:"Встановлене витягування (необов'язково)",need:"Потрібне витягування",outD:"Вихід при встановленому витягуванні",
+c3:"Маса стрічки (зважування)",c3n:"Зважте зразок і порівняйте з ціллю. Nm = метри ÷ грами.",wg:"Маса зразка (г)",wm:"Довжина зразка (м)",wt:"Цільовий номер (Nm)",wtol:"Допуск (± %)",meas:"Виміряна густина",dev:"Відхилення від цілі",inTol:"У межах допуску",outTol:"Поза допуском – перевірте",
 c4:"Відходи на партію",c4n:"Максимально допустимі відходи на партію за відсотком.",op:"Партія (кг)",opct:"Допустимі відходи (%)",oa:"Фактичні відходи (кг, необов'язково)",max:"Макс. відходи",act:"Фактичні відходи",okW:"У нормі",overW:"Перевищено",
-c5:"Продуктивність машини",c5n:"кг за годину й за зміну за швидкістю та густиною.",vs:"Швидкість (м/хв)",vt:"Густина (ktex)",ve:"Ефективність (%)",vh:"Годин на зміну",kgh:"кг / год",kgs:"кг / зміну",
+c5:"Продуктивність машини",c5n:"кг за годину й за зміну за швидкістю та густиною.",vs:"Швидкість (м/хв)",vt:"Номер (Nm)",ve:"Ефективність (%)",vh:"Годин на зміну",kgh:"кг / год",kgs:"кг / зміну",
 foot:"Розрахунки виконуються лише у вашому телефоні. У разі сумнівів дотримуйтеся регламенту."},
 fil:{back:"← Spilatex",ttl:"Para sa mga setter",lead:"Mabilis na kalkulasyon para sa spinning preparation. Tantiya lang ang mga halaga – ang technical specification at utos ng foreman ang masusunod.",
 c1:"Converter ng yarn count",c1n:"Ilagay ang count sa isang unit at makikita ang iba.",val:"Halaga",unit:"Unit",
-c2:"Draft",c2n:"Draft = doubling × input count ÷ output count. Kung ilalagay mo ang draft, kakalkulahin ang output.",dn:"Doubling (bilang ng can)",din:"Input na sliver (ktex)",dout:"Kailangang output (ktex)",dd:"Naka-set na draft (opsyonal)",need:"Kailangang draft",outD:"Output sa naka-set na draft",
-c3:"Bigat ng sliver (pagtitimbang)",c3n:"Timbangin ang sample at ikumpara sa target. g/m = ktex.",wg:"Bigat ng sample (g)",wm:"Haba ng sample (m)",wt:"Target na count (ktex)",wtol:"Tolerance (± %)",meas:"Nasukat na count",dev:"Paglihis sa target",inTol:"Pasok sa tolerance",outTol:"Labas sa tolerance – suriin",
+c2:"Draft",c2n:"Draft = doubling × output Nm ÷ input Nm. Kung ilalagay mo ang draft, kakalkulahin ang output.",dn:"Doubling (bilang ng can)",din:"Input na sliver (Nm)",dout:"Kailangang output (Nm)",dd:"Naka-set na draft (opsyonal)",need:"Kailangang draft",outD:"Output sa naka-set na draft",
+c3:"Bigat ng sliver (pagtitimbang)",c3n:"Timbangin ang sample at ikumpara sa target. Nm = metro ÷ gramo.",wg:"Bigat ng sample (g)",wm:"Haba ng sample (m)",wt:"Target na count (Nm)",wtol:"Tolerance (± %)",meas:"Nasukat na count",dev:"Paglihis sa target",inTol:"Pasok sa tolerance",outTol:"Labas sa tolerance – suriin",
 c4:"Waste kada lot",c4n:"Pinakamataas na pinapayagang waste kada lot ayon sa porsiyento.",op:"Lot (kg)",opct:"Pinapayagang waste (%)",oa:"Aktuwal na waste (kg, opsyonal)",max:"Max. waste",act:"Aktuwal na waste",okW:"OK",overW:"Lumampas",
-c5:"Produksiyon ng makina",c5n:"kg kada oras at kada shift batay sa bilis at count.",vs:"Bilis (m/min)",vt:"Count (ktex)",ve:"Efficiency (%)",vh:"Oras kada shift",kgh:"kg / oras",kgs:"kg / shift",
+c5:"Produksiyon ng makina",c5n:"kg kada oras at kada shift batay sa bilis at count.",vs:"Bilis (m/min)",vt:"Count (Nm)",ve:"Efficiency (%)",vh:"Oras kada shift",kgh:"kg / oras",kgs:"kg / shift",
 foot:"Sa telepono mo lang tumatakbo ang mga kalkulasyon. Kung may duda, sundin ang technical specification."}};
 const $=id=>document.getElementById(id);
 const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const nl=(navigator.language||"sk").toLowerCase();
 let lang=g("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":nl.startsWith("uk")||nl.startsWith("ru")?"uk":nl.startsWith("fil")||nl.startsWith("tl")?"fil":"en");if(!TX[lang])lang="sk";
 let T=TX[lang];
-const IDS=["j_v","j_u","d_n","d_in","d_out","d_d","w_g","w_m","w_t","w_tol","o_p","o_pct","o_a","v_s","v_t","v_e","v_h"];
-const saved=g("sort_vals",{});for(const id of IDS)if(saved[id]!=null)$(id).value=saved[id];
+const IDS=["d_n","d_in","d_out","d_d","w_g","w_m","w_t","w_tol","o_p","o_pct","o_a","v_s","v_t","v_e","v_h"];
+const saved=g("sort_vals2",{});for(const id of IDS)if(saved[id]!=null)$(id).value=saved[id];
 const num=id=>{const v=parseFloat(String($(id).value).replace(",","."));return isFinite(v)?v:NaN};
 const fmt=(x,d=2)=>isFinite(x)?x.toLocaleString(lang==="en"||lang==="fil"?"en-GB":"sk-SK",{maximumFractionDigits:d,minimumFractionDigits:0}):"–";
 const box=(l,v,c="")=>`<div>${l}<b class="${c}">${v}</b></div>`;
 function calc(){
-  // 1 count converter -> tex
-  const v=num("j_v"),u=$("j_u").value;let tex=NaN;
-  if(v>0){tex=u==="ktex"?v*1000:u==="tex"?v:u==="Nm"?1000/v:u==="Ne"?590.54/v:v/9}
-  $("r1").innerHTML=box("ktex",fmt(tex/1000,4))+box("tex",fmt(tex,2))+box("Nm",fmt(1000/tex,3))+box("Ne",fmt(590.54/tex,3))+box("den",fmt(tex*9,1));
   // 2 draft
   const n=num("d_n"),ti=num("d_in"),to=num("d_out"),dd=num("d_d");
-  let h=box(T.need,n>0&&ti>0&&to>0?fmt(n*ti/to,2):"–");
-  if(dd>0&&n>0&&ti>0)h+=box(T.outD,fmt(n*ti/dd,3)+" ktex");
+  let h=box(T.need,n>0&&ti>0&&to>0?fmt(n*to/ti,2):"–");
+  if(dd>0&&n>0&&ti>0)h+=box(T.outD,fmt(ti*dd/n,3)+" Nm");
   $("r2").innerHTML=h;$("r2").className="res"+(dd>0?"":" one");
   // 3 sliver weight
   const wg=num("w_g"),wm=num("w_m"),wt=num("w_t"),tol=num("w_tol");
-  const meas=wg>0&&wm>0?wg/wm:NaN,dev=meas>0&&wt>0?(meas/wt-1)*100:NaN,ok=isFinite(dev)&&tol>=0?Math.abs(dev)<=tol:null;
-  $("r3").innerHTML=box(T.meas,fmt(meas,3)+" ktex")+box(T.dev,isFinite(dev)?(dev>0?"+":"")+fmt(dev,1)+" %":"–",ok===null?"":ok?"ok":"bad")+(ok===null?"":`<div style="grid-column:1/-1" class="${ok?"ok":"bad"}"><b style="font-size:15px" class="${ok?"ok":"bad"}">${ok?"✓ "+T.inTol:"⚠ "+T.outTol}</b></div>`);
+  const meas=wg>0&&wm>0?wm/wg:NaN,dev=meas>0&&wt>0?(meas/wt-1)*100:NaN,ok=isFinite(dev)&&tol>=0?Math.abs(dev)<=tol:null;
+  $("r3").innerHTML=box(T.meas,fmt(meas,3)+" Nm")+box(T.dev,isFinite(dev)?(dev>0?"+":"")+fmt(dev,1)+" %":"–",ok===null?"":ok?"ok":"bad")+(ok===null?"":`<div style="grid-column:1/-1" class="${ok?"ok":"bad"}"><b style="font-size:15px" class="${ok?"ok":"bad"}">${ok?"✓ "+T.inTol:"⚠ "+T.outTol}</b></div>`);
   // 4 waste
   const op=num("o_p"),pct=num("o_pct"),oa=num("o_a"),mx=op>0&&pct>=0?op*pct/100:NaN;
   let w=box(T.max,fmt(mx,1)+" kg");
   if(oa>=0&&op>0){const ap=oa/op*100,good=oa<=mx;w+=box(T.act,fmt(ap,2)+" % · "+(good?T.okW:T.overW),good?"ok":"bad")}
   $("r4").innerHTML=w;$("r4").className="res"+(oa>=0&&op>0?"":" one");
   // 5 production
-  const vs=num("v_s"),vt=num("v_t"),ve=num("v_e"),vh=num("v_h"),kgh=vs>0&&vt>0&&ve>0?vs*vt*60/1000*ve/100:NaN;
+  const vs=num("v_s"),vt=num("v_t"),ve=num("v_e"),vh=num("v_h"),kgh=vs>0&&vt>0&&ve>0?vs*60/vt/1000*ve/100:NaN;
   $("r5").innerHTML=box(T.kgh,fmt(kgh,1))+box(T.kgs,fmt(kgh*(vh>0?vh:7.5),0));
-  const o={};for(const id of IDS)o[id]=$(id).value;s("sort_vals",o);
+  const o={};for(const id of IDS)o[id]=$(id).value;s("sort_vals2",o);
 }
 function applyLang(){T=TX[lang];document.documentElement.lang=lang;
   $("back").textContent=T.back;$("ttl").textContent=T.ttl;$("lead").textContent=T.lead;$("foot").textContent=T.foot;document.title=T.ttl+" – Spilatex";
