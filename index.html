@@ -474,30 +474,31 @@ if(!store.get("introDone",false)&&localStorage.getItem("crew")===null)openIntro(
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 </script>
 <div id="payTip" role="dialog" aria-live="polite" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));width:min(528px,calc(100% - 32px));background:var(--card);border:1px solid #3ee6b855;border-radius:18px;padding:12px 14px;z-index:6;box-shadow:0 10px 30px #0008;gap:12px;align-items:center">
-<div style="width:40px;height:40px;border-radius:12px;background:var(--mint);color:var(--mintT);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none" aria-hidden="true">€</div>
+<div style="width:40px;height:40px;border-radius:12px;background:var(--mint);color:var(--mintT);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none" aria-hidden="true" id="ptI">€</div>
 <div style="flex:1"><b id="ptT" style="display:block;font-size:14px"></b><span id="ptP" style="font-size:12px;color:var(--mut);font-weight:600"></span></div>
 <a id="ptGo" href="vyplata.html" style="background:var(--mint);color:var(--mintT);font-weight:800;font-size:13px;border-radius:12px;padding:10px 12px;text-decoration:none;white-space:nowrap"></a>
 <button id="ptX" style="border:0;background:none;color:var(--mut);font-size:20px;width:32px;height:44px;flex:none">×</button>
 </div>
 <script>
 {
-const L={sk:["Vieš si vyrátať výplatu?","Pozri si, koľko ti príde budúci mesiac.","Pozrieť","Zavrieť"],
-en:["Want to know your next pay?","See roughly what you will get next month.","Open","Close"],
-uk:["Хочете знати наступну зарплату?","Подивіться, скільки приблизно отримаєте.","Відкрити","Закрити"],
-fil:["Gusto mo bang malaman ang susunod mong sahod?","Tingnan kung magkano ang matatanggap mo sa susunod na buwan.","Buksan","Isara"]};
+const TIPS={sk:[["🍽","Nezabudni si objednať obed","Objednávka do 20:00 deň vopred, na víkend už vo štvrtok. Ťukni na svoju zmenu v kalendári.","Kalendár","#cal"],["€","Vieš si vyrátať výplatu?","Pozri si, koľko ti príde budúci mesiac.","Pozrieť","vyplata.html"],["🔔","Pridaj si zmeny do kalendára","Telefón ťa upozorní pred každou zmenou aj na objednanie obeda.","Nastaviť","#rem"],["🏖","Sleduj si dovolenku","Ťukni na deň v kalendári → 🏖 Dovolenka a uvidíš, koľko dní ti zostáva.","Dovolenka","#vacS"],["⏱","Zapisuj si nadčasy","V detaile dňa pridáš nadčas a Výplata ho sama započíta.","Kalendár","#cal"],["❓","Vyskúšaj kvíz","Over si, čo vieš o práci v prípravni, a získaj certifikát.","Kvíz","videa.html#kviz"],["▶","Pozri si zaškoľovacie videá","Cesta materiálu od balíka po niť – aj pre nových kolegov.","Videá","videa.html"]],
+en:[["🍽","Don't forget to order lunch","Order by 20:00 the day before; for the weekend already on Thursday. Tap your shift in the calendar.","Calendar","#cal"],["€","Want to know your next pay?","See roughly what you will get next month.","Open","vyplata.html"],["🔔","Add your shifts to your calendar","Your phone will remind you before every shift and to order lunch.","Set up","#rem"],["🏖","Track your vacation","Tap a day in the calendar → 🏖 Vacation to see how many days you have left.","Vacation","#vacS"],["⏱","Log your overtime","Add overtime in the day detail and Pay will count it for you.","Calendar","#cal"],["❓","Try the quiz","Test what you know about spinning preparation and get a certificate.","Quiz","videa.html#kviz"],["▶","Watch the training videos","The path of the material from bale to yarn – great for new colleagues too.","Videos","videa.html"]],
+uk:[["🍽","Не забудьте замовити обід","Замовлення до 20:00 напередодні, на вихідні – вже в четвер. Торкніться своєї зміни в календарі.","Календар","#cal"],["€","Хочете знати наступну зарплату?","Подивіться, скільки приблизно отримаєте.","Відкрити","vyplata.html"],["🔔","Додайте зміни в календар","Телефон нагадає перед кожною зміною і про замовлення обіду.","Налаштувати","#rem"],["🏖","Слідкуйте за відпусткою","Торкніться дня в календарі → 🏖 Відпустка, щоб бачити залишок днів.","Відпустка","#vacS"],["⏱","Записуйте понаднормові","Додайте понаднормові в деталях дня – Зарплата врахує їх сама.","Календар","#cal"],["❓","Спробуйте тест","Перевірте знання про підготовчий цех і отримайте сертифікат.","Тест","videa.html#kviz"],["▶","Перегляньте навчальні відео","Шлях матеріалу від тюка до нитки – і для нових колег.","Відео","videa.html"]],
+fil:[["🍽","Huwag kalimutang mag-order ng tanghalian","Mag-order bago mag-20:00 sa araw bago; para sa weekend, sa Huwebes pa lang. I-tap ang shift mo sa kalendaryo.","Kalendaryo","#cal"],["€","Gusto mo bang malaman ang susunod mong sahod?","Tingnan kung magkano ang matatanggap mo sa susunod na buwan.","Buksan","vyplata.html"],["🔔","Idagdag ang mga shift sa kalendaryo","Paaalalahanan ka ng telepono bago ang bawat shift at para mag-order ng tanghalian.","I-set up","#rem"],["🏖","Bantayan ang bakasyon mo","I-tap ang araw sa kalendaryo → 🏖 Bakasyon para makita ang natitirang araw.","Bakasyon","#vacS"],["⏱","Itala ang overtime","Idagdag ang overtime sa detalye ng araw at bibilangin ito ng Sahod.","Kalendaryo","#cal"],["❓","Subukan ang quiz","Subukan ang kaalaman mo sa spinning preparation at makakuha ng sertipiko.","Quiz","videa.html#kviz"],["▶","Panoorin ang mga training video","Ang daan ng materyal mula bale hanggang sinulid – para rin sa mga bagong kasama.","Mga video","videa.html"]]};
+const CL={sk:"Zavrieť",en:"Close",uk:"Закрити",fil:"Isara"};
 const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const DAY=864e5,now=Date.now(),last=g("payTipLast",0),used=g("payTipUsed",false);
-const gap=(used?21:5)*DAY;
-if(now-last>gap){
+const DAY=864e5,now=Date.now(),last=g("tipLast",g("payTipLast",0));
+const $e=id=>document.getElementById(id);
+if(g("introDone",false)&&now-last>2*DAY){
   setTimeout(()=>{
-    const nl=(navigator.language||"sk").toLowerCase(),t=L[g("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":nl.startsWith("uk")||nl.startsWith("ru")?"uk":nl.startsWith("fil")||nl.startsWith("tl")?"fil":"en")]||L.sk,el=document.getElementById("payTip");
-    document.getElementById("ptT").textContent=t[0];document.getElementById("ptP").textContent=t[1];
-    document.getElementById("ptGo").textContent=t[2];document.getElementById("ptX").setAttribute("aria-label",t[3]);
-    el.style.display="flex";s("payTipLast",now);
+    if($e("intro")&&$e("intro").style.display==="block")return;
+    const nl=(navigator.language||"sk").toLowerCase(),L=g("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":nl.startsWith("uk")||nl.startsWith("ru")?"uk":nl.startsWith("fil")||nl.startsWith("tl")?"fil":"en"),A=TIPS[L]||TIPS.sk,i=g("tipIdx",0)%A.length,t=A[i];
+    $e("ptI").textContent=t[0];$e("ptT").textContent=t[1];$e("ptP").textContent=t[2];$e("ptGo").textContent=t[3];$e("ptGo").setAttribute("href",t[4]);$e("ptX").setAttribute("aria-label",CL[L]||CL.sk);
+    $e("payTip").style.display="flex";s("tipLast",now);s("tipIdx",i+1);
   },2500);
 }
-document.getElementById("ptX").addEventListener("click",()=>{document.getElementById("payTip").style.display="none"});
-document.getElementById("ptGo").addEventListener("click",()=>{s("payTipUsed",true)});
+$e("ptX").addEventListener("click",()=>{$e("payTip").style.display="none"});
+$e("ptGo").addEventListener("click",()=>{$e("payTip").style.display="none"});
 }
 </script>
 </body>
