@@ -1,5 +1,5 @@
-const C="zmeny-v5";
-const FILES=["./","./index.html","./vyplata.html","./sortiment.html","./manifest.json","./icon-192_1.png","./icon-512_1.png","./apple-touch-icon.png"];
+const C="zmeny-v6";
+const FILES=["./","./index.html","./vyplata.html","./manifest.json","./icon-192_1.png","./icon-512_1.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{
