@@ -153,7 +153,7 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
   <section class="card" id="vacS"></section>
   <section class="card rem" id="rem">
     <div class="row"><span style="font-size:22px;color:var(--mint);display:flex" id="bellic"></span><h2 id="remT"></h2></div>
-    <p id="remP"></p>
+    <p id="remC" style="margin:4px 0 8px;font-weight:700;color:var(--mint);font-size:14px"></p><p id="remP"></p>
     <div id="times"></div>
     <label class="opt"><input type="checkbox" id="oFood"><span id="oFoodL"></span></label>
     <button class="go row" id="go"></button>
@@ -420,7 +420,9 @@ function makeICS(){
       ev("spilatex-food-"+crew+"-"+key+"@github.io",st,15,T.remFood+" "+(wk?T.remWk+" ":"")+days.map(x=>T.date(x.getDate(),x.getMonth()+1)).join(", "))}}
   L.push("END:VCALENDAR");return L.join(String.fromCharCode(13,10))+String.fromCharCode(13,10);
 }
-function mine(){renderCrews();renderHero();renderMonth();renderVac()}
+function mine(){renderCrews();renderHero();renderMonth();renderVac();renderRemC()}
+const RC={sk:c=>`Pre tvoju zmenu ${c}: telefón ťa upozorní len na tvoje ranné, D a nočné podľa rozpisu zmeny ${c}.`,en:c=>`For your crew ${c}: your phone reminds you only of your own morning, D and night shifts from crew ${c}'s schedule.`,uk:c=>`Для твоєї зміни ${c}: телефон нагадає лише про твої ранкові, денні та нічні зміни за графіком зміни ${c}.`,fil:c=>`Para sa crew ${c}: ipapaalala lang ng telepono ang sarili mong umaga, D at gabi ayon sa iskedyul ng crew ${c}.`};
+function renderRemC(){$("remC").textContent=(RC[lang]||RC.sk)(crew);$("go").innerHTML=svg("dl")+"<span>"+esc(T.go)+" · "+esc(T.crew)+" "+crew+"</span>"}
 function all(){renderStatic();mine();renderLegend();renderCont();$("oFood").checked=OPT.food;$("oFoodL").textContent=T.oFood;$("introAgain").textContent=(IX[lang]||IX.sk).again;renderFirmCard()}
 $("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;T=TX[lang];store.set("lang",lang);all()});
 $("crews").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;crew=b.dataset.c;store.set("crew",crew);mine()});
