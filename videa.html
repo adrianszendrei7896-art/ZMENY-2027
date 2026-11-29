@@ -179,6 +179,7 @@ $("quiz").addEventListener("input",e=>{if(e.target.id==="qn"){qname=e.target.val
 $("dict").addEventListener("input",e=>{if(e.target.id==="dq"){dq=e.target.value;renderDict()}});
 
 const _r=render;render=function(){_r();$("dict").innerHTML="";renderTabs()};
+tab={"#kviz":1,"#slovnik":2,"#firma":3}[location.hash]||0;
 render();
 }
 </script>
