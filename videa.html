@@ -38,6 +38,12 @@ h1{margin:0;font-size:clamp(26px,7vw,34px);font-weight:800;line-height:1.1;lette
 .vl{margin-left:auto}
 .vl button{min-height:34px;padding:0 12px}
 .note{font-size:13px;color:var(--mut);margin:4px 2px 0}
+.tabs{margin:0 0 16px;flex-wrap:wrap}.tabs button{flex:1 1 40%;min-height:42px;font-size:14px}
+.qi{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink)}
+.opt2{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:46px;padding:10px 12px;margin:6px 0;font-weight:600;font-size:15px}
+.opt2.sel{border-color:var(--mint);color:var(--mint)}.opt2.good{border-color:var(--mint);background:#3ee6b822;color:var(--mint)}.opt2.wrong{border-color:#ff6b6b;color:#ffb4b4}
+.qb{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--mint);color:var(--mintT);font-weight:800;font-size:16px;margin-top:10px}
+.dr{display:grid;gap:2px;padding:10px 2px;border-bottom:1px solid #2e3a52}.dr b{font-size:16px}.dr span{font-size:14px;color:#b9c3d4}
 </style>
 </head>
 <body>
@@ -47,8 +53,12 @@ h1{margin:0;font-size:clamp(26px,7vw,34px);font-weight:800;line-height:1.1;lette
     <div class="seg" id="lang" role="group" aria-label="Language"><button data-l="sk">SK</button><button data-l="en">EN</button><button data-l="uk">UA</button></div>
   </div>
   <p class="lead" id="lead"></p>
-  <div id="list"></div>
-  <p class="note" id="note"></p>
+  <div class="seg tabs" id="tabs" role="group" aria-label="Sekcia"></div>
+  <div id="vids"><div id="list"></div>
+  <p class="note" id="note"></p></div>
+  <div id="quiz" hidden></div>
+  <div id="dict" hidden></div>
+  <div id="firm" hidden></div>
 </div>
 <script>
 {
@@ -84,6 +94,81 @@ function render(){
 }
 $("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;set("lang",lang);render()});
 $("list").addEventListener("click",e=>{const b=e.target.closest("[data-vl]");if(!b)return;pick[b.dataset.v]=b.dataset.vl;render()});
+const TABS={sk:["🎬 Videá","❓ Kvíz","📖 Slovník","🏭 Firma"],en:["🎬 Videos","❓ Quiz","📖 Glossary","🏭 Company"],uk:["🎬 Відео","❓ Тест","📖 Словник","🏭 Фірма"]};
+const FIRM={
+sk:{t:"O firme Spilatex",lead:"Spilatex, s.r.o. v Leviciach vyrába od roku 2005 špeciálne priadze. Patrí nemeckej spoločnosti Spinnerei Lampertsmühle GmbH z Kaiserslauternu s viac ako 160-ročnou tradíciou a je súčasťou skupiny Aditya Birla Group.",
+ facts:[["60 000+","vretien spolu s materským závodom"],["2005","na slovenskom trhu"],["6 – 100 Nm","jemnosť priadze"]],
+ sec:[["🧵 Čo vyrábame","Režné, farebné aj melírované priadze na tkaniny, pleteniny a šijacie nite. Spracúvame napríklad aramidy, modakryl, akryl, polyamid, polyester, polypropylén, PPS a viskózu. Technické priadze sú nehorľavé, vodivé, teplu odolné, antibakteriálne alebo odolné proti oteru."],
+  ["🚒 Kde končí naša priadza","Ochranné odevy pre hasičov, políciu, armádu, petrochémiu a letectvo, filtrácia horúcich plynov, poťahy sedadiel v autách, športové oblečenie, bytový textil či ponožky. Vyváža sa do západnej Európy, Ameriky a Ázie."],
+  ["🏭 Cesta v našom závode","Rozvoľňovač → karde → 1. a 2. pasáž → Flyer → prstencové dopriadanie (RSM) → autoconer → zosúkanie na strojoch Volkmann → hotová priadza. Cievky po RSM a po zosúkaní sa naparujú, aby sa priadza nestáčala."],
+  ["✅ Kvalita","Firma je certifikovaná podľa normy ISO 9001 a GRS (Global Recycled Standard)."],
+  ["🎁 Benefity","Podľa kariérnej stránky firmy: príspevok 2 % z hrubej mzdy na 3. pilier, 13. a 14. plat, rekondičné pobyty, vernostná prémia a dochádzkový bonus, relaxačné poukážky (napr. masáže) raz mesačne."]],
+ src:"Zdroj: spilatex.sk"},
+en:{t:"About Spilatex",lead:"Spilatex, s.r.o. in Levice has been making special yarns since 2005. It is owned by the German company Spinnerei Lampertsmühle GmbH from Kaiserslautern, with over 160 years of tradition, and is part of the Aditya Birla Group.",
+ facts:[["60,000+","spindles together with the parent mill"],["2005","on the Slovak market"],["6 – 100 Nm","yarn count range"]],
+ sec:[["🧵 What we make","Raw-white, dyed and mélange yarns for woven and knitted fabrics and sewing threads, from fibres such as aramids, modacrylic, acrylic, polyamide, polyester, polypropylene, PPS and viscose. Technical yarns are flame-retardant, conductive, heat-resistant, antibacterial or abrasion-resistant."],
+  ["🚒 Where our yarn ends up","Protective clothing for firefighters, police, army, petrochemicals and aviation, hot-gas filtration, car seat covers, sportswear, home textiles and socks. Exported to Western Europe, the Americas and Asia."],
+  ["🏭 The route through our mill","Opener → card → passage 1 and 2 → flyer → ring spinning (RSM) → autoconer → twisting on Volkmann machines → finished yarn. Cops after RSM and packages after twisting are steamed so the yarn does not snarl."],
+  ["✅ Quality","The company is certified to ISO 9001 and GRS (Global Recycled Standard)."],
+  ["🎁 Benefits","According to the company's careers page: 2% of gross pay into the 3rd pillar, 13th and 14th salary, recovery stays, loyalty and attendance bonuses, relaxation vouchers (e.g. massages) once a month."]],
+ src:"Source: spilatex.sk"},
+uk:{t:"Про фірму Spilatex",lead:"Spilatex, s.r.o. у Левіце з 2005 року виробляє спеціальну пряжу. Належить німецькій компанії Spinnerei Lampertsmühle GmbH з Кайзерслаутерна з понад 160-річною традицією і входить до групи Aditya Birla Group.",
+ facts:[["60 000+","веретен разом з материнським заводом"],["2005","на словацькому ринку"],["6 – 100 Nm","тонина пряжі"]],
+ sec:[["🧵 Що ми виробляємо","Сурову, фарбовану та меланжеву пряжу для тканин, трикотажу та швейних ниток з арамідів, модакрилу, акрилу, поліаміду, поліестеру, поліпропілену, PPS і віскози. Технічна пряжа буває вогнетривкою, струмопровідною, термостійкою, антибактеріальною або стійкою до стирання."],
+  ["🚒 Де використовують нашу пряжу","Захисний одяг для пожежників, поліції, армії, нафтохімії та авіації, фільтрація гарячих газів, чохли автомобільних сидінь, спортивний одяг, домашній текстиль і шкарпетки. Експорт до Західної Європи, Америки та Азії."],
+  ["🏭 Шлях у нашому заводі","Розпушувач → кардна машина → 1-й і 2-й пасаж → флаєр → кільцеве прядіння (RSM) → autoconer → скручування на машинах Volkmann → готова пряжа. Шпулі після RSM і після скручування пропарюють, щоб пряжа не скручувалася."],
+  ["✅ Якість","Фірма сертифікована за стандартами ISO 9001 і GRS (Global Recycled Standard)."],
+  ["🎁 Переваги","За сторінкою вакансій фірми: 2 % від брутто в 3-й стовп, 13-та і 14-та зарплата, оздоровчі поїздки, премії за вірність і відвідуваність, ваучери на релакс (напр. масаж) раз на місяць."]],
+ src:"Джерело: spilatex.sk"}};
+function renderFirm(){const F=FIRM[lang];$("firm").innerHTML=`<div class="card"><div class="body"><h2>${F.t}</h2><p>${F.lead}</p>
+ <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 4px">${F.facts.map(f=>`<div style="background:var(--card);border-radius:14px;padding:10px"><b style="display:block;font-size:18px;color:var(--mint);line-height:1.15">${f[0]}</b><span style="font-size:12px;color:var(--mut);font-weight:600">${f[1]}</span></div>`).join("")}</div></div></div>
+ ${F.sec.map(s=>`<div class="card"><div class="body"><h2 style="font-size:17px">${s[0]}</h2><p style="margin:0">${s[1]}</p></div></div>`).join("")}
+ <p class="note"><a href="http://spilatex.sk" target="_blank" rel="noopener" style="color:var(--mint)">${F.src}</a></p>`}
+
+const QT={sk:{t:"Kvíz po zaškolení",p:"10 otázok z videí a pracovného návodu. Na úspech treba aspoň 8 správnych.",name:"Tvoje meno",go:"Vyhodnotiť",ok:"Správne",bad:"Správne je",res:(s,n)=>`Výsledok: ${s} / ${n}`,pass:"Úspešne zvládnuté",fail:"Skús to znova – pozri si ešte videá.",cert:"Potvrdenie o zaškolení",certP:"Prípravňa – rozvoľňovač, karde a pasáže",certS:"Ukáž toto potvrdenie majstrovi alebo zoraďovačovi.",again:"Skúsiť znova",need:"Odpovedz na všetky otázky a napíš meno.",dt:"Dátum"},
+en:{t:"Training quiz",p:"10 questions from the videos and work instructions. You need at least 8 correct to pass.",name:"Your name",go:"Check answers",ok:"Correct",bad:"Correct answer",res:(s,n)=>`Score: ${s} / ${n}`,pass:"Passed",fail:"Try again – watch the videos once more.",cert:"Training certificate",certP:"Spinning preparation – opener, card and drawing",certS:"Show this certificate to your foreman or setter.",again:"Try again",need:"Answer all questions and enter your name.",dt:"Date"},
+uk:{t:"Тест після навчання",p:"10 питань з відео та робочої інструкції. Для успіху потрібно щонайменше 8 правильних.",name:"Ваше ім’я",go:"Перевірити",ok:"Правильно",bad:"Правильна відповідь",res:(s,n)=>`Результат: ${s} / ${n}`,pass:"Успішно складено",fail:"Спробуйте ще раз – перегляньте відео.",cert:"Підтвердження навчання",certP:"Підготовчий цех – розпушувач, кардна машина і пасажі",certS:"Покажіть це підтвердження майстру або наладчику.",again:"Спробувати ще раз",need:"Дайте відповідь на всі питання і введіть ім’я.",dt:"Дата"}};
+const Q=[
+ {q:{sk:"Do kedy musí byť hotové čistenie kief na karde na rannej zmene?",en:"By when must card brush cleaning be finished on the morning shift?",uk:"До котрої треба закінчити чищення щіток кардної машини на ранковій зміні?"},a:["08:00","09:30","11:00","13:30"],c:1},
+ {q:{sk:"Koľko minút pred začiatkom zmeny prebieraš zmenu?",en:"How many minutes before the shift starts do you take over?",uk:"За скільки хвилин до початку зміни ви приймаєте зміну?"},a:["5","15","30","0"],c:1},
+ {q:{sk:"Koľko percent odpadu z prameňov je najviac povolených na každú kvalitu?",en:"What is the maximum sliver waste allowed per quality?",uk:"Який максимальний відсоток відходів стрічки допускається на кожну якість?"},a:["1 %","3 %","5 %","10 %"],c:1},
+ {q:{sk:"Koľko kg odpadu je prípustných na partiu 1 000 kg?",en:"How much waste is allowed for a 1,000 kg lot?",uk:"Скільки кг відходів допускається на партію 1 000 кг?"},a:["10 kg","30 kg","50 kg","100 kg"],c:1},
+ {q:{sk:"Kedy čistíš sito odsávania pri starej karde?",en:"When do you clean the suction screen on the old card?",uk:"Коли чистити сито відсмоктування на старій кардній машині?"},a:{sk:["Raz za zmenu","Po každej konve, najlepšie 2×","Raz za týždeň","Až keď je úplne plné"],en:["Once per shift","After every can, ideally twice","Once a week","Only when it is completely full"],uk:["Раз за зміну","Після кожного таза, найкраще 2×","Раз на тиждень","Лише коли повністю заповнене"]},c:1},
+ {q:{sk:"Koľko konví z karde sa spája na 1. pasáži?",en:"How many cans from the card are combined on passage 1?",uk:"Скільки тазів з кардної машини поєднується на 1-му пасажі?"},a:["2","4","6","8"],c:2},
+ {q:{sk:"Smieš pri práci pri strojoch používať mobil?",en:"May you use your phone while working at the machines?",uk:"Чи можна користуватися телефоном під час роботи біля машин?"},a:{sk:["Áno, ak stroj stojí","Nie","Áno, len na hudbu","Áno, na krátky hovor"],en:["Yes, if the machine is stopped","No","Yes, only for music","Yes, for a short call"],uk:["Так, якщо машина стоїть","Ні","Так, лише для музики","Так, для короткого дзвінка"]},c:1},
+ {q:{sk:"Čo robíš, keď potrebuješ zasiahnuť do rotujúcich častí stroja?",en:"What do you do when you need to reach into rotating machine parts?",uk:"Що робити, коли треба втрутитися в частини машини, що обертаються?"},a:{sk:["Siahnem tam opatrne za chodu","Stroj najprv zastavím","Použijem rukavice a siahnem za chodu","Zavolám kolegu, nech drží kryt"],en:["Reach in carefully while it runs","Stop the machine first","Use gloves and reach in while it runs","Ask a coworker to hold the guard"],uk:["Обережно втручаюся під час роботи","Спочатку зупиняю машину","Вдягаю рукавиці й втручаюся під час роботи","Прошу колегу притримати кожух"]},c:1},
+ {q:{sk:"Kam ide materiál po 2. pasáži?",en:"Where does the material go after passage 2?",uk:"Куди йде матеріал після 2-го пасажу?"},a:{sk:["Späť na karde","Na Flyer","Na rozvoľňovač","Rovno na autoconer"],en:["Back to the card","To the flyer","To the opener","Straight to the autoconer"],uk:["Назад на кардну машину","На флаєр","На розпушувач","Одразу на autoconer"]},c:1},
+ {q:{sk:"Čo podpisuješ pri preberaní zmeny na preťahovacích strojoch?",en:"What do you sign at shift handover on the draw frames?",uk:"Що ви підписуєте при прийомі зміни на стрічкових машинах?"},a:{sk:["Dochádzku","Kontrolu cylindrov","Objednávku jedla","Nič"],en:["Attendance","Cylinder check","Meal order","Nothing"],uk:["Відвідуваність","Перевірку циліндрів","Замовлення їжі","Нічого"]},c:1}];
+const DICT=[["balík","bale","кипа"],["rozvoľňovač","opener","розпушувач"],["podávací pás","feed belt","подавальна стрічка (транспортер)"],["karde","card","кардна (чесальна) машина"],["FBK (šachta)","chute feed (FBK)","шахтний живильник (FBK)"],["forajzer (Vorreißer)","licker-in","приймальний барабан"],["hlavný bubon","main cylinder","головний барабан"],["viečka","flats","шляпки"],["snímač","doffer","знімальний барабан"],["pramen","sliver","стрічка"],["konva","can","таз"],["pasáž / preťahovací stroj","draw frame (passage)","стрічкова машина (перехід)"],["prieťah","drafting","витягування"],["horné valčeky","top rollers","верхні валики"],["spodné cylindre","bottom cylinders","нижні циліндри"],["regulácia","autoleveller","авторегулятор"],["odsávanie","suction","відсмоктування"],["sito","suction screen","сито"],["ihlený valec","needle roller","голчастий валик"],["kefa","brush","щітка"],["návin","lapping","намотування"],["cukrovanie","“sugaring” (spreading sliver)","«цукрування» (розкладання стрічки)"],["odpad","waste","відходи"],["partia","lot","партія"],["Flyer","roving frame (flyer)","рівнична машина (флаєр)"],["priadza / niť","yarn","пряжа / нитка"],["zoraďovač","setter","наладчик"],["majster","foreman","майстер"],["zmena","shift","зміна"],["ranná / poobedná / nočná","morning / afternoon / night","ранкова / денна / нічна"]];
+const DT={sk:{t:"Slovník SK – EN – UA",s:"Hľadať výraz…",n:"Ukrajinské preklady sú orientačné – ak ich vieš spresniť, daj vedieť."},en:{t:"Glossary SK – EN – UA",s:"Search a term…",n:"Ukrainian translations are approximate – let us know if you can improve them."},uk:{t:"Словник SK – EN – UA",s:"Шукати термін…",n:"Українські переклади орієнтовні – якщо знаєте точніше, повідомте."}};
+let tab=0,ans={},checked=false,qname=get("quizName",""),dq="";
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const aOf=(x)=>Array.isArray(x.a)?x.a:(x.a[lang]||x.a.en);
+function renderTabs(){$("tabs").innerHTML=TABS[lang].map((t,i)=>`<button data-t="${i}" aria-pressed="${i===tab}">${t}</button>`).join("");
+  $("vids").hidden=tab!==0;$("quiz").hidden=tab!==1;$("dict").hidden=tab!==2;$("firm").hidden=tab!==3;if(tab===1)renderQuiz();if(tab===2)renderDict();if(tab===3)renderFirm()}
+function renderQuiz(){const T=QT[lang];let score=0;Q.forEach((x,i)=>{if(ans[i]===x.c)score++});const pass=score>=8;
+  if(checked&&pass){const d=new Date();$("quiz").innerHTML=`<div class="card" style="border:2px solid var(--mint)"><div class="body" style="text-align:center;padding:24px 16px">
+   <div style="font-size:44px">🎓</div><h2 style="margin:6px 0 2px;font-size:22px">${T.cert}</h2><p style="margin:0 0 12px">${T.certP}</p>
+   <div style="font-size:26px;font-weight:800;color:var(--mint)">${escH(qname)}</div>
+   <p style="margin:8px 0 0">${T.res(score,Q.length)} · ${T.dt}: ${d.getDate()}. ${d.getMonth()+1}. ${d.getFullYear()}</p><p class="note" style="margin-top:12px">${T.certS}</p>
+   <button class="qb" id="again">${T.again}</button></div></div>`;return}
+  $("quiz").innerHTML=`<div class="card"><div class="body"><h2>${T.t}</h2><p>${T.p}</p>
+   <label style="display:block;font-size:12px;color:var(--mut);font-weight:700;margin:0 0 4px" for="qn">${T.name}</label><input id="qn" class="qi" value="${escH(qname)}" autocomplete="name"></div></div>`+
+   Q.map((x,i)=>`<div class="card"><div class="body"><p style="color:var(--ink);font-weight:700;margin-bottom:8px">${i+1}. ${escH(x.q[lang])}</p>${aOf(x).map((a,j)=>{let cls="opt2";if(checked){if(j===x.c)cls+=" good";else if(ans[i]===j)cls+=" wrong"}else if(ans[i]===j)cls+=" sel";return `<button class="${cls}" data-q="${i}" data-a="${j}">${escH(a)}</button>`}).join("")}
+   ${checked&&ans[i]!==x.c?`<p class="note" style="margin-top:6px">${T.bad}: ${escH(aOf(x)[x.c])}</p>`:""}</div></div>`).join("")+
+   `<p class="note" id="qmsg" style="min-height:18px">${checked?(T.res(score,Q.length)+" – "+T.fail):""}</p><button class="qb" id="qgo">${checked?T.again:T.go}</button>`}
+function renderDict(){const T=DT[lang],q=dq.trim().toLowerCase(),rows=DICT.filter(r=>!q||r.join(" ").toLowerCase().includes(q));
+  if(!$("dq")){$("dict").innerHTML=`<div class="card"><div class="body"><h2>${T.t}</h2><input id="dq" class="qi" placeholder="${T.s}" value="${escH(dq)}"><div id="drows"></div><p class="note" style="margin-top:10px">${T.n}</p></div></div>`}
+  $("drows").innerHTML=rows.map(r=>`<div class="dr"><b>${escH(r[0])}</b><span>🇬🇧 ${escH(r[1])}</span><span>🇺🇦 ${escH(r[2])}</span></div>`).join("")}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;tab=+b.dataset.t;renderTabs()});
+$("quiz").addEventListener("click",e=>{const o=e.target.closest("[data-q]");
+  if(o&&!checked){ans[+o.dataset.q]=+o.dataset.a;renderQuiz();return}
+  if(e.target.id==="again"||(e.target.id==="qgo"&&checked)){ans={};checked=false;renderQuiz();scrollTo(0,0);return}
+  if(e.target.id==="qgo"){if(Object.keys(ans).length<Q.length||!qname.trim()){$("qmsg").textContent=QT[lang].need;return}checked=true;renderQuiz();scrollTo(0,0)}});
+$("quiz").addEventListener("input",e=>{if(e.target.id==="qn"){qname=e.target.value;set("quizName",qname)}});
+$("dict").addEventListener("input",e=>{if(e.target.id==="dq"){dq=e.target.value;renderDict()}});
+
+const _r=render;render=function(){_r();$("dict").innerHTML="";renderTabs()};
 render();
 }
 </script>
