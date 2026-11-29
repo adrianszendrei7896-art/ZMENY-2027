@@ -107,7 +107,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .months button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .rem h2{margin:0;font-size:18px;font-weight:800}
 .rem p{font-size:13px;color:var(--mut);margin:6px 0 12px}
-.trow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
+.trow{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
 .trow .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px}
 input[type=time],select{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 10px;font-size:16px;color-scheme:dark}
 label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10px 0 4px}
@@ -155,8 +155,6 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
     <div class="row"><span style="font-size:22px;color:var(--mint);display:flex" id="bellic"></span><h2 id="remT"></h2></div>
     <p id="remP"></p>
     <div id="times"></div>
-    <label class="l" for="lead" id="leadL"></label>
-    <select id="lead"></select>
     <label class="opt"><input type="checkbox" id="oFood"><span id="oFoodL"></span></label>
     <button class="go row" id="go"></button>
     <div class="ok" id="ok" role="status"></div>
@@ -207,11 +205,11 @@ vac:"Dovolenka",shut:"Voľno (odstávka)",free:"Voľno",vacS:"dov",
 names:{R:"Ranná",D:"D zmena",N:"Nočná",S:"Sviatok – v práci"},
 tap:"Ťukni na deň a uvidíš, kto vtedy robí.",food:"Objednať jedlo",fOn:"✓ Mám objednané",fOff:"Označiť ako objednané",fWk:"Označiť celý týždeň",fWkOff:"Zrušiť celý týždeň",fLeg:"objednané jedlo",dlB:"Objednať do",dlLate:"Termín objednávky už uplynul",vacOn:"🏖 Mám dovolenku",vacOff:"🏖 Dovolenka",otL:"Nadčas",vT:"Dovolenka 2027",vN:"Nárok (dni)",vP:"Prenesené z minulého roka",vSched:"z rozpisu",vMine:"moje",vLeft:"zostáva",vNone:"Dovolenku si označíš ťuknutím na deň v kalendári → 🏖 Dovolenka.",vNext:"Naplánované:",oFood:"Pripomenúť objednanie jedla o 19:00 – hodinu pred termínom (deň vopred, na víkend vo štvrtok)",remFood:"🍽 Objednaj jedlo do 20:00 na",remWk:"víkend",foodS:"Stravovací systém WEGA – prihlás sa svojím číslom",red:"červené v rozpise",
 st:["zmien","nočných","víkendových","sviatkov","dovolenka"],hol:"sviatok",tv:"Turnusové voľno",tvY:"spolu za rok 2027",tvS:"turnus. voľno",
-remT:"Pripomienky",remP:"Nastav, kedy ti začína zmena a ako dlho vopred ťa má telefón upozorniť. Potom ťukni na tlačidlo a zmeny sa pridajú do kalendára v telefóne aj s pripomienkou.",
+remT:"Pripomienky",remP:"Pri rannej, dennej aj nočnej si nastav začiatok a ako dlho vopred ťa má telefón upozorniť. Potom ťukni na tlačidlo a zmeny sa pridajú do kalendára v telefóne aj s pripomienkou.",
 start:"Začiatok",endT:"Koniec",leadL:"Upozorniť vopred",go:"Pridať zmeny do kalendára",
 ok:"Hotovo – otvor stiahnutý súbor a potvrď pridanie do kalendára.",
 remN:"Keď zmeníš čas, ťukni znova. Staré udalosti v kalendári sa prepíšu (v Google kalendári) alebo ich vymaž ručne.",
-lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"Bez pripomienky",
+lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"Vypnuté",
 foot:"Prepísané z papierového rozpisu (december 2026 – december 2027). Pri nejasnostiach platí papierový rozpis.",
 H:{"12-23":"Inventúra – len zoraďovači a majstri","1-1":"Deň vzniku SR","1-6":"Zjavenie Pána","3-26":"Veľký piatok","3-29":"Veľkonočný pondelok","5-1":"Sviatok práce","5-8":"Deň víťazstva","7-5":"Sv. Cyril a Metod","8-29":"Výročie SNP","9-15":"Sedembolestná P. Mária","11-1":"Všetkých svätých","12-24":"Štedrý deň","12-25":"1. sviatok vianočný","12-26":"2. sviatok vianočný"}},
 en:{title:"Spilatex",crew:"Shift",prev:"Previous month",next:"Next month",
@@ -224,11 +222,11 @@ vac:"Vacation",shut:"Off (shutdown)",free:"Day off",vacS:"vac",
 names:{R:"Morning",D:"D shift",N:"Night",S:"Holiday – working"},
 tap:"Tap a day to see who is working.",food:"Order food",fOn:"✓ Food ordered",fOff:"Mark as ordered",fWk:"Mark whole week",fWkOff:"Unmark whole week",fLeg:"food ordered",dlB:"Order by",dlLate:"Ordering deadline has passed",vacOn:"🏖 On vacation",vacOff:"🏖 Vacation",otL:"Overtime",vT:"Vacation 2027",vN:"Entitlement (days)",vP:"Carried over from last year",vSched:"from schedule",vMine:"mine",vLeft:"left",vNone:"Mark vacation by tapping a day in the calendar → 🏖 Vacation.",vNext:"Planned:",oFood:"Remind me to order food at 19:00 – one hour before the deadline (day before; for the weekend on Thursday)",remFood:"🍽 Order food by 20:00 for",remWk:"the weekend",foodS:"WEGA canteen system – log in with your ID number",red:"red in schedule",
 st:["shifts","nights","weekend","holidays","vacation"],hol:"holiday",tv:"Rota days off (TV)",tvY:"total for 2027",tvS:"rota days off",
-remT:"Reminders",remP:"Set when your shift starts and how early your phone should remind you. Then tap the button and your shifts are added to your phone calendar with a reminder.",
+remT:"Reminders",remP:"For morning, day and night shifts, set the start time and how early your phone should remind you. Then tap the button and your shifts are added to your phone calendar with a reminder.",
 start:"Start",endT:"End",leadL:"Remind me before",go:"Add shifts to calendar",
 ok:"Done – open the downloaded file and confirm adding it to your calendar.",
 remN:"If you change a time, tap again. Old events are replaced (in Google Calendar) or delete them by hand.",
-lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"No reminder",
+lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"Off",
 foot:"Copied from the paper schedule (December 2026 – December 2027). If in doubt, the paper schedule applies.",
 H:{"12-23":"Stocktaking – setters and foremen only","1-1":"Slovak Republic Day","1-6":"Epiphany","3-26":"Good Friday","3-29":"Easter Monday","5-1":"Labour Day","5-8":"Victory Day","7-5":"Sts Cyril and Methodius","8-29":"Slovak National Uprising","9-15":"Our Lady of Sorrows","11-1":"All Saints' Day","12-24":"Christmas Eve","12-25":"Christmas Day","12-26":"St Stephen's Day"}},
 uk:{title:"Spilatex",crew:"Зміна",prev:"Попередній місяць",next:"Наступний місяць",
@@ -245,7 +243,7 @@ remT:"Нагадування",remP:"Вкажіть, коли починаєть�
 start:"Початок",endT:"Кінець",leadL:"Нагадати заздалегідь",go:"Додати зміни до календаря",
 ok:"Готово – відкрийте завантажений файл і підтвердьте додавання до календаря.",
 remN:"Якщо змінили час, натисніть ще раз. Старі події замінюються (у Google Календарі) або видаліть їх вручну.",
-lead:m=>m<60?m+" хв":m%60?Math.floor(m/60)+" год "+m%60+" хв":m/60+" год",none:"Без нагадування",
+lead:m=>m<60?m+" хв":m%60?Math.floor(m/60)+" год "+m%60+" хв":m/60+" год",none:"Вимкнено",
 foot:"Переписано з паперового графіка (грудень 2026 – грудень 2027). У разі сумнівів діє паперовий графік.",
 H:{"12-23":"Інвентаризація – лише наладчики й майстри","1-1":"День Словацької Республіки","1-6":"Богоявлення","3-26":"Страсна пʼятниця","3-29":"Великодній понеділок","5-1":"День праці","5-8":"День перемоги","7-5":"Св. Кирило і Мефодій","8-29":"Річниця СНП","9-15":"Богородиці Семи Скорбот","11-1":"День усіх святих","12-24":"Святвечір","12-25":"Різдво","12-26":"Другий день Різдва"}},
 fil:{title:"Spilatex",crew:"Shift",prev:"Nakaraang buwan",next:"Susunod na buwan",
@@ -258,11 +256,11 @@ vac:"Bakasyon",shut:"Walang pasok (shutdown)",free:"Day off",vacS:"bak",
 names:{R:"Umaga",D:"D shift",N:"Gabi",S:"Holiday – may pasok"},
 tap:"I-tap ang araw para makita kung sino ang may pasok.",food:"Mag-order ng pagkain",fOn:"✓ Naka-order na",fOff:"Markahan bilang na-order",fWk:"Markahan ang buong linggo",fWkOff:"Alisin ang buong linggo",fLeg:"naka-order na pagkain",dlB:"Mag-order bago",dlLate:"Lumipas na ang deadline ng order",vacOn:"🏖 Naka-bakasyon",vacOff:"🏖 Bakasyon",otL:"Overtime",vT:"Bakasyon 2027",vN:"Karapatan (araw)",vP:"Dala mula noong nakaraang taon",vSched:"mula sa iskedyul",vMine:"akin",vLeft:"natitira",vNone:"Markahan ang bakasyon: i-tap ang araw sa kalendaryo → 🏖 Bakasyon.",vNext:"Nakaplano:",oFood:"Paalalahanan akong mag-order ng pagkain nang 19:00 – isang oras bago ang deadline (isang araw bago; para sa weekend, tuwing Huwebes)",remFood:"🍽 Mag-order ng pagkain bago mag-20:00 para sa",remWk:"weekend",foodS:"WEGA canteen system – mag-log in gamit ang iyong ID number",red:"pula sa iskedyul",
 st:["shift","gabi","weekend","holiday","bakasyon"],hol:"holiday",tv:"Rota day off (TV)",tvY:"kabuuan para sa 2027",tvS:"rota day off",
-remT:"Mga paalala",remP:"Itakda kung kailan nagsisimula ang shift mo at gaano kaaga ka paalalahanan ng telepono. Pagkatapos, i-tap ang button at maidadagdag ang mga shift sa kalendaryo ng telepono kasama ang paalala.",
+remT:"Mga paalala",remP:"Para sa umaga, araw at gabi, itakda ang simula at gaano kaaga ka paalalahanan ng telepono. Pagkatapos, i-tap ang button at maidadagdag ang mga shift sa kalendaryo ng telepono kasama ang paalala.",
 start:"Simula",endT:"Tapos",leadL:"Paalala bago",go:"Idagdag ang mga shift sa kalendaryo",
 ok:"Tapos na – buksan ang na-download na file at kumpirmahin ang pagdagdag sa kalendaryo.",
 remN:"Kapag binago mo ang oras, i-tap ulit. Papalitan ang mga lumang event (sa Google Calendar) o burahin ang mga ito nang mano-mano.",
-lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"Walang paalala",
+lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"Wala",
 foot:"Kinopya mula sa papel na iskedyul (Disyembre 2026 – Disyembre 2027). Kung may duda, ang papel na iskedyul ang masusunod.",
 H:{"12-23":"Imbentaryo – setter at foreman lang","1-1":"Araw ng Republika ng Slovakia","1-6":"Pista ng Tatlong Hari","3-26":"Biyernes Santo","3-29":"Lunes ng Pagkabuhay","5-1":"Araw ng Paggawa","5-8":"Araw ng Tagumpay","7-5":"San Cirilo at San Metodio","8-29":"Pag-aalsang Pambansa ng Slovakia","9-15":"Mahal na Birhen ng Hapis","11-1":"Araw ng mga Santo","12-24":"Bisperas ng Pasko","12-25":"Araw ng Pasko","12-26":"Araw ni San Esteban"}}};
 const CREWS="ABCD",LEADS=[0,15,30,45,60,90,120,180,240,480,720];
@@ -274,7 +272,7 @@ if(!TX[lang])lang="sk";
 let T=TX[lang];
 let crew=store.get("crew","A");
 let times=Object.assign({R:{s:"06:00",e:"14:00"},D:{s:"14:00",e:"22:00"},N:{s:"22:00",e:"06:00"}},store.get("times",{}));
-let lead=store.get("lead",60);
+let lead0=store.get("lead",60),leadBy=Object.assign({R:lead0,D:lead0,N:lead0},store.get("leadBy",{}));
 const parse=s=>{const o=[];for(const c of s){if(c==="*")o[o.length-1].red=true;else o.push({c,red:false})}return o};
 const P={};for(const m in DATA)P[m]=DATA[m].map(parse);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -302,9 +300,9 @@ function renderStatic(){
   $("prev").innerHTML=svg("left");$("next").innerHTML=svg("right");
   $("prev").setAttribute("aria-label",T.prev);$("next").setAttribute("aria-label",T.next);
   $("bellic").innerHTML=svg("bell");$("remT").textContent=T.remT;$("remP").textContent=T.remP;
-  $("leadL").textContent=T.leadL;$("go").innerHTML=svg("dl")+"<span>"+esc(T.go)+"</span>";$("remN").textContent=T.remN;$("ok").textContent="";
-  $("lead").innerHTML=LEADS.map(m=>`<option value="${m}"${m===lead?" selected":""}>${m?esc(T.lead(m)):esc(T.none)}</option>`).join("");
-  $("times").innerHTML=["R","D","N"].map(c=>`<div class="trow"><div class="ic ${c}">${svg(c)}</div><label><span class="l" style="margin:0 0 4px;display:block;font-size:12px;color:var(--mut);font-weight:700">${esc(T.names[c])} · ${esc(T.start)}</span><input type="time" id="s-${c}" value="${times[c].s}"></label></div>`).join("");
+  $("go").innerHTML=svg("dl")+"<span>"+esc(T.go)+"</span>";$("remN").textContent=T.remN;$("ok").textContent="";
+  
+  $("times").innerHTML=["R","D","N"].map(c=>`<div class="trow"><div class="ic ${c}">${svg(c)}</div><label><span class="l" style="margin:0 0 4px;display:block;font-size:12px;color:var(--mut);font-weight:700">${esc(T.names[c])} · ${esc(T.start)}</span><input type="time" id="s-${c}" value="${times[c].s}"></label><label><span style="margin:0 0 4px;display:block;font-size:12px;color:var(--mut);font-weight:700">${esc(T.leadL)}</span><select id="l-${c}">${LEADS.map(m=>`<option value="${m}"${m===leadBy[c]?" selected":""}>${m?esc(T.lead(m)):esc(T.none)}</option>`).join("")}</select></label></div>`).join("");
   $("foot").textContent=T.foot;
   $("t1").innerHTML=svg("dash");$("t2").innerHTML=svg("cal");$("t3").innerHTML=svg("bell");
   $("t1").setAttribute("aria-label",T.today);$("t2").setAttribute("aria-label",MNm(month));$("t3").setAttribute("aria-label",T.remT);
@@ -411,7 +409,7 @@ function makeICS(){
       const st=new Date(yOf(m),mOf(m)-1,d,sh,smin),en=new Date(yOf(m),mOf(m)-1,d,eh,emin);if(en<=st)en.setDate(en.getDate()+1);
       const f=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())+"T"+p2(x.getHours())+p2(x.getMinutes())+"00";
       L.push("DTSTART:"+f(st),"DTEND:"+f(en));
-      if(lead>0)L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+label(c),"TRIGGER:-PT"+lead+"M","END:VALARM");
+      if(leadBy[c]>0)L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+label(c),"TRIGGER:-PT"+leadBy[c]+"M","END:VALARM");
     }
     L.push("END:VEVENT");
   }
@@ -440,10 +438,10 @@ $("next").addEventListener("click",()=>{if(month<LAST){month++;sel=null;renderMo
 let tx=null;const g=$("grid");
 g.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
 g.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60)$(dx<0?"next":"prev").click()});
-$("times").addEventListener("change",e=>{const [k,c]=e.target.id.split("-");if(!e.target.value)return;const [h,mi]=e.target.value.split(":").map(Number);times[c]={s:e.target.value,e:String((h+8)%24).padStart(2,"0")+":"+String(mi).padStart(2,"0")};store.set("times",times);renderHero();renderDetail()});
+$("times").addEventListener("change",e=>{const [k,c]=e.target.id.split("-");if(k==="l"){leadBy[c]=+e.target.value;store.set("leadBy",leadBy);return}if(!e.target.value)return;const [h,mi]=e.target.value.split(":").map(Number);times[c]={s:e.target.value,e:String((h+8)%24).padStart(2,"0")+":"+String(mi).padStart(2,"0")};store.set("times",times);renderHero();renderDetail()});
 $("vacS").addEventListener("input",e=>{if(e.target.id!=="vN"&&e.target.id!=="vP")return;VS[e.target.id==="vN"?"n":"p"]=Math.max(0,parseInt(e.target.value)||0);store.set("vacSet",VS);const f=e.target.id,p=e.target.selectionStart;renderVac();const el=$(f);el.focus();try{el.setSelectionRange(p,p)}catch(x){}});
 for(const [id,k] of [["oFood","food"]])$(id).addEventListener("change",e=>{OPT[k]=e.target.checked;store.set("remOpt",OPT)});
-$("lead").addEventListener("change",e=>{lead=+e.target.value;store.set("lead",lead)});
+
 $("go").addEventListener("click",()=>{
   const txt=makeICS(),name="rozpis-zmien-"+crew+".ics";
   try{const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(txt);a.download=name;document.body.appendChild(a);a.click();a.remove();$("ok").textContent=T.ok}catch(err){$("ok").textContent="–"}
