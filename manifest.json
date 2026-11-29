@@ -1,6 +1,6 @@
 {
-  "name": "Rozpis zmien Spilatex",
-  "short_name": "Spilatex zmeny",
+  "name": "Spilatex",
+  "short_name": "Spilatex",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
