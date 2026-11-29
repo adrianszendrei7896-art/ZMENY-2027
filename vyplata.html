@@ -55,9 +55,17 @@ details summary::after{content:" ▾";color:var(--mut)}
 .lang{margin:0}.lang button{min-height:34px;padding:0 9px;font-size:13px;flex:none}
 .back{color:var(--mint);font-weight:700;text-decoration:none}
 .note{font-size:12px;color:var(--mut);margin:8px 2px 0}
+#wiz{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none}
+#wiz .in{max-width:520px;margin:0 auto;min-height:100%;box-sizing:border-box;padding:calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+#wiz h2{margin:0;font-size:26px;line-height:1.2}#wiz p{margin:0;color:var(--mut);font-weight:600;font-size:14px}
+#wiz .dots{display:flex;gap:6px}#wiz .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}#wiz .dots i.on{background:var(--mint);width:22px;border-radius:4px}
+#wiz .hint{background:#3ee6b812;border:1px solid #3ee6b855;color:#bff5e6;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600}
+#wiz .nx{margin-top:auto;min-height:54px;border:0;border-radius:16px;background:var(--mint);color:var(--mintT);font-weight:800;font-size:17px}
+#wiz .bk{border:0;background:none;color:var(--mut);font-weight:700;min-height:44px}
 </style>
 </head>
 <body>
+<div id="wiz" role="dialog" aria-modal="true" aria-labelledby="wzH"><div class="in" id="wzBox"></div></div>
 <div class="wrap">
   <div class="row head" style="justify-content:space-between;gap:12px"><div><small><a class="back" href="./" data-i="back"></a></small><h1 data-i="h1"></h1></div><div class="seg lang" id="lang" role="group" aria-label="Language"><button data-l="sk">SK</button><button data-l="en">EN</button><button data-l="uk">UA</button><button data-l="fil">FIL</button></div></div>
   <div class="months" id="months"></div>
@@ -70,6 +78,7 @@ details summary::after{content:" ▾";color:var(--mut)}
   </div>
   <div class="warn" role="note"><span aria-hidden="true" style="font-size:18px;line-height:1">⚠</span><div data-h="warn1"></div></div>
   <div class="warn" role="note" style="background:#3ee6b812;border-color:#3ee6b855;color:#bff5e6"><span aria-hidden="true" style="font-size:18px;line-height:1">🔒</span><div data-h="warn2"></div></div>
+  <button class="btn main" id="wizBtn" style="margin:0 0 12px"></button>
 
   <section class="card">
     <h2 data-i="mH"></h2>
@@ -340,7 +349,7 @@ function applyLang(){
   for(const b of $("lang").children)b.setAttribute("aria-pressed",b.dataset.l===lang);
   ask=false;
 }
-$("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;T=TX[lang];store.set("lang",lang);applyLang();render()});
+$("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;T=TX[lang];store.set("lang",lang);applyLang();render();$("wizBtn").textContent=(WZ[lang]||WZ.sk).btn});
 function renderYear(){
   const rows=MONTHS.map((mo,i)=>{const d=monthData(i),c=calc(d,mo.y);return {mo,c,est:!!d.est}});
   const max=Math.max(1,...rows.map(r=>r.c.pay));
@@ -368,7 +377,47 @@ $("fromSched").addEventListener("click",()=>{const mo=MONTHS[cur],d=monthData(cu
 function wipeAll(){try{["vy_set","vy_months","vy_pin"].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}
 $("wipe").addEventListener("click",()=>{if(ask){wipeAll()}else{ask=true;$("wipe").textContent=T.wipe2}});
 try{localStorage.removeItem("vy_pin")}catch(e){}
+
+const WZ={sk:{btn:"🧭 Sprievodca nastavením výplaty",next:"Ďalej",back:"Späť",done:"Hotovo",skip:"Preskočiť sprievodcu",steps:[
+["Nastavme si tvoju výplatu","Za pár krokov si zadáš údaje z výplatnej pásky. Stačí to urobiť raz – potom každý mesiac doplníš len QLP, odmenu a nadčasy.",[],"🔒 Všetko ostáva len v tvojom telefóne."],
+["Hodinová mzda","Nájdeš ju na výplatnej páske pri položke hodinová mzda / tarif.",["s_rate","s_hluk","s_shift"],"Príplatok za hluk je na páske samostatný riadok. Platených hodín za zmenu je zvyčajne 7,5."],
+["Priemer a príplatky","Priemerný zárobok je na páske (priemer na náhrady). Príplatky za noc, sobotu a nedeľu sú za hodinu.",["s_avg","y_noc","y_so","y_ne"],"Príplatky sú predvyplnené podľa zákona – zmeň ich, len ak máš na páske iné."],
+["Obedy a ostatné","Zrážka za jeden obed, masáže či iné zrážky a daňový bonus na deti.",["s_cena","s_mas","s_bon"],"Ak nemáš deti, nechaj bonus 0."],
+["3. pilier (DDS)","Ak si sporíš na 3. pilier, zadaj svoj mesačný príspevok. Ak firma prispieva 2 %, zaškrtni políčko.",["s_dds","s_ddsP"],"Ak 3. pilier nemáš, nechaj 0 a pokračuj."],
+["Hotovo!","Teraz si hore vyber mesiac, ťukni na „Načítať hodiny z rozpisu“ a doplň QLP, mesačnú odmenu a nadčasy. Výsledok je orientačný – platí výplatná páska.",[],""]]},
+en:{btn:"🧭 Pay setup guide",next:"Next",back:"Back",done:"Done",skip:"Skip the guide",steps:[
+["Let's set up your pay","In a few steps you enter the details from your payslip. You do it once – then each month you only add QLP, bonus and overtime.",[],"🔒 Everything stays only on your phone."],
+["Hourly rate","You'll find it on your payslip under hourly wage / rate.",["s_rate","s_hluk","s_shift"],"The noise bonus is a separate line on the payslip. Paid hours per shift are usually 7.5."],
+["Average and surcharges","The average earnings are on the payslip (average for compensation). Night, Saturday and Sunday surcharges are per hour.",["s_avg","y_noc","y_so","y_ne"],"Surcharges are pre-filled by law – change them only if your payslip differs."],
+["Meals and other items","Deduction per lunch, massages or other deductions, and the child tax bonus.",["s_cena","s_mas","s_bon"],"If you have no children, leave the bonus at 0."],
+["3rd pillar (DDS)","If you save in the 3rd pillar, enter your monthly contribution. If the company pays 2%, tick the box.",["s_dds","s_ddsP"],"If you don't have the 3rd pillar, leave 0 and continue."],
+["Done!","Now pick a month at the top, tap “Load hours from the shift schedule” and add QLP, monthly bonus and overtime. The result is an estimate – your payslip applies.",[],""]]},
+uk:{btn:"🧭 Помічник налаштування зарплати",next:"Далі",back:"Назад",done:"Готово",skip:"Пропустити помічника",steps:[
+["Налаштуймо вашу зарплату","За кілька кроків ви введете дані з розрахункового листка. Це робиться один раз – потім щомісяця додаєте лише QLP, премію та понаднормові.",[],"🔒 Усе залишається лише у вашому телефоні."],
+["Погодинна ставка","Її видно в розрахунковому листку в рядку погодинна ставка / тариф.",["s_rate","s_hluk","s_shift"],"Доплата за шум – окремий рядок у листку. Оплачуваних годин за зміну зазвичай 7,5."],
+["Середній заробіток і доплати","Середній заробіток є в листку. Доплати за ніч, суботу й неділю – за годину.",["s_avg","y_noc","y_so","y_ne"],"Доплати заповнені за законом – змінюйте їх, лише якщо в листку інакше."],
+["Обіди та інше","Утримання за обід, масажі чи інші утримання та податковий бонус на дітей.",["s_cena","s_mas","s_bon"],"Якщо дітей немає, залиште бонус 0."],
+["3-й стовп (DDS)","Якщо заощаджуєте в 3-му стовпі, введіть свій щомісячний внесок. Якщо фірма платить 2 %, поставте позначку.",["s_dds","s_ddsP"],"Якщо 3-го стовпа немає, залиште 0 і продовжуйте."],
+["Готово!","Тепер оберіть місяць угорі, натисніть «Завантажити години з графіка змін» і додайте QLP, премію та понаднормові. Результат орієнтовний – діє розрахунковий листок.",[],""]]},
+fil:{btn:"🧭 Gabay sa pag-set up ng sahod",next:"Susunod",back:"Bumalik",done:"Tapos",skip:"Laktawan ang gabay",steps:[
+["I-set up natin ang sahod mo","Sa ilang hakbang, ilalagay mo ang mga detalye mula sa payslip. Isang beses lang – pagkatapos, bawat buwan QLP, bonus at overtime lang ang idadagdag mo.",[],"🔒 Lahat ay nananatili lang sa iyong telepono."],
+["Rate kada oras","Makikita mo ito sa payslip sa hourly wage / rate.",["s_rate","s_hluk","s_shift"],"Hiwalay na linya sa payslip ang dagdag dahil sa ingay. Karaniwang 7.5 ang bayad na oras kada shift."],
+["Average at mga dagdag-bayad","Nasa payslip ang average na kita. Ang dagdag sa gabi, Sabado at Linggo ay kada oras.",["s_avg","y_noc","y_so","y_ne"],"Naka-preset ang mga dagdag-bayad ayon sa batas – baguhin lang kung iba sa payslip mo."],
+["Pagkain at iba pa","Kaltas kada tanghalian, masahe o iba pang kaltas, at tax bonus para sa mga anak.",["s_cena","s_mas","s_bon"],"Kung wala kang anak, iwanang 0 ang bonus."],
+["3rd pillar (DDS)","Kung nag-iipon ka sa 3rd pillar, ilagay ang buwanang ambag mo. Kung nagbabayad ang kompanya ng 2%, i-tsek ang kahon.",["s_dds","s_ddsP"],"Kung wala kang 3rd pillar, iwanang 0 at magpatuloy."],
+["Tapos na!","Pumili ng buwan sa itaas, i-tap ang “Kunin ang mga oras mula sa iskedyul” at idagdag ang QLP, buwanang bonus at overtime. Tantiya lang ang resulta – ang payslip ang masusunod.",[],""]]}};
+let wst=0;
+function wizRender(){const W=WZ[lang]||WZ.sk,st=W.steps[wst],last=wst===W.steps.length-1;
+  const f=st[2].map(id=>{const el=$(id),lab=(T["l_"+id]||id);if(el.type==="checkbox")return `<label class="f" style="display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600"><input type="checkbox" data-w="${id}" ${el.checked?"checked":""} style="width:22px;height:22px;accent-color:#3ee6b8;flex:none;margin:2px 0 0"><span>${lab}</span></label>`;
+    return `<div class="f"><label>${lab}</label><input data-w="${id}" inputmode="decimal" value="${el.value}"></div>`}).join("");
+  $("wzBox").innerHTML=`<div class="dots" aria-hidden="true">${W.steps.map((_,i)=>`<i class="${i===wst?"on":""}"></i>`).join("")}</div><h2 id="wzH">${st[0]}</h2><p>${st[1]}</p>${f?`<div class="fields">${f}</div>`:""}${st[3]?`<div class="hint">${st[3]}</div>`:""}<button class="nx" data-wn="${last?"done":wst+1}">${last?W.done:W.next}</button>${wst?`<button class="bk" data-wn="${wst-1}">${W.back}</button>`:`<button class="bk" data-wn="done">${W.skip}</button>`}`}
+function wizOpen(){wst=0;wizRender();$("wiz").style.display="block";document.body.style.overflow="hidden"}
+$("wiz").addEventListener("input",e=>{const id=e.target.dataset.w;if(!id)return;const el=$(id);if(el.type==="checkbox")el.checked=e.target.checked;else el.value=e.target.value;el.dispatchEvent(new Event("input",{bubbles:true}))});
+$("wiz").addEventListener("change",e=>{const id=e.target.dataset.w;if(!id||e.target.type!=="checkbox")return;const el=$(id);el.checked=e.target.checked;el.dispatchEvent(new Event("input",{bubbles:true}))});
+$("wiz").addEventListener("click",e=>{const b=e.target.closest("[data-wn]");if(!b)return;if(b.dataset.wn==="done"){store.set("vy_wiz",true);if(!store.get("vy_set",null))store.set("vy_set",S);$("wiz").style.display="none";document.body.style.overflow="";scrollTo(0,0);return}wst=+b.dataset.wn;wizRender();$("wiz").scrollTop=0});
+$("wizBtn").addEventListener("click",wizOpen);
 applyLang();render();
+$("wizBtn").textContent=(WZ[lang]||WZ.sk).btn;if(!store.get("vy_wiz",false)&&!store.get("vy_set",null))wizOpen();
 const cm=$("months").querySelector("[aria-current=true]");if(cm)$("months").scrollLeft=cm.offsetLeft-80;
 }
 </script>
