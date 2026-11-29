@@ -170,7 +170,7 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
 <script>
 {
 const DATA={
-0:["NNN..DDDDNN..RRRRRR..DR---N.DDD","DDDNN..RRRRRR..DDNNNN.R---DNN..",".RRRRRR..DDNNNN..DDDD-R..--RRRR","R..DDNNNN..DDDDNN..RRRR--..DDNN"],
+0:["NNN..DDDDNN..RRRRRR..Dd----dddd","DDDNN..RRRRRR..DDNNNN.d----dddd",".RRRRRR..DDNNNN..DDDD-d----dddd","R..DDNNNN..DDDDNN..RRRd----dddd"],
 1:["---RR.NNNNN..DDDDD..RRRRR.NNNNN","---NNN..DDDDD..RRRRR.NNNNN..DDD","-..DDDDD..RRRRR.NNNNN..DDDDD..R","---..RRRRR.NNNNN..DDDDD..RRRRR."],
 2:["..DDDDD..RRRRR.NNNNN..DDDDD.","DD..RRRRR.NNNNN..DDDDD..RRRR","RRRR.NNNNN..DDDDD..RRRRR.NNN","NNNNN..DDDDD..RRRRR.NNNNN..D"],
 3:[".RRRRR.NNNNN..DDDDD..RRRRS.-SNN","R.NNNNN..DDDDD..RRRRR.NNN*S-..DD","NN..DDDDD..RRRRR.NNNNN..DSD*D*Sd*.","DDDD..RRRRR.NNNNN..DDDDD..--SRR"],
@@ -213,7 +213,7 @@ ok:"Hotovo – otvor stiahnutý súbor a potvrď pridanie do kalendára.",
 remN:"Keď zmeníš čas, ťukni znova. Staré udalosti v kalendári sa prepíšu (v Google kalendári) alebo ich vymaž ručne.",
 lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"Bez pripomienky",
 foot:"Prepísané z papierového rozpisu (december 2026 – december 2027). Pri nejasnostiach platí papierový rozpis.",
-H:{"1-1":"Deň vzniku SR","1-6":"Zjavenie Pána","3-26":"Veľký piatok","3-29":"Veľkonočný pondelok","5-1":"Sviatok práce","5-8":"Deň víťazstva","7-5":"Sv. Cyril a Metod","8-29":"Výročie SNP","9-15":"Sedembolestná P. Mária","11-1":"Všetkých svätých","12-24":"Štedrý deň","12-25":"1. sviatok vianočný","12-26":"2. sviatok vianočný"}},
+H:{"12-23":"Inventúra – len zoraďovači a majstri","1-1":"Deň vzniku SR","1-6":"Zjavenie Pána","3-26":"Veľký piatok","3-29":"Veľkonočný pondelok","5-1":"Sviatok práce","5-8":"Deň víťazstva","7-5":"Sv. Cyril a Metod","8-29":"Výročie SNP","9-15":"Sedembolestná P. Mária","11-1":"Všetkých svätých","12-24":"Štedrý deň","12-25":"1. sviatok vianočný","12-26":"2. sviatok vianočný"}},
 en:{title:"Spilatex",crew:"Shift",prev:"Previous month",next:"Next month",
 MN:["January","February","March","April","May","June","July","August","September","October","November","December"],
 WD:["Mo","Tu","We","Th","Fr","Sa","Su"],WDL:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
@@ -230,7 +230,7 @@ ok:"Done – open the downloaded file and confirm adding it to your calendar.",
 remN:"If you change a time, tap again. Old events are replaced (in Google Calendar) or delete them by hand.",
 lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"No reminder",
 foot:"Copied from the paper schedule (December 2026 – December 2027). If in doubt, the paper schedule applies.",
-H:{"1-1":"Slovak Republic Day","1-6":"Epiphany","3-26":"Good Friday","3-29":"Easter Monday","5-1":"Labour Day","5-8":"Victory Day","7-5":"Sts Cyril and Methodius","8-29":"Slovak National Uprising","9-15":"Our Lady of Sorrows","11-1":"All Saints' Day","12-24":"Christmas Eve","12-25":"Christmas Day","12-26":"St Stephen's Day"}},
+H:{"12-23":"Stocktaking – setters and foremen only","1-1":"Slovak Republic Day","1-6":"Epiphany","3-26":"Good Friday","3-29":"Easter Monday","5-1":"Labour Day","5-8":"Victory Day","7-5":"Sts Cyril and Methodius","8-29":"Slovak National Uprising","9-15":"Our Lady of Sorrows","11-1":"All Saints' Day","12-24":"Christmas Eve","12-25":"Christmas Day","12-26":"St Stephen's Day"}},
 uk:{title:"Spilatex",crew:"Зміна",prev:"Попередній місяць",next:"Наступний місяць",
 MN:["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"],
 WD:["Пн","Вт","Ср","Чт","Пт","Сб","Нд"],WDL:["Неділя","Понеділок","Вівторок","Середа","Четвер","Пʼятниця","Субота"],
@@ -247,7 +247,7 @@ ok:"Готово – відкрийте завантажений файл і п�
 remN:"Якщо змінили час, натисніть ще раз. Старі події замінюються (у Google Календарі) або видаліть їх вручну.",
 lead:m=>m<60?m+" хв":m%60?Math.floor(m/60)+" год "+m%60+" хв":m/60+" год",none:"Без нагадування",
 foot:"Переписано з паперового графіка (грудень 2026 – грудень 2027). У разі сумнівів діє паперовий графік.",
-H:{"1-1":"День Словацької Республіки","1-6":"Богоявлення","3-26":"Страсна пʼятниця","3-29":"Великодній понеділок","5-1":"День праці","5-8":"День перемоги","7-5":"Св. Кирило і Мефодій","8-29":"Річниця СНП","9-15":"Богородиці Семи Скорбот","11-1":"День усіх святих","12-24":"Святвечір","12-25":"Різдво","12-26":"Другий день Різдва"}},
+H:{"12-23":"Інвентаризація – лише наладчики й майстри","1-1":"День Словацької Республіки","1-6":"Богоявлення","3-26":"Страсна пʼятниця","3-29":"Великодній понеділок","5-1":"День праці","5-8":"День перемоги","7-5":"Св. Кирило і Мефодій","8-29":"Річниця СНП","9-15":"Богородиці Семи Скорбот","11-1":"День усіх святих","12-24":"Святвечір","12-25":"Різдво","12-26":"Другий день Різдва"}},
 fil:{title:"Spilatex",crew:"Shift",prev:"Nakaraang buwan",next:"Susunod na buwan",
 MN:["Enero","Pebrero","Marso","Abril","Mayo","Hunyo","Hulyo","Agosto","Setyembre","Oktubre","Nobyembre","Disyembre"],
 WD:["Lun","Mar","Miy","Huw","Biy","Sab","Lin"],WDL:["Linggo","Lunes","Martes","Miyerkules","Huwebes","Biyernes","Sabado"],
@@ -264,7 +264,7 @@ ok:"Tapos na – buksan ang na-download na file at kumpirmahin ang pagdagdag sa 
 remN:"Kapag binago mo ang oras, i-tap ulit. Papalitan ang mga lumang event (sa Google Calendar) o burahin ang mga ito nang mano-mano.",
 lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"Walang paalala",
 foot:"Kinopya mula sa papel na iskedyul (Disyembre 2026 – Disyembre 2027). Kung may duda, ang papel na iskedyul ang masusunod.",
-H:{"1-1":"Araw ng Republika ng Slovakia","1-6":"Pista ng Tatlong Hari","3-26":"Biyernes Santo","3-29":"Lunes ng Pagkabuhay","5-1":"Araw ng Paggawa","5-8":"Araw ng Tagumpay","7-5":"San Cirilo at San Metodio","8-29":"Pag-aalsang Pambansa ng Slovakia","9-15":"Mahal na Birhen ng Hapis","11-1":"Araw ng mga Santo","12-24":"Bisperas ng Pasko","12-25":"Araw ng Pasko","12-26":"Araw ni San Esteban"}}};
+H:{"12-23":"Imbentaryo – setter at foreman lang","1-1":"Araw ng Republika ng Slovakia","1-6":"Pista ng Tatlong Hari","3-26":"Biyernes Santo","3-29":"Lunes ng Pagkabuhay","5-1":"Araw ng Paggawa","5-8":"Araw ng Tagumpay","7-5":"San Cirilo at San Metodio","8-29":"Pag-aalsang Pambansa ng Slovakia","9-15":"Mahal na Birhen ng Hapis","11-1":"Araw ng mga Santo","12-24":"Bisperas ng Pasko","12-25":"Araw ng Pasko","12-26":"Araw ni San Esteban"}}};
 const CREWS="ABCD",LEADS=[0,15,30,45,60,90,120,180,240,480,720];
 const TVD=[[0,0,0,0],[3,2,2,1],[0,1,2,1],[4,2,1,2],[0,1,2,0],[4,2,1,2],[0,0,2,1],[2,2,0,1],[0,0,0,0],[1,2,2,1],[3,2,2,2],[1,1,2,2],[0,0,0,0]];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
