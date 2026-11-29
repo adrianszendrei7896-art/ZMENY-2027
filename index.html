@@ -35,7 +35,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .seg{display:flex;background:var(--deep);border-radius:14px;padding:4px;gap:2px}
 .seg button{flex:1;border:0;background:none;color:var(--mut);border-radius:10px;min-height:38px;padding:0 10px;font-weight:700;font-size:14px;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--mint);color:var(--mintT)}
-.lang button{min-height:34px;padding:0 9px;font-size:13px}
+.lang{flex:none}.lang button{min-height:34px;padding:0 7px;font-size:13px;flex:none}
 .crews{margin-bottom:14px}
 .hero{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:10px}
 .pill{font-size:12px;font-weight:700;color:var(--mint);border:1px solid #3ee6b855;border-radius:20px;padding:3px 10px}
@@ -123,7 +123,7 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
 <div class="wrap">
   <div class="row head" id="top">
     <div><small id="today"></small><h1 id="title"></h1></div>
-    <div class="seg lang" id="lang" role="group" aria-label="Language"><button data-l="sk">SK</button><button data-l="en">EN</button><button data-l="uk">UA</button></div>
+    <div class="seg lang" id="lang" role="group" aria-label="Language"><button data-l="sk">SK</button><button data-l="en">EN</button><button data-l="uk">UA</button><button data-l="fil">FIL</button></div>
   </div>
   <div class="seg crews" id="crews" role="group"></div>
   <div class="hero" id="hero"></div>
@@ -232,12 +232,29 @@ ok:"Готово – відкрийте завантажений файл і п�
 remN:"Якщо змінили час, натисніть ще раз. Старі події замінюються (у Google Календарі) або видаліть їх вручну.",
 lead:m=>m<60?m+" хв":m%60?Math.floor(m/60)+" год "+m%60+" хв":m/60+" год",none:"Без нагадування",
 foot:"Переписано з паперового графіка (грудень 2026 – грудень 2027). У разі сумнівів діє паперовий графік.",
-H:{"1-1":"День Словацької Республіки","1-6":"Богоявлення","3-26":"Страсна пʼятниця","3-29":"Великодній понеділок","5-1":"День праці","5-8":"День перемоги","7-5":"Св. Кирило і Мефодій","8-29":"Річниця СНП","9-15":"Богородиці Семи Скорбот","11-1":"День усіх святих","12-24":"Святвечір","12-25":"Різдво","12-26":"Другий день Різдва"}}};
+H:{"1-1":"День Словацької Республіки","1-6":"Богоявлення","3-26":"Страсна пʼятниця","3-29":"Великодній понеділок","5-1":"День праці","5-8":"День перемоги","7-5":"Св. Кирило і Мефодій","8-29":"Річниця СНП","9-15":"Богородиці Семи Скорбот","11-1":"День усіх святих","12-24":"Святвечір","12-25":"Різдво","12-26":"Другий день Різдва"}},
+fil:{title:"Iskedyul ng shift – Spilatex",crew:"Shift",prev:"Nakaraang buwan",next:"Susunod na buwan",
+MN:["Enero","Pebrero","Marso","Abril","Mayo","Hunyo","Hulyo","Agosto","Setyembre","Oktubre","Nobyembre","Disyembre"],
+WD:["Lun","Mar","Miy","Huw","Biy","Sab","Lin"],WDL:["Linggo","Lunes","Martes","Miyerkules","Huwebes","Biyernes","Sabado"],
+date:(d,m)=>d+"/"+m,today:"Ngayon",next1:"Susunod",first:"Susunod",end:"Tapos na ang iskedyul",
+after:n=>n?"Pagkatapos, "+n+" araw na day off":"",
+offIn:"Day off sa loob ng",offNow:"Ngayon",days:n=>n+" araw",nights:m=>"Night shift · "+m,
+vac:"Bakasyon",shut:"Walang pasok (shutdown)",free:"Day off",vacS:"bak",
+names:{R:"Umaga",D:"D shift",N:"Gabi",S:"Holiday – may pasok"},
+tap:"I-tap ang araw para makita kung sino ang may pasok.",food:"Mag-order ng pagkain",fOn:"✓ Naka-order na",fOff:"Markahan bilang na-order",fWk:"Markahan ang buong linggo",fWkOff:"Alisin ang buong linggo",fLeg:"naka-order na pagkain",dlB:"Mag-order bago",dlLate:"Lumipas na ang deadline ng order",vacOn:"🏖 Naka-bakasyon",vacOff:"🏖 Bakasyon",otL:"Overtime",vT:"Bakasyon 2027",vN:"Karapatan (araw)",vP:"Dala mula noong nakaraang taon",vSched:"mula sa iskedyul",vMine:"akin",vLeft:"natitira",vNone:"Markahan ang bakasyon: i-tap ang araw sa kalendaryo → 🏖 Bakasyon.",vNext:"Nakaplano:",oFood:"Paalalahanan akong mag-order ng pagkain nang 19:00 – isang oras bago ang deadline (isang araw bago; para sa weekend, tuwing Huwebes)",remFood:"🍽 Mag-order ng pagkain bago mag-20:00 para sa",remWk:"weekend",foodS:"WEGA canteen system – mag-log in gamit ang iyong ID number",red:"pula sa iskedyul",
+st:["shift","gabi","weekend","holiday","bakasyon"],hol:"holiday",tv:"Rota day off (TV)",tvY:"kabuuan para sa 2027",tvS:"rota day off",
+remT:"Mga paalala",remP:"Itakda kung kailan nagsisimula at natatapos ang shift mo at gaano kaaga ka paalalahanan ng telepono. Pagkatapos, i-tap ang button at maidadagdag ang mga shift sa kalendaryo ng telepono kasama ang paalala.",
+start:"Simula",endT:"Tapos",leadL:"Paalala bago",go:"Idagdag ang mga shift sa kalendaryo",
+ok:"Tapos na – buksan ang na-download na file at kumpirmahin ang pagdagdag sa kalendaryo.",
+remN:"Kapag binago mo ang oras, i-tap ulit. Papalitan ang mga lumang event (sa Google Calendar) o burahin ang mga ito nang mano-mano.",
+lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"Walang paalala",
+foot:"Kinopya mula sa papel na iskedyul (Disyembre 2026 – Disyembre 2027). Kung may duda, ang papel na iskedyul ang masusunod.",
+H:{"1-1":"Araw ng Republika ng Slovakia","1-6":"Pista ng Tatlong Hari","3-26":"Biyernes Santo","3-29":"Lunes ng Pagkabuhay","5-1":"Araw ng Paggawa","5-8":"Araw ng Tagumpay","7-5":"San Cirilo at San Metodio","8-29":"Pag-aalsang Pambansa ng Slovakia","9-15":"Mahal na Birhen ng Hapis","11-1":"Araw ng mga Santo","12-24":"Bisperas ng Pasko","12-25":"Araw ng Pasko","12-26":"Araw ni San Esteban"}}};
 const CREWS="ABCD",LEADS=[0,15,30,45,60,90,120,180,240,480,720];
 const TVD=[[0,0,0,0],[3,2,2,1],[0,1,2,1],[4,2,1,2],[0,1,2,0],[4,2,1,2],[0,0,2,1],[2,2,0,1],[0,0,0,0],[1,2,2,1],[3,2,2,2],[1,1,2,2],[0,0,0,0]];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const nl=(navigator.language||"sk").toLowerCase();
-let lang=store.get("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":nl.startsWith("uk")||nl.startsWith("ru")?"uk":"en");
+let lang=store.get("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":nl.startsWith("uk")||nl.startsWith("ru")?"uk":nl.startsWith("fil")||nl.startsWith("tl")?"fil":"en");
 if(!TX[lang])lang="sk";
 let T=TX[lang];
 let crew=store.get("crew","A");
@@ -341,7 +358,8 @@ function renderVac(){const ci=CREWS.indexOf(crew);let sch=0;for(let m=1;m<=LAST;
 const CONT=[["sec","+421366332322"],["hr","+421366334555"],["prod","+421910255266"],["oper","+421911255014"],["maint","+421911359139"],["qual","+421911255023"]];
 const CT={sk:{t:"Kontakty Spilatex",sec:"Sekretariát",hr:"Personálne oddelenie",prod:"Vedúci výroby",oper:"Vedúca prevádzky",maint:"Vedúci údržby",qual:"Vedúci kvality",web:"Web spilatex.sk",n:"Kontakty sú z verejnej stránky spilatex.sk."},
 en:{t:"Spilatex contacts",sec:"Reception / office",hr:"HR department",prod:"Production manager",oper:"Plant manager",maint:"Maintenance manager",qual:"Quality manager",web:"Website spilatex.sk",n:"Contacts are taken from the public website spilatex.sk."},
-uk:{t:"Контакти Spilatex",sec:"Секретаріат",hr:"Відділ кадрів",prod:"Керівник виробництва",oper:"Керівниця цеху",maint:"Керівник служби ремонту",qual:"Керівник з якості",web:"Сайт spilatex.sk",n:"Контакти взято з публічного сайту spilatex.sk."}};
+uk:{t:"Контакти Spilatex",sec:"Секретаріат",hr:"Відділ кадрів",prod:"Керівник виробництва",oper:"Керівниця цеху",maint:"Керівник служби ремонту",qual:"Керівник з якості",web:"Сайт spilatex.sk",n:"Контакти взято з публічного сайту spilatex.sk."},
+fil:{t:"Mga contact ng Spilatex",sec:"Opisina / reception",hr:"HR department",prod:"Production manager",oper:"Plant manager",maint:"Maintenance manager",qual:"Quality manager",web:"Website spilatex.sk",n:"Ang mga contact ay mula sa pampublikong website na spilatex.sk."}};
 const fmtTel=t=>t.startsWith("+4219")?t.replace(/^\+421(\d{3})(\d{3})(\d{3})$/,"+421 $1 $2 $3"):t.replace(/^\+421(\d{2})(\d{3})(\d{2})(\d{2})$/,"+421 $1 $2 $3 $4");
 function renderCont(){const C=CT[lang];$("cont").innerHTML=`<h2 style="margin:0 0 4px;font-size:18px;font-weight:800">📞 ${C.t}</h2><p class="note" style="margin:0 0 6px">Spilatex, s.r.o. · Ku Bratke 5, 934 05 Levice</p>
   ${CONT.map(([k,t])=>`<a class="ct" href="tel:${t}"><span><b>${C[k]}</b>${fmtTel(t)}</span><i aria-hidden="true">📞</i></a>`).join("")}
@@ -355,7 +373,7 @@ function renderDetail(){
   const el=$("detail");
   if(!sel){el.innerHTML=`<p class="note" style="margin:0">${esc(T.tap)}</p>`;return}
   const dt=DT(month,sel),hol=T.H[mOf(month)+"-"+sel];
-  el.innerHTML=`<h3>${T.WDL[dt.getDay()]} ${T.date(sel,mOf(month))}${hol?" · "+esc(hol):""}</h3><div class="who">${[...CREWS].map(c=>{const x=cell(month,sel,c),k=kind(x.c);return `<div class="${c===crew?"me":""}"><span>${T.crew} ${c}</span><div class="ic ${k}">${k==="X"?"–":svg(k)}</div><span>${esc(label(x.c))}${work(x.c)&&x.c!=="S"?"<br>"+tr(x.c):""}</span></div>`}).join("")}</div>`+(work(cell(month,sel,crew).c)?`<a class="food" href="http://195.168.48.250/stravovanie/index.php?lng=${lang==="en"?"en":"sk"}" target="_blank" rel="noopener"><span class="fi" aria-hidden="true">🍽</span><span>${esc(T.food)} · ${T.date(sel,mOf(month))}<small>${esc(T.foodS)}</small></span></a><div class="fbtns"><button data-f="day" class="${FOOD.has(fk(month,sel))?"on":""}">${esc(FOOD.has(fk(month,sel))?T.fOn:T.fOff)}</button><button data-f="week">${esc(weekDays(month,sel).every(([m,d])=>FOOD.has(fk(m,d)))?T.fWkOff:T.fWk)}</button></div>${dayExtra()}`:"");
+  el.innerHTML=`<h3>${T.WDL[dt.getDay()]} ${T.date(sel,mOf(month))}${hol?" · "+esc(hol):""}</h3><div class="who">${[...CREWS].map(c=>{const x=cell(month,sel,c),k=kind(x.c);return `<div class="${c===crew?"me":""}"><span>${T.crew} ${c}</span><div class="ic ${k}">${k==="X"?"–":svg(k)}</div><span>${esc(label(x.c))}${work(x.c)&&x.c!=="S"?"<br>"+tr(x.c):""}</span></div>`}).join("")}</div>`+(work(cell(month,sel,crew).c)?`<a class="food" href="http://195.168.48.250/stravovanie/index.php?lng=${lang==="en"||lang==="fil"?"en":"sk"}" target="_blank" rel="noopener"><span class="fi" aria-hidden="true">🍽</span><span>${esc(T.food)} · ${T.date(sel,mOf(month))}<small>${esc(T.foodS)}</small></span></a><div class="fbtns"><button data-f="day" class="${FOOD.has(fk(month,sel))?"on":""}">${esc(FOOD.has(fk(month,sel))?T.fOn:T.fOff)}</button><button data-f="week">${esc(weekDays(month,sel).every(([m,d])=>FOOD.has(fk(m,d)))?T.fWkOff:T.fWk)}</button></div>${dayExtra()}`:"");
 }
 function renderStats(){
   const s=[0,0,0,0,0,TVD[month][CREWS.indexOf(crew)]];
@@ -431,13 +449,14 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.s
 {
 const L={sk:["Vieš si vyrátať výplatu?","Pozri si, koľko ti príde budúci mesiac.","Pozrieť","Zavrieť"],
 en:["Want to know your next pay?","See roughly what you will get next month.","Open","Close"],
-uk:["Хочете знати наступну зарплату?","Подивіться, скільки приблизно отримаєте.","Відкрити","Закрити"]};
+uk:["Хочете знати наступну зарплату?","Подивіться, скільки приблизно отримаєте.","Відкрити","Закрити"],
+fil:["Gusto mo bang malaman ang susunod mong sahod?","Tingnan kung magkano ang matatanggap mo sa susunod na buwan.","Buksan","Isara"]};
 const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const DAY=864e5,now=Date.now(),last=g("payTipLast",0),used=g("payTipUsed",false);
 const gap=(used?21:5)*DAY;
 if(now-last>gap){
   setTimeout(()=>{
-    const nl=(navigator.language||"sk").toLowerCase(),t=L[g("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":nl.startsWith("uk")||nl.startsWith("ru")?"uk":"en")]||L.sk,el=document.getElementById("payTip");
+    const nl=(navigator.language||"sk").toLowerCase(),t=L[g("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":nl.startsWith("uk")||nl.startsWith("ru")?"uk":nl.startsWith("fil")||nl.startsWith("tl")?"fil":"en")]||L.sk,el=document.getElementById("payTip");
     document.getElementById("ptT").textContent=t[0];document.getElementById("ptP").textContent=t[1];
     document.getElementById("ptGo").textContent=t[2];document.getElementById("ptX").setAttribute("aria-label",t[3]);
     el.style.display="flex";s("payTipLast",now);
