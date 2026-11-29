@@ -118,9 +118,20 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
 .tab a{display:grid;place-items:center;width:56px;height:44px;border-radius:14px;color:#5d6a82;font-size:22px}
 .tab a.on{color:var(--mint);background:#3ee6b815}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.day{transition:none}}
+#intro{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none}
+#intro .in{max-width:520px;margin:0 auto;min-height:100%;box-sizing:border-box;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+#intro h1{font-size:30px;line-height:1.15;margin:0}#intro p{margin:0;color:var(--mut);font-weight:600;font-size:15px}
+#intro .dots{display:flex;gap:6px}#intro .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}#intro .dots i.on{background:var(--mint);width:22px;border-radius:4px}
+#intro .big{display:grid;grid-template-columns:1fr 1fr;gap:10px}#intro .big button{min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:18px}
+#intro .big button[aria-pressed=true]{border-color:var(--mint);background:#3ee6b81a;color:var(--mint)}
+#intro .ft{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:12px 14px}#intro .ft b{display:block;font-size:15px}#intro .ft span{font-size:13px;color:var(--mut);font-weight:600}#intro .ft .ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--deep);color:var(--mint);font-size:18px}
+#intro .nx{margin-top:auto;min-height:54px;border:0;border-radius:16px;background:var(--mint);color:var(--mintT);font-weight:800;font-size:17px}
+#intro .bk{border:0;background:none;color:var(--mut);font-weight:700;min-height:44px}
+.again{border:0;background:none;color:var(--mint);font-weight:700;font-size:13px;padding:8px 0;min-height:44px}
 </style>
 </head>
 <body>
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="inH"><div class="in" id="inBox"></div></div>
 <div class="wrap">
   <div class="row head" id="top">
     <div><small id="today"></small><h1 id="title"></h1></div>
@@ -151,6 +162,7 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
   </section>
   <section class="card" id="cont"></section>
   <p class="note" id="foot"></p>
+  <button class="again" id="introAgain"></button>
 </div>
 <nav class="tab" aria-label="Menu"><a href="#top" class="on" id="t1"></a><a href="#cal" id="t2"></a><a href="#rem" id="t3"></a><a href="vyplata.html" id="t4" aria-label="Výplata" style="font-size:20px;font-weight:800">€</a><a href="videa.html" id="t5" aria-label="Videá / Videos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></a></nav>
 <script>
@@ -409,7 +421,7 @@ function makeICS(){
   L.push("END:VCALENDAR");return L.join(String.fromCharCode(13,10))+String.fromCharCode(13,10);
 }
 function mine(){renderCrews();renderHero();renderMonth();renderVac()}
-function all(){renderStatic();mine();renderLegend();renderCont();$("oFood").checked=OPT.food;$("oFoodL").textContent=T.oFood}
+function all(){renderStatic();mine();renderLegend();renderCont();$("oFood").checked=OPT.food;$("oFoodL").textContent=T.oFood;$("introAgain").textContent=(IX[lang]||IX.sk).again}
 $("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;T=TX[lang];store.set("lang",lang);all()});
 $("crews").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;crew=b.dataset.c;store.set("crew",crew);mine()});
 $("detail").addEventListener("click",e=>{const v=e.target.closest("[data-v]"),o=e.target.closest("[data-o]");
@@ -436,7 +448,25 @@ $("go").addEventListener("click",()=>{
 });
 const tabs=[["t1","top"],["t2","cal"],["t3","rem"]];
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){for(const [t,s] of tabs)$(t).classList.toggle("on",s===en.target.id)}},{rootMargin:"-40% 0px -55% 0px"});for(const [,s] of tabs)io.observe($(s))}
+const IX={sk:{h1:"Vitaj v rozpise zmien Spilatex",p1:"Tvoj rozpis zmien vždy po ruke – aj bez papiera na nástenke. Najprv si vyber jazyk.",h2:"Ktorá je tvoja zmena?",p2:"Podľa nej ti ukážeme tvoje dni. Neskôr to môžeš kedykoľvek zmeniť hore na obrazovke.",h3:"Čo tu nájdeš",f:[["📅","Kalendár zmien","Ranná, poobedná, nočná – ťukni na deň a uvidíš, kto robí."],["🔔","Pripomienky","Zmeny a objednanie obeda priamo do kalendára v telefóne."],["🍽","Obedy","Objednanie cez WEGA a označenie objednaných dní."],["€","Výplata","Orientačný výpočet budúcej výplaty."],["▶","Zaškoľovanie","Videá, kvíz a slovník odborných výrazov."]],priv:"🔒 Všetko, čo si tu zadáš, ostáva len v tvojom telefóne.",next:"Ďalej",back:"Späť",go:"Začať",again:"Zobraziť úvod znova",crew:"Zmena"},
+en:{h1:"Welcome to the Spilatex shift schedule",p1:"Your shift schedule always at hand – no need for the paper on the notice board. First, choose your language.",h2:"Which shift are you on?",p2:"We will show your days based on it. You can change it any time at the top of the screen.",h3:"What you will find here",f:[["📅","Shift calendar","Morning, afternoon, night – tap a day to see who is working."],["🔔","Reminders","Shifts and meal ordering straight into your phone calendar."],["🍽","Meals","Order via WEGA and mark the days you ordered."],["€","Pay","An estimate of your next pay."],["▶","Training","Videos, a quiz and a glossary of work terms."]],priv:"🔒 Everything you enter here stays only on your phone.",next:"Next",back:"Back",go:"Start",again:"Show the intro again",crew:"Shift"},
+uk:{h1:"Вітаємо в графіку змін Spilatex",p1:"Ваш графік змін завжди під рукою – без паперу на дошці оголошень. Спершу оберіть мову.",h2:"Яка ваша зміна?",p2:"За нею ми покажемо ваші дні. Змінити можна будь-коли вгорі екрана.",h3:"Що тут є",f:[["📅","Календар змін","Ранкова, денна, нічна – торкніться дня, щоб побачити, хто працює."],["🔔","Нагадування","Зміни й замовлення обіду прямо в календар телефону."],["🍽","Обіди","Замовлення через WEGA і позначення замовлених днів."],["€","Зарплата","Орієнтовний розрахунок наступної зарплати."],["▶","Навчання","Відео, тест і словник робочих термінів."]],priv:"🔒 Усе, що ви тут вводите, залишається лише у вашому телефоні.",next:"Далі",back:"Назад",go:"Почати",again:"Показати вступ знову",crew:"Зміна"},
+fil:{h1:"Maligayang pagdating sa iskedyul ng shift ng Spilatex",p1:"Laging nasa kamay mo ang iskedyul ng shift – hindi na kailangan ang papel sa bulletin board. Pumili muna ng wika.",h2:"Anong shift ka?",p2:"Ipapakita namin ang mga araw mo batay dito. Mababago mo ito anumang oras sa itaas ng screen.",h3:"Ano ang makikita mo rito",f:[["📅","Kalendaryo ng shift","Umaga, hapon, gabi – i-tap ang araw para makita kung sino ang may pasok."],["🔔","Mga paalala","Mga shift at pag-order ng tanghalian diretso sa kalendaryo ng telepono."],["🍽","Pagkain","Mag-order sa WEGA at markahan ang mga araw na na-order."],["€","Sahod","Tantiya ng susunod mong sahod."],["▶","Training","Mga video, quiz at glosaryo ng mga termino sa trabaho."]],priv:"🔒 Lahat ng ilalagay mo rito ay nananatili lang sa iyong telepono.",next:"Susunod",back:"Bumalik",go:"Simulan",again:"Ipakita ulit ang intro",crew:"Shift"}};
+let ist=0;
+function renderIntro(){const I=IX[lang]||IX.sk,dots=`<div class="dots" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i===ist?"on":""}"></i>`).join("")}</div>`;let h="";
+  if(ist===0)h=`${dots}<h1 id="inH">${esc(I.h1)}</h1><p>${esc(I.p1)}</p><div class="big">${[["sk","Slovenčina"],["en","English"],["uk","Українська"],["fil","Filipino"]].map(([l,n])=>`<button data-il="${l}" aria-pressed="${l===lang}">${n}</button>`).join("")}</div><button class="nx" data-in="1">${esc(I.next)}</button>`;
+  else if(ist===1)h=`${dots}<h1 id="inH">${esc(I.h2)}</h1><p>${esc(I.p2)}</p><div class="big">${[...CREWS].map(c=>`<button data-ic="${c}" aria-pressed="${c===crew}">${esc(I.crew)} ${c}</button>`).join("")}</div><button class="nx" data-in="2">${esc(I.next)}</button><button class="bk" data-in="0">${esc(I.back)}</button>`;
+  else h=`${dots}<h1 id="inH">${esc(I.h3)}</h1>${I.f.map(([i,t,d])=>`<div class="ft"><span class="ic" aria-hidden="true">${i}</span><div><b>${esc(t)}</b><span>${esc(d)}</span></div></div>`).join("")}<p>${esc(I.priv)}</p><button class="nx" data-in="done">${esc(I.go)}</button><button class="bk" data-in="1">${esc(I.back)}</button>`;
+  $("inBox").innerHTML=h;$("introAgain").textContent=I.again}
+function openIntro(){ist=0;renderIntro();$("intro").style.display="block";document.body.style.overflow="hidden"}
+$("intro").addEventListener("click",e=>{const l=e.target.closest("[data-il]"),c=e.target.closest("[data-ic]"),n=e.target.closest("[data-in]");
+  if(l){lang=l.dataset.il;T=TX[lang];store.set("lang",lang);all();renderIntro();return}
+  if(c){crew=c.dataset.ic;store.set("crew",crew);mine();renderIntro();return}
+  if(n){if(n.dataset.in==="done"){store.set("introDone",true);$("intro").style.display="none";document.body.style.overflow="";scrollTo(0,0);return}ist=+n.dataset.in;renderIntro();$("intro").scrollTop=0}});
+$("introAgain").addEventListener("click",openIntro);
+
 all();
+if(!store.get("introDone",false)&&localStorage.getItem("crew")===null)openIntro();
 }
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 </script>
