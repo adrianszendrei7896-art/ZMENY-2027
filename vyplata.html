@@ -169,7 +169,7 @@ const CREWS="ABCD";
 const BANDS={2026:[3665.28,5029.10,6250.86],2027:[3808.34,5225.39,6494.84]};
 const MONTHS=[].concat(Array.from({length:13},(_,i)=>({k:(i?2027:2026)+"-"+String(i?i:12).padStart(2,"0"),y:i?2027:2026,m:i?i:12,i})));
 const TX={
-sk:{title:"Výplata – Spilatex",back:"← Rozpis zmien",h1:"Výplata",gross:"Hrubá mzda",net:"Čistá mzda",
+sk:{title:"Výplata – Spilatex",back:"← Spilatex",h1:"Výplata",gross:"Hrubá mzda",net:"Čistá mzda",
 warn1:"<b>Výpočet je len orientačný.</b> Skutočná výplata sa môže líšiť. Záväzná je vždy výplatná páska. Ak ti niečo nesedí, obráť sa na mzdovú účtáreň.",
 warn2:"<b style=\"color:var(--mint)\">Tvoje údaje vidíš len ty.</b> Každý, kto appku používa, vidí iba svoje vlastné údaje. Ukladajú sa len v jeho telefóne a nikto iný k nim nemá prístup, ani kolegovia, ani autor appky.",
 mH:"Tento mesiac zadávaš ty",mP:"Kým nepoznáš sumy, predvyplní sa minulý mesiac.",l_qlp:"QLP (€)",l_odm:"Mesačná odmena (€)",l_extra:"13. / 14. plat, prémia alebo iný príjem (€)",extra:"13. / 14. plat, prémia",l_s_ddsP:"Spilatex prispieva na 3. pilier 2 % z hrubej mzdy (ak máš zmluvu) – vyrátať automaticky",l_ot:"Nadčas (hodiny)",l_otSo:"z toho v sobotu (h)",l_otNe:"z toho v nedeľu (h)",l_obedy:"Obedy (počet)",
@@ -187,7 +187,7 @@ OD:["Zdravotné poistenie","Nemocenské poistenie","Starobné poistenie","Invali
 tax:"Preddavok na daň",bonus:"bonus",strav:"Stravné",obedov:"obedov",ddsMe:"3. pilier – môj príspevok",ddsMes:"ide na tvoj účet v DDS",pay:"Na účet",
 pil:(t,m,f,y,r)=>`<b>Do 3. piliera tento mesiac: ${t}</b> (ty ${m} + firma ${f}). Za rok to je ${y}. Svoje príspevky si v ročnom zúčtovaní alebo daňovom priznaní odpočítaš zo základu dane, najviac 180 € ročne. Vráti sa ti tak až <b>${r}</b>.`,
 yH:"Prehľad za rok",yP:"Odhad podľa rozpisu a toho, čo si zadal. Svetlejšie mesiace sú len odhad.",yTot:"Spolu za rok 2027",yRef:"Z 3. piliera sa ti v ročnom zúčtovaní vráti až",otNote:" Nadčasy sú načítané zo zápisov v rozpise.",pilOff:"Sporenie v 3. pilieri si zapneš v nastaveniach."},
-en:{title:"Pay – Spilatex",back:"← Shift schedule",h1:"Pay",gross:"Gross pay",net:"Net pay",
+en:{title:"Pay – Spilatex",back:"← Spilatex",h1:"Pay",gross:"Gross pay",net:"Net pay",
 warn1:"<b>This is only an estimate.</b> Your actual pay may differ. Your payslip is always what counts. If something doesn't match, ask the payroll office.",
 warn2:"<b style=\"color:var(--mint)\">Only you can see your data.</b> Everyone who uses the app sees only their own data. It is stored only on their phone and nobody else can access it, not coworkers and not the app's author.",
 mH:"You enter this month",mP:"Until you know the amounts, last month's values are filled in.",l_qlp:"QLP (€)",l_odm:"Monthly bonus (€)",l_extra:"13th / 14th salary, bonus or other income (€)",extra:"13th / 14th salary, bonus",l_s_ddsP:"Spilatex pays 2% of gross pay into the 3rd pillar (if you have a contract) – calculate automatically",l_ot:"Overtime (hours)",l_otSo:"of which Saturday (h)",l_otNe:"of which Sunday (h)",l_obedy:"Lunches (count)",
@@ -205,7 +205,7 @@ OD:["Health insurance","Sickness insurance","Old-age insurance","Disability insu
 tax:"Income tax advance",bonus:"bonus",strav:"Meals",obedov:"lunches",ddsMe:"3rd pillar – my contribution",ddsMes:"goes to your pension savings account",pay:"To your account",
 pil:(t,m,f,y,r)=>`<b>To the 3rd pillar this month: ${t}</b> (you ${m} + employer ${f}). That is ${y} a year. You can deduct your own contributions from your tax base in the annual tax settlement or tax return, up to €180 a year. That gets you up to <b>${r}</b> back.`,
 yH:"Year overview",yP:"Estimate from the schedule and what you entered. Lighter months are only estimates.",yTot:"Total for 2027",yRef:"Your 3rd pillar gets you back up to",otNote:" Overtime is loaded from your entries in the schedule.",pilOff:"Turn on 3rd pillar savings in Settings."},
-uk:{title:"Зарплата – Spilatex",back:"← Графік змін",h1:"Зарплата",gross:"Брутто",net:"Чиста зарплата",
+uk:{title:"Зарплата – Spilatex",back:"← Spilatex",h1:"Зарплата",gross:"Брутто",net:"Чиста зарплата",
 warn1:"<b>Розрахунок лише орієнтовний.</b> Фактична зарплата може відрізнятися. Завжди діє розрахунковий листок. Якщо щось не сходиться, зверніться до бухгалтерії.",
 warn2:"<b style=\"color:var(--mint)\">Ваші дані бачите лише ви.</b> Кожен, хто користується застосунком, бачить лише свої дані. Вони зберігаються тільки в його телефоні, і ніхто інший не має до них доступу — ні колеги, ні автор застосунку.",
 mH:"Цього місяця вводите ви",mP:"Поки не знаєте суми, підставляються дані минулого місяця.",l_qlp:"QLP (€)",l_odm:"Місячна премія (€)",l_extra:"13-та / 14-та зарплата, премія чи інший дохід (€)",extra:"13-та / 14-та зарплата, премія",l_s_ddsP:"Spilatex сплачує в 3-й стовп 2 % від брутто (якщо є договір) – рахувати автоматично",l_ot:"Понаднормові (год)",l_otSo:"з них у суботу (год)",l_otNe:"з них у неділю (год)",l_obedy:"Обіди (кількість)",
@@ -223,7 +223,7 @@ OD:["Медичне страхування","Страхування на вип�
 tax:"Аванс податку",bonus:"бонус",strav:"Харчування",obedov:"обідів",ddsMe:"3-й стовп – мій внесок",ddsMes:"йде на ваш пенсійний рахунок у DDS",pay:"На рахунок",
 pil:(t,m,f,y,r)=>`<b>У 3-й стовп цього місяця: ${t}</b> (ви ${m} + фірма ${f}). За рік це ${y}. Свої внески можна відрахувати з податкової бази в річному перерахунку або податковій декларації, максимум 180 € на рік. Так вам повернеться до <b>${r}</b>.`,
 yH:"Огляд за рік",yP:"Оцінка за графіком і тим, що ви ввели. Світліші місяці – лише оцінка.",yTot:"Разом за 2027 рік",yRef:"Із 3-го стовпа в річному перерахунку повернеться до",otNote:" Понаднормові завантажено з ваших записів у графіку.",pilOff:"Заощадження в 3-му стовпі вмикаються в налаштуваннях."},
-fil:{title:"Sahod – Spilatex",back:"← Iskedyul ng shift",h1:"Sahod",gross:"Gross",net:"Net na sahod",
+fil:{title:"Sahod – Spilatex",back:"← Spilatex",h1:"Sahod",gross:"Gross",net:"Net na sahod",
 warn1:"<b>Tantiya lang ang kalkulasyong ito.</b> Maaaring iba ang aktuwal na sahod. Ang payslip ang laging masusunod. Kung may hindi tugma, magtanong sa payroll / accounting.",
 warn2:"<b style=\"color:var(--mint)\">Ikaw lang ang nakakakita ng iyong data.</b> Bawat gumagamit ng app ay sarili lang niyang data ang nakikita. Nakaimbak lang ito sa kanyang telepono at walang ibang may access dito — hindi ang mga katrabaho, hindi rin ang gumawa ng app.",
 mH:"Ikaw ang maglalagay ngayong buwan",mP:"Habang hindi mo pa alam ang halaga, gagamitin ang data noong nakaraang buwan.",l_qlp:"QLP (€)",l_odm:"Buwanang bonus (€)",l_extra:"13th / 14th month pay, bonus o iba pang kita (€)",extra:"13th / 14th month pay, bonus",l_s_ddsP:"Nagbabayad ang Spilatex ng 2 % ng gross sa 3rd pillar (kung may kontrata) – kalkulahin nang awtomatiko",l_ot:"Overtime (oras)",l_otSo:"dito, tuwing Sabado (oras)",l_otNe:"dito, tuwing Linggo (oras)",l_obedy:"Tanghalian (bilang)",
