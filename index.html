@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Rozpis zmien Spilatex</title>
-<link rel="manifest" href="manifest.json?v=3">
+<title>Spilatex</title>
+<link rel="manifest" href="manifest.json?v=4">
 <meta name="theme-color" content="#1c2433">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="icon" type="image/png" href="icon-192_1.png?v=3">
@@ -197,7 +197,7 @@ dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'};
 const svg=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
 const pl=(n,a,b,c)=>n===1?a:n>=2&&n<=4?b:c;
 const TX={
-sk:{title:"Rozpis zmien Spilatex",crew:"Zmena",prev:"Predchádzajúci mesiac",next:"Ďalší mesiac",
+sk:{title:"Spilatex",crew:"Zmena",prev:"Predchádzajúci mesiac",next:"Ďalší mesiac",
 MN:["Január","Február","Marec","Apríl","Máj","Jún","Júl","August","September","Október","November","December"],
 WD:["Po","Ut","St","Št","Pi","So","Ne"],WDL:["Nedeľa","Pondelok","Utorok","Streda","Štvrtok","Piatok","Sobota"],
 date:(d,m)=>d+". "+m+".",today:"Dnes",next1:"Najbližšie",first:"Najbližšie",end:"Koniec rozpisu",
@@ -214,7 +214,7 @@ remN:"Keď zmeníš čas, ťukni znova. Staré udalosti v kalendári sa prepíš
 lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"Bez pripomienky",
 foot:"Prepísané z papierového rozpisu (december 2026 – december 2027). Pri nejasnostiach platí papierový rozpis.",
 H:{"1-1":"Deň vzniku SR","1-6":"Zjavenie Pána","3-26":"Veľký piatok","3-29":"Veľkonočný pondelok","5-1":"Sviatok práce","5-8":"Deň víťazstva","7-5":"Sv. Cyril a Metod","8-29":"Výročie SNP","9-15":"Sedembolestná P. Mária","11-1":"Všetkých svätých","12-24":"Štedrý deň","12-25":"1. sviatok vianočný","12-26":"2. sviatok vianočný"}},
-en:{title:"Spilatex shift schedule",crew:"Shift",prev:"Previous month",next:"Next month",
+en:{title:"Spilatex",crew:"Shift",prev:"Previous month",next:"Next month",
 MN:["January","February","March","April","May","June","July","August","September","October","November","December"],
 WD:["Mo","Tu","We","Th","Fr","Sa","Su"],WDL:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
 date:(d,m)=>d+"/"+m,today:"Today",next1:"Next",first:"Next",end:"End of schedule",
@@ -231,7 +231,7 @@ remN:"If you change a time, tap again. Old events are replaced (in Google Calend
 lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"No reminder",
 foot:"Copied from the paper schedule (December 2026 – December 2027). If in doubt, the paper schedule applies.",
 H:{"1-1":"Slovak Republic Day","1-6":"Epiphany","3-26":"Good Friday","3-29":"Easter Monday","5-1":"Labour Day","5-8":"Victory Day","7-5":"Sts Cyril and Methodius","8-29":"Slovak National Uprising","9-15":"Our Lady of Sorrows","11-1":"All Saints' Day","12-24":"Christmas Eve","12-25":"Christmas Day","12-26":"St Stephen's Day"}},
-uk:{title:"Графік змін Spilatex",crew:"Зміна",prev:"Попередній місяць",next:"Наступний місяць",
+uk:{title:"Spilatex",crew:"Зміна",prev:"Попередній місяць",next:"Наступний місяць",
 MN:["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"],
 WD:["Пн","Вт","Ср","Чт","Пт","Сб","Нд"],WDL:["Неділя","Понеділок","Вівторок","Середа","Четвер","Пʼятниця","Субота"],
 date:(d,m)=>d+"."+m+".",today:"Сьогодні",next1:"Найближча",first:"Найближча",end:"Кінець графіка",
@@ -248,7 +248,7 @@ remN:"Якщо змінили час, натисніть ще раз. Старі
 lead:m=>m<60?m+" хв":m%60?Math.floor(m/60)+" год "+m%60+" хв":m/60+" год",none:"Без нагадування",
 foot:"Переписано з паперового графіка (грудень 2026 – грудень 2027). У разі сумнівів діє паперовий графік.",
 H:{"1-1":"День Словацької Республіки","1-6":"Богоявлення","3-26":"Страсна пʼятниця","3-29":"Великодній понеділок","5-1":"День праці","5-8":"День перемоги","7-5":"Св. Кирило і Мефодій","8-29":"Річниця СНП","9-15":"Богородиці Семи Скорбот","11-1":"День усіх святих","12-24":"Святвечір","12-25":"Різдво","12-26":"Другий день Різдва"}},
-fil:{title:"Iskedyul ng shift – Spilatex",crew:"Shift",prev:"Nakaraang buwan",next:"Susunod na buwan",
+fil:{title:"Spilatex",crew:"Shift",prev:"Nakaraang buwan",next:"Susunod na buwan",
 MN:["Enero","Pebrero","Marso","Abril","Mayo","Hunyo","Hulyo","Agosto","Setyembre","Oktubre","Nobyembre","Disyembre"],
 WD:["Lun","Mar","Miy","Huw","Biy","Sab","Lin"],WDL:["Linggo","Lunes","Martes","Miyerkules","Huwebes","Biyernes","Sabado"],
 date:(d,m)=>d+"/"+m,today:"Ngayon",next1:"Susunod",first:"Susunod",end:"Tapos na ang iskedyul",
