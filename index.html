@@ -334,7 +334,7 @@ function renderMonth(){
   let h=T.WD.map((w,i)=>`<div class="wd${i>4?" we":""}">${w}</div>`).join("")+"<div class='blank'></div>".repeat(first);
   for(let d=1;d<=dim(month);d++){
     const x=cell(month,d,crew),pv=VAC.has(fk(month,d))&&work(x.c),k=pv?"V":kind(x.c),hol=T.H[mOf(month)+"-"+d];
-    const cls=["day",k,hol?"hol":"",x.red?"red":"",inY&&month===sm&&d===sd?"today":"",sel===d?"sel":""].filter(Boolean).join(" ");
+    const cls=["day",k,hol?"hol":"",inY&&month===sm&&d===sd?"today":"",sel===d?"sel":""].filter(Boolean).join(" ");
     const inner=k==="X"?(x.c==="-"?"<span class='t'>–</span>":""):"RDN".includes(k)?"<span class='l'>"+k+"</span>":svg(k);
     h+=`<button class="${cls}" data-d="${d}" aria-label="${T.date(d,mOf(month))} ${esc(label(x.c))}"><span class="n">${d}</span>${inner}${FOOD.has(fk(month,d))&&!pv?"<span class='fd' aria-hidden='true'>🍽</span>":""}${OTL[fk(month,d)]?"<span class='ot'>+"+OTL[fk(month,d)]+"</span>":""}</button>`;
   }
@@ -382,7 +382,7 @@ function renderCont(){const C=CT[lang];$("cont").innerHTML=`<h2 style="margin:0 
   <a class="ct" href="http://spilatex.sk" target="_blank" rel="noopener" style="border-bottom:0"><span><b>${C.web}</b>www.spilatex.sk</span><i aria-hidden="true">↗</i></a>
   <p class="note" style="margin:6px 0 0">${C.n}</p>`}
 function renderLegend(){
-  $("legend").innerHTML=["R","D","N","S","V"].map(k=>`<span><span class="${k}" style="width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:800">${"RDN".includes(k)?k:svg(k)}</span>${esc(k==="V"?T.vac:T.names[k])}${"RDN".includes(k)?" "+tr(k).replace(/:00/g,""):""}</span>`).join("")+`<span><span style="width:6px;height:6px;border-radius:50%;background:var(--mint)"></span>${esc(T.hol)}</span><span><span style="width:6px;height:6px;border-radius:50%;background:var(--red)"></span>${esc(T.red)}</span><span><span style="font-size:12px">🍽</span>${esc(T.fLeg)}</span>`;
+  $("legend").innerHTML=["R","D","N","S","V"].map(k=>`<span><span class="${k}" style="width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:800">${"RDN".includes(k)?k:svg(k)}</span>${esc(k==="V"?T.vac:T.names[k])}${"RDN".includes(k)?" "+tr(k).replace(/:00/g,""):""}</span>`).join("")+`<span><span style="width:6px;height:6px;border-radius:50%;background:var(--mint)"></span>${esc(T.hol)}</span><span><span style="font-size:12px">🍽</span>${esc(T.fLeg)}</span>`;
 }
 function renderDetail(){
   const el=$("detail");
