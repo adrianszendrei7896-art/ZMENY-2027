@@ -130,6 +130,7 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
 .firm{background:var(--card);border:1px solid #3ee6b855;border-radius:20px;padding:14px;margin:12px 0;display:flex;flex-direction:column;gap:10px}.firm b{display:block;font-size:18px;font-weight:800}.firm span{font-size:13px;color:var(--mut);font-weight:600}.firm .fb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#xmas{position:relative;overflow:hidden;background:linear-gradient(135deg,#7a1f2b,#1f4d3a);border-radius:20px;padding:14px 16px;margin:12px 0;display:flex;gap:12px;align-items:center}#xmas[hidden]{display:none}#xmas .xi{font-size:38px;line-height:1;flex:none;position:relative;z-index:1}#xmas .xt{position:relative;z-index:1}#xmas b{display:block;font-size:18px;font-weight:800;color:#fff}#xmas span{display:block;font-size:13px;font-weight:600;color:#f3e6c8}#xmas i{position:absolute;top:-12px;color:#fff;opacity:.7;font-style:normal;animation:xs linear infinite;pointer-events:none}@keyframes xs{to{transform:translateY(130px) rotate(180deg)}}@media(prefers-reduced-motion:reduce){#xmas i{display:none}}.firm .fb a{min-height:44px;display:grid;place-items:center;border-radius:12px;background:var(--mint);color:var(--mintT);font-weight:800;font-size:13px;text-decoration:none;text-align:center;padding:0 4px}
 .again{border:0;background:none;color:var(--mint);font-weight:700;font-size:13px;padding:8px 0;min-height:44px}
 </style>
+<script data-goatcounter="https://spilatex.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="inH"><div class="in" id="inBox"></div></div>
@@ -424,7 +425,8 @@ function makeICS(){
       ev("spilatex-food-"+crew+"-"+key+"@github.io",st,15,T.remFood+" "+(wk?T.remWk+" ":"")+days.map(x=>T.date(x.getDate(),x.getMonth()+1)).join(", "))}}
   L.push("END:VCALENDAR");return L.join(String.fromCharCode(13,10))+String.fromCharCode(13,10);
 }
-function mine(){renderCrews();renderHero();renderMonth();renderVac();renderRemC()}
+function gcCrew(c){try{const k="gcCrew"+c+new Date().toDateString();if(localStorage.getItem(k))return;const go=()=>{if(window.goatcounter&&goatcounter.count){goatcounter.count({path:"zmena-"+c,title:"Zmena "+c,event:true});localStorage.setItem(k,"1")}else setTimeout(go,1500)};go()}catch(e){}}
+function mine(){gcCrew(crew);renderCrews();renderHero();renderMonth();renderVac();renderRemC()}
 const RC={sk:c=>`Pre tvoju zmenu ${c}: telefón ťa upozorní len na tvoje ranné, D a nočné podľa rozpisu zmeny ${c}.`,en:c=>`For your crew ${c}: your phone reminds you only of your own morning, D and night shifts from crew ${c}'s schedule.`,uk:c=>`Для твоєї зміни ${c}: телефон нагадає лише про твої ранкові, денні та нічні зміни за графіком зміни ${c}.`,fil:c=>`Para sa crew ${c}: ipapaalala lang ng telepono ang sarili mong umaga, D at gabi ayon sa iskedyul ng crew ${c}.`};
 function renderRemC(){$("remC").textContent=(RC[lang]||RC.sk)(crew==="J"?cn(crew):crew);$("go").innerHTML=svg("dl")+"<span>"+esc(T.go)+" · "+esc(cn(crew))+"</span>"}
 function all(){renderStatic();mine();renderLegend();renderCont();$("oFood").checked=OPT.food;$("oFoodL").textContent=T.oFood;$("introAgain").textContent=(IX[lang]||IX.sk).again;renderFirmCard()}
