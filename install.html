@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nainštaluj si appku Spilatex</title>
+<meta name="description" content="Rozpis zmien, výplata, obedy, zaškoľovacie videá a chat s kolegami – appka Spilatex do telefónu.">
+<meta property="og:title" content="📲 Appka Spilatex – nainštaluj si ju">
+<meta property="og:description" content="Rozpis zmien, výplata, obedy, videá a chat s kolegami. Ťukni a nainštaluj.">
+<meta property="og:image" content="https://adrianszendrei7896-art.github.io/ZMENY-2027/icon-512_1.png?v=3">
+<meta property="og:url" content="https://adrianszendrei7896-art.github.io/ZMENY-2027/install.html">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1c2433">
+<link rel="manifest" href="manifest.json?v=4">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spilatex">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1c2433;--card:#263149;--deep:#151c28;--line:#34425e;--ink:#e8edf5;--mut:#8a97ad;--mint:#3ee6b8;--mintT:#0d2a22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Manrope,system-ui,sans-serif;min-height:100vh}
+.app{max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px 30px}
+.lang{display:flex;gap:4px;background:var(--deep);border-radius:14px;padding:4px;width:max-content;margin-left:auto}
+.lang button{border:0;background:none;color:var(--mut);font:inherit;font-weight:700;font-size:13px;border-radius:10px;min-height:34px;padding:0 10px}
+.lang button[aria-pressed=true]{background:var(--mint);color:var(--mintT)}
+.logo{display:flex;align-items:center;gap:14px;margin:22px 0 8px}
+.logo img{width:72px;height:72px;border-radius:18px;box-shadow:0 8px 24px #0006}
+h1{margin:0;font-size:26px;line-height:1.15;font-weight:800}
+.sub{color:var(--mut);font-weight:600;margin:6px 0 18px}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;border:0;border-radius:18px;background:var(--mint);color:var(--mintT);font:inherit;font-size:19px;font-weight:800;text-decoration:none;box-shadow:0 8px 22px #3ee6b833;cursor:pointer}
+.ghost{display:block;text-align:center;margin-top:14px;color:var(--mint);font-weight:700;text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:16px 0}
+.card h2{margin:0 0 10px;font-size:18px}
+ol{margin:0;padding:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:10px 0;font-weight:600}
+ol li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--mintT);display:grid;place-items:center;font-weight:800;font-size:14px}
+.k{display:inline-block;background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:0 7px;font-weight:800;white-space:nowrap}
+.ok{text-align:center;font-size:18px;font-weight:800;color:var(--mint)}
+.arrow{position:fixed;top:58px;right:14px;font-size:44px;color:var(--mint);animation:b 1s ease-in-out infinite;pointer-events:none}
+.arrow.bl{top:auto;bottom:10px;right:auto;left:50%;transform:translateX(-50%)}
+@keyframes b{50%{translate:0 8px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="lang" id="lang"><button data-l="sk">SK</button><button data-l="en">EN</button><button data-l="uk">UA</button><button data-l="fil">FIL</button></div>
+  <div class="logo"><img src="icon-192_1.png?v=3" alt=""><div><h1 id="h1"></h1></div></div>
+  <p class="sub" id="sub"></p>
+  <div id="box"></div>
+</div>
+<div class="arrow" id="arrow" hidden>⬆</div>
+<script>
+"use strict";
+const APP=new URL("./",location.href).href, HERE=location.href.split("#")[0];
+const TX={
+sk:{h1:"Appka Spilatex",sub:"Rozpis zmien, výplata, obedy, zaškoľovacie videá a chat s kolegami.",
+ iabH:"Najprv otvor stránku v prehliadači",iabBtn:"Otvoriť v prehliadači",
+ iabAnd:["Ťukni na tlačidlo hore.","Ak sa nič nestane: vpravo hore ťukni na <span class=k>⋮</span> a vyber <span class=k>Otvoriť v Chrome</span> / <span class=k>Otvoriť v prehliadači</span>."],
+ iabIos:["Ťukni na tlačidlo hore.","Ak sa nič nestane: vpravo hore (alebo dole) ťukni na <span class=k>⋯</span> a vyber <span class=k>Otvoriť v Safari</span> / <span class=k>Otvoriť v prehliadači</span>."],
+ inst:"📲 Inštalovať appku",instH:"Ako nainštalovať",
+ and:["Vpravo hore ťukni na <span class=k>⋮</span>.","Vyber <span class=k>Inštalovať aplikáciu</span> alebo <span class=k>Pridať na plochu</span>.","Potvrď <span class=k>Inštalovať</span>. Appka Spilatex bude na ploche."],
+ ios:["Dole ťukni na <span class=k>Zdieľať ⬆</span> (v novom iOS najprv na <span class=k>⋯</span>).","Posuň nižšie a vyber <span class=k>Pridať na plochu</span>.","Vpravo hore ťukni <span class=k>Pridať</span>. Appka Spilatex bude na ploche."],
+ iosOther:"Na iPhone sa appka dá nainštalovať len zo Safari. Skopíruj odkaz a otvor ho v Safari.",copy:"📋 Skopírovať odkaz",copied:"✓ Skopírované",
+ done:"✅ Appka je nainštalovaná – nájdeš ju na ploche.",open:"Otvoriť appku bez inštalácie →",openApp:"Otvoriť appku"},
+en:{h1:"Spilatex app",sub:"Shift schedule, pay, meals, training videos and chat with colleagues.",
+ iabH:"First open the page in your browser",iabBtn:"Open in browser",
+ iabAnd:["Tap the button above.","If nothing happens: tap <span class=k>⋮</span> at the top right and choose <span class=k>Open in Chrome</span> / <span class=k>Open in browser</span>."],
+ iabIos:["Tap the button above.","If nothing happens: tap <span class=k>⋯</span> at the top (or bottom) right and choose <span class=k>Open in Safari</span> / <span class=k>Open in browser</span>."],
+ inst:"📲 Install the app",instH:"How to install",
+ and:["Tap <span class=k>⋮</span> at the top right.","Choose <span class=k>Install app</span> or <span class=k>Add to Home screen</span>.","Confirm <span class=k>Install</span>. Spilatex will be on your home screen."],
+ ios:["Tap <span class=k>Share ⬆</span> at the bottom (on new iOS first tap <span class=k>⋯</span>).","Scroll down and choose <span class=k>Add to Home Screen</span>.","Tap <span class=k>Add</span> at the top right. Spilatex will be on your home screen."],
+ iosOther:"On iPhone the app can only be installed from Safari. Copy the link and open it in Safari.",copy:"📋 Copy link",copied:"✓ Copied",
+ done:"✅ The app is installed – find it on your home screen.",open:"Open the app without installing →",openApp:"Open the app"},
+uk:{h1:"Застосунок Spilatex",sub:"Графік змін, зарплата, обіди, навчальні відео та чат з колегами.",
+ iabH:"Спершу відкрий сторінку в браузері",iabBtn:"Відкрити в браузері",
+ iabAnd:["Торкнись кнопки вгорі.","Якщо нічого не сталося: торкнись <span class=k>⋮</span> угорі праворуч і вибери <span class=k>Відкрити в Chrome</span> / <span class=k>Відкрити в браузері</span>."],
+ iabIos:["Торкнись кнопки вгорі.","Якщо нічого не сталося: торкнись <span class=k>⋯</span> угорі (або внизу) праворуч і вибери <span class=k>Відкрити в Safari</span> / <span class=k>Відкрити в браузері</span>."],
+ inst:"📲 Встановити застосунок",instH:"Як встановити",
+ and:["Торкнись <span class=k>⋮</span> угорі праворуч.","Вибери <span class=k>Встановити застосунок</span> або <span class=k>Додати на головний екран</span>.","Підтверди <span class=k>Встановити</span>. Spilatex з'явиться на екрані."],
+ ios:["Торкнись <span class=k>Поділитися ⬆</span> внизу (у новій iOS спершу <span class=k>⋯</span>).","Прокрути нижче і вибери <span class=k>На початковий екран</span>.","Торкнись <span class=k>Додати</span> угорі праворуч. Spilatex з'явиться на екрані."],
+ iosOther:"На iPhone застосунок можна встановити лише з Safari. Скопіюй посилання та відкрий його в Safari.",copy:"📋 Копіювати посилання",copied:"✓ Скопійовано",
+ done:"✅ Застосунок встановлено – він на головному екрані.",open:"Відкрити без встановлення →",openApp:"Відкрити застосунок"},
+fil:{h1:"Spilatex app",sub:"Iskedyul ng shift, sahod, pagkain, training video at chat sa mga kasama.",
+ iabH:"Buksan muna ang page sa browser",iabBtn:"Buksan sa browser",
+ iabAnd:["I-tap ang button sa itaas.","Kung walang nangyari: i-tap ang <span class=k>⋮</span> sa kanang itaas at piliin ang <span class=k>Open in Chrome</span> / <span class=k>Buksan sa browser</span>."],
+ iabIos:["I-tap ang button sa itaas.","Kung walang nangyari: i-tap ang <span class=k>⋯</span> sa kanang itaas (o ibaba) at piliin ang <span class=k>Open in Safari</span> / <span class=k>Buksan sa browser</span>."],
+ inst:"📲 I-install ang app",instH:"Paano i-install",
+ and:["I-tap ang <span class=k>⋮</span> sa kanang itaas.","Piliin ang <span class=k>Install app</span> o <span class=k>Add to Home screen</span>.","Kumpirmahin ang <span class=k>Install</span>. Nasa home screen na ang Spilatex."],
+ ios:["I-tap ang <span class=k>Share ⬆</span> sa ibaba (sa bagong iOS, i-tap muna ang <span class=k>⋯</span>).","Mag-scroll pababa at piliin ang <span class=k>Add to Home Screen</span>.","I-tap ang <span class=k>Add</span> sa kanang itaas. Nasa home screen na ang Spilatex."],
+ iosOther:"Sa iPhone, sa Safari lang mai-install ang app. Kopyahin ang link at buksan ito sa Safari.",copy:"📋 Kopyahin ang link",copied:"✓ Nakopya",
+ done:"✅ Naka-install na ang app – nasa home screen mo.",open:"Buksan ang app nang hindi ini-install →",openApp:"Buksan ang app"}};
+
+const ua=navigator.userAgent||"";
+const isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const isAnd=/Android/i.test(ua);
+const inApp=/FBAN|FBAV|FB_IAB|FBIOS|Messenger|MESSENGER|Instagram|Line\/|WhatsApp|Snapchat|TikTok|musical_ly|Bytedance|; wv\)/i.test(ua);
+const iosSafari=isIOS&&/Safari/i.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//i.test(ua)&&!inApp;
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const nl=(navigator.language||"sk").toLowerCase();
+let lang;try{lang=JSON.parse(localStorage.getItem("lang"))}catch(e){}
+if(!TX[lang])lang=nl.startsWith("sk")||nl.startsWith("cs")?"sk":nl.startsWith("uk")||nl.startsWith("ru")?"uk":nl.startsWith("fil")||nl.startsWith("tl")?"fil":"en";
+let T=TX[lang],deferred=null,installed=false;
+const $=id=>document.getElementById(id);
+const steps=a=>`<ol>${a.map(s=>`<li><span>${s}</span></li>`).join("")}</ol>`;
+
+function openOutside(){
+  if(isAnd){const u=new URL(HERE);
+    location.href=`intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(HERE)};end`;
+    // bez Chrome: ponúkni výber prehliadača
+    setTimeout(()=>{if(!document.hidden){const u2=new URL(HERE);location.href=`intent://${u2.host}${u2.pathname}${u2.search}#Intent;scheme=https;action=android.intent.action.VIEW;end`}},1500)}
+  else if(isIOS){location.href="x-safari-"+HERE}}
+
+function render(){
+  document.documentElement.lang=lang;
+  for(const b of $("lang").children)b.setAttribute("aria-pressed",b.dataset.l===lang);
+  $("h1").textContent=T.h1;$("sub").textContent=T.sub;
+  let h="";$("arrow").hidden=true;
+  if(standalone||installed){h=`<p class="ok">${T.done}</p><a class="big" href="${APP}">${T.openApp}</a>`}
+  else if(inApp&&(isAnd||isIOS)){
+    h=`<button class="big" id="out">🌐 ${T.iabBtn}</button><div class="card"><h2>${T.iabH}</h2>${steps(isAnd?T.iabAnd:T.iabIos)}</div>`;
+    $("arrow").hidden=false}
+  else if(isIOS&&!iosSafari){
+    h=`<div class="card"><p style="margin:0 0 12px;font-weight:700">${T.iosOther}</p><button class="big" id="copy">${T.copy}</button></div>`}
+  else if(isIOS){
+    h=`<div class="card"><h2>${T.instH}</h2>${steps(T.ios)}</div>`;$("arrow").hidden=false;$("arrow").className="arrow bl";$("arrow").textContent="⬇"}
+  else{
+    h=`<button class="big" id="inst"${deferred?"":" hidden"}>${T.inst}</button><div class="card"><h2>${T.instH}</h2>${steps(T.and)}</div>`}
+  h+=`<a class="ghost" href="${APP}">${T.open}</a>`;
+  $("box").innerHTML=h}
+
+$("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;T=TX[lang];try{localStorage.setItem("lang",JSON.stringify(lang))}catch(x){}render()});
+$("box").addEventListener("click",async e=>{
+  if(e.target.closest("#out")){openOutside();return}
+  if(e.target.closest("#inst")&&deferred){deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r&&r.outcome==="accepted")installed=true;render();return}
+  const c=e.target.closest("#copy");if(c){try{await navigator.clipboard.writeText(HERE);c.textContent=T.copied}catch(x){prompt("",HERE)}}});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;render()});
+addEventListener("appinstalled",()=>{installed=true;deferred=null;render()});
+if("serviceWorker" in navigator&&!inApp)navigator.serviceWorker.register("sw.js").catch(()=>{});
+render();
+// v Messengeri / Instagrame skús hneď prepnúť do prehliadača
+if(inApp&&(isAnd||isIOS)&&!sessionStorage.getItem("triedOut")){sessionStorage.setItem("triedOut","1");setTimeout(openOutside,400)}
+</script>
+<script data-goatcounter="https://spilatex.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
