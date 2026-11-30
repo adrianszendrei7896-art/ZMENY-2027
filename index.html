@@ -263,8 +263,8 @@ remN:"Kapag binago mo ang oras, i-tap ulit. Papalitan ang mga lumang event (sa G
 lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"Wala",
 foot:"Kinopya mula sa papel na iskedyul (Disyembre 2026 – Disyembre 2027). Kung may duda, ang papel na iskedyul ang masusunod.",
 H:{"12-23":"Imbentaryo – setter at foreman lang","1-1":"Araw ng Republika ng Slovakia","1-6":"Pista ng Tatlong Hari","3-26":"Biyernes Santo","3-29":"Lunes ng Pagkabuhay","5-1":"Araw ng Paggawa","5-8":"Araw ng Tagumpay","7-5":"San Cirilo at San Metodio","8-29":"Pag-aalsang Pambansa ng Slovakia","9-15":"Mahal na Birhen ng Hapis","11-1":"Araw ng mga Santo","12-24":"Bisperas ng Pasko","12-25":"Araw ng Pasko","12-26":"Araw ni San Esteban"}}};
-const CREWS="ABCD",LEADS=[0,15,30,45,60,90,120,180,240,480,720];
-const TVD=[[0,0,0,0],[3,2,2,1],[0,1,2,1],[4,2,1,2],[0,1,2,0],[4,2,1,2],[0,0,2,1],[2,2,0,1],[0,0,0,0],[1,2,2,1],[3,2,2,2],[1,1,2,2],[0,0,0,0]];
+const CREWS="ABCDJ",LEADS=[0,15,30,45,60,90,120,180,240,480,720];
+const TVD=[[0,0,0,0,0],[3,2,2,1,0],[0,1,2,1,0],[4,2,1,2,0],[0,1,2,0,0],[4,2,1,2,0],[0,0,2,1,0],[2,2,0,1,0],[0,0,0,0,0],[1,2,2,1,0],[3,2,2,2,0],[1,1,2,2,0],[0,0,0,0,0]];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const nl=(navigator.language||"sk").toLowerCase();
 let lang=store.get("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":nl.startsWith("uk")||nl.startsWith("ru")?"uk":nl.startsWith("fil")||nl.startsWith("tl")?"fil":"en");
@@ -274,6 +274,10 @@ let crew=store.get("crew","A");
 let times=Object.assign({R:{s:"06:00",e:"14:00"},D:{s:"14:00",e:"22:00"},N:{s:"22:00",e:"06:00"}},store.get("times",{}));
 let lead0=store.get("lead",60),leadBy=Object.assign({R:lead0,D:lead0,N:lead0},store.get("leadBy",{}));
 const parse=s=>{const o=[];for(const c of s){if(c==="*")o[o.length-1].red=true;else o.push({c,red:false})}return o};
+(function(){const HOL=new Set(["1-1","1-6","3-26","3-29","5-1","5-8","7-5","8-29","9-15","11-1","12-24","12-25","12-26"]);for(const m in DATA){if(DATA[m].length>4)continue;const rows=DATA[m].map(s=>s.replace(/\*/g,"")),y=+m===0?2026:2027,mo=+m===0?12:+m,n=new Date(y,mo,0).getDate();let s="";for(let d=1;d<=n;d++){const wd=new Date(y,mo-1,d).getDay(),cs=rows.map(r=>r[d-1]),same=cs.every(c=>c===cs[0]);if(same&&(cs[0]==="-"||cs[0]==="d"))s+=cs[0];else if(wd===0||wd===6||HOL.has(mo+"-"+d))s+=".";else s+="R"}DATA[m].push(s)}})();
+const JN={sk:"Jednozmenní",en:"Single shift",uk:"Одна зміна",fil:"Isang shift"};
+const cn=c=>c==="J"?(JN[lang]||JN.sk):T.crew+" "+c;
+
 const P={};for(const m in DATA)P[m]=DATA[m].map(parse);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const $=id=>document.getElementById(id);
@@ -307,7 +311,7 @@ function renderStatic(){
   $("t1").innerHTML=svg("dash");$("t2").innerHTML=svg("cal");$("t3").innerHTML=svg("bell");
   $("t1").setAttribute("aria-label",T.today);$("t2").setAttribute("aria-label",MNm(month));$("t3").setAttribute("aria-label",T.remT);
 }
-function renderCrews(){$("crews").innerHTML=[...CREWS].map(c=>`<button data-c="${c}" aria-pressed="${c===crew}">${T.crew} ${c}</button>`).join("")}
+function renderCrews(){$("crews").innerHTML=[...CREWS].map(c=>`<button data-c="${c}" aria-pressed="${c===crew}">${esc(cn(c))}</button>`).join("")}
 function offRun(m,d){let n=0;iter(m,d,(m2,d2)=>{if(work(cell(m2,d2,crew).c))return n>0;n++});return n}
 function renderHero(){
   if(ny>2027){$("hero").innerHTML=`<div class="nm">${esc(T.end)}</div>`;$("tiles").innerHTML="";return}
@@ -386,7 +390,7 @@ function renderDetail(){
   const el=$("detail");
   if(!sel){el.innerHTML=`<p class="note" style="margin:0">${esc(T.tap)}</p>`;return}
   const dt=DT(month,sel),hol=T.H[mOf(month)+"-"+sel];
-  el.innerHTML=`<h3>${T.WDL[dt.getDay()]} ${T.date(sel,mOf(month))}${hol?" · "+esc(hol):""}</h3><div class="who">${[...CREWS].map(c=>{const x=cell(month,sel,c),k=kind(x.c);return `<div class="${c===crew?"me":""}"><span>${T.crew} ${c}</span><div class="ic ${k}">${k==="X"?"–":svg(k)}</div><span>${esc(label(x.c))}${work(x.c)&&x.c!=="S"?"<br>"+tr(x.c):""}</span></div>`}).join("")}</div>`+(work(cell(month,sel,crew).c)?`<a class="food" href="http://195.168.48.250/stravovanie/index.php?lng=${lang==="en"||lang==="fil"?"en":"sk"}" target="_blank" rel="noopener"><span class="fi" aria-hidden="true">🍽</span><span>${esc(T.food)} · ${T.date(sel,mOf(month))}<small>${esc(T.foodS)}</small></span></a><div class="fbtns"><button data-f="day" class="${FOOD.has(fk(month,sel))?"on":""}">${esc(FOOD.has(fk(month,sel))?T.fOn:T.fOff)}</button><button data-f="week">${esc(weekDays(month,sel).every(([m,d])=>FOOD.has(fk(m,d)))?T.fWkOff:T.fWk)}</button></div>${dayExtra()}`:"");
+  el.innerHTML=`<h3>${T.WDL[dt.getDay()]} ${T.date(sel,mOf(month))}${hol?" · "+esc(hol):""}</h3><div class="who">${[...CREWS].map(c=>{const x=cell(month,sel,c),k=kind(x.c);return `<div class="${c===crew?"me":""}"><span>${esc(cn(c))}</span><div class="ic ${k}">${k==="X"?"–":svg(k)}</div><span>${esc(label(x.c))}${work(x.c)&&x.c!=="S"?"<br>"+tr(x.c):""}</span></div>`}).join("")}</div>`+(work(cell(month,sel,crew).c)?`<a class="food" href="http://195.168.48.250/stravovanie/index.php?lng=${lang==="en"||lang==="fil"?"en":"sk"}" target="_blank" rel="noopener"><span class="fi" aria-hidden="true">🍽</span><span>${esc(T.food)} · ${T.date(sel,mOf(month))}<small>${esc(T.foodS)}</small></span></a><div class="fbtns"><button data-f="day" class="${FOOD.has(fk(month,sel))?"on":""}">${esc(FOOD.has(fk(month,sel))?T.fOn:T.fOff)}</button><button data-f="week">${esc(weekDays(month,sel).every(([m,d])=>FOOD.has(fk(m,d)))?T.fWkOff:T.fWk)}</button></div>${dayExtra()}`:"");
 }
 function renderStats(){
   const s=[0,0,0,0,0,TVD[month][CREWS.indexOf(crew)]];
@@ -402,7 +406,7 @@ function makeICS(){
   for(let m=0;m<=LAST;m++)for(let d=1;d<=dim(m);d++){
     const c=cell(m,d,crew).c;if(!work(c))continue;
     const uid="spilatex-"+crew+"-"+yOf(m)+"-"+mOf(m)+"-"+d+"@github.io";
-    L.push("BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+stamp,"SUMMARY:"+label(c)+" ("+T.crew+" "+crew+")");
+    L.push("BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+stamp,"SUMMARY:"+label(c)+" ("+cn(crew)+")");
     if(c==="S"){const e=DT(m,d+1);L.push("DTSTART;VALUE=DATE:"+yOf(m)+p2(mOf(m))+p2(d),"DTEND;VALUE=DATE:"+e.getFullYear()+p2(e.getMonth()+1)+p2(e.getDate()),"TRANSP:TRANSPARENT")}
     else{
       const [sh,smin]=times[c].s.split(":").map(Number),[eh,emin]=times[c].e.split(":").map(Number);
@@ -422,7 +426,7 @@ function makeICS(){
 }
 function mine(){renderCrews();renderHero();renderMonth();renderVac();renderRemC()}
 const RC={sk:c=>`Pre tvoju zmenu ${c}: telefón ťa upozorní len na tvoje ranné, D a nočné podľa rozpisu zmeny ${c}.`,en:c=>`For your crew ${c}: your phone reminds you only of your own morning, D and night shifts from crew ${c}'s schedule.`,uk:c=>`Для твоєї зміни ${c}: телефон нагадає лише про твої ранкові, денні та нічні зміни за графіком зміни ${c}.`,fil:c=>`Para sa crew ${c}: ipapaalala lang ng telepono ang sarili mong umaga, D at gabi ayon sa iskedyul ng crew ${c}.`};
-function renderRemC(){$("remC").textContent=(RC[lang]||RC.sk)(crew);$("go").innerHTML=svg("dl")+"<span>"+esc(T.go)+" · "+esc(T.crew)+" "+crew+"</span>"}
+function renderRemC(){$("remC").textContent=(RC[lang]||RC.sk)(crew==="J"?cn(crew):crew);$("go").innerHTML=svg("dl")+"<span>"+esc(T.go)+" · "+esc(cn(crew))+"</span>"}
 function all(){renderStatic();mine();renderLegend();renderCont();$("oFood").checked=OPT.food;$("oFoodL").textContent=T.oFood;$("introAgain").textContent=(IX[lang]||IX.sk).again;renderFirmCard()}
 $("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;T=TX[lang];store.set("lang",lang);all()});
 $("crews").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;crew=b.dataset.c;store.set("crew",crew);mine()});
@@ -458,7 +462,7 @@ let ist=0;
 function renderIntro(){const I=IX[lang]||IX.sk,dots=`<div class="dots" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i===ist?"on":""}"></i>`).join("")}</div>`,ft=a=>a.map(([i,t,d])=>`<div class="ft"><span class="ic" aria-hidden="true">${i}</span><div><b>${esc(t)}</b><span>${esc(d)}</span></div></div>`).join("");let h="";
   if(ist===0)h=`${dots}<h1 id="inH">${esc(I.h1)}</h1><p>${esc(I.p1)}</p><div class="big">${[["sk","Slovenčina"],["en","English"],["uk","Українська"],["fil","Filipino"]].map(([l,n])=>`<button data-il="${l}" aria-pressed="${l===lang}">${n}</button>`).join("")}</div><button class="nx" data-in="1">${esc(I.next)}</button>`;
   else if(ist===1)h=`${dots}<h1 id="inH">${esc(I.h2)}</h1><p>${esc(I.p2)}</p>${ft(I.fA)}<button class="nx" data-in="2">${esc(I.next)}</button><button class="bk" data-in="0">${esc(I.back)}</button>`;
-  else h=`${dots}<h1 id="inH">${esc(I.h3)}</h1><p>${esc(I.p3)}</p><div class="big">${[...CREWS].map(c=>`<button data-ic="${c}" aria-pressed="${c===crew}">${esc(I.crew)} ${c}</button>`).join("")}</div>${ft(I.fB)}<p>${esc(I.priv)}</p><button class="nx" data-in="done">${esc(I.go)}</button><button class="bk" data-in="1">${esc(I.back)}</button>`;
+  else h=`${dots}<h1 id="inH">${esc(I.h3)}</h1><p>${esc(I.p3)}</p><div class="big">${[...CREWS].map(c=>`<button data-ic="${c}" aria-pressed="${c===crew}">${esc(c==="J"?cn(c):I.crew+" "+c)}</button>`).join("")}</div>${ft(I.fB)}<p>${esc(I.priv)}</p><button class="nx" data-in="done">${esc(I.go)}</button><button class="bk" data-in="1">${esc(I.back)}</button>`;
   $("inBox").innerHTML=h;$("introAgain").textContent=I.again}
 function renderFirmCard(){const I=IX[lang]||IX.sk;$("firmCard").innerHTML=`<div><b>${esc(I.cT)}</b><span>${esc(I.cS)}</span></div><div class="fb"><a href="videa.html">▶ ${esc(I.cV)}</a><a href="videa.html#kviz">❓ ${esc(I.cQ)}</a><a href="videa.html#firma">🏭 ${esc(I.cF)}</a></div>`;renderXmas()}
 const XM={sk:{d:n=>`Do Štedrého dňa ${n===1?"zostáva 1 deň":n<5?"zostávajú "+n+" dni":"zostáva "+n+" dní"}`,s:"Posledná zmena 22. 12. · 23. 12. inventúra (zoraďovači a majstri) · celozávodná dovolenka · prvá zmena 4. 1.",x:"Veselé Vianoce!",xs:"Pokojné sviatky celej rodine Spilatex.",y:"Šťastný nový rok 2027!",ys:"Prvá zmena po sviatkoch je 4. 1. 2027."},en:{d:n=>`${n} ${n===1?"day":"days"} until Christmas Eve`,s:"Last shift 22 Dec · 23 Dec stocktaking (setters and foremen) · company-wide holiday · first shift 4 Jan",x:"Merry Christmas!",xs:"Peaceful holidays to the whole Spilatex family.",y:"Happy New Year 2027!",ys:"The first shift after the holidays is 4 Jan 2027."},uk:{d:n=>`До Святвечора ${n===1?"залишився 1 день":"залишилось днів: "+n}`,s:"Остання зміна 22.12 · 23.12 інвентаризація (наладчики й майстри) · загальнозаводська відпустка · перша зміна 4.01",x:"Веселого Різдва!",xs:"Мирних свят усій родині Spilatex.",y:"З Новим 2027 роком!",ys:"Перша зміна після свят – 4.01.2027."},fil:{d:n=>`${n} ${n===1?"araw":"araw"} na lang bago ang Bisperas ng Pasko`,s:"Huling shift 22 Dis · 23 Dis imbentaryo (setters at foreman) · holiday ng buong kompanya · unang shift 4 Ene",x:"Maligayang Pasko!",xs:"Mapayapang kapaskuhan sa buong pamilya ng Spilatex.",y:"Manigong Bagong Taon 2027!",ys:"Ang unang shift pagkatapos ng holiday ay 4 Ene 2027."}};
