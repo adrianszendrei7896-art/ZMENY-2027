@@ -45,7 +45,8 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .hero .nm{font-size:clamp(26px,8vw,32px);font-weight:800;line-height:1.1;letter-spacing:-.01em}
 .hero .sub{font-size:14px;color:var(--mut);font-weight:600}
 .R{background:#3ee6b8;color:#0d2a22}.D{background:#3d8bff;color:#ffffff}.N{background:#2c3e63;color:#ffffff;box-shadow:inset 0 0 0 1px #4a6290}
-.S{background:transparent;color:var(--mint);box-shadow:inset 0 0 0 2px var(--mint)}.V{background:transparent;color:var(--nightI);box-shadow:inset 0 0 0 2px var(--nightI)}
+.S{background:transparent;color:var(--mint);box-shadow:inset 0 0 0 2px var(--mint)}.V{background:transparent;color:var(--nightI);box-shadow:inset 0 0 0 2px var(--nightI)}.P{background:transparent;color:#ffb36b;box-shadow:inset 0 0 0 2px #ffb36b}.P .t{font-size:11px;font-weight:800}
+#offB{position:sticky;top:0;z-index:50;background:#ffb36b;color:#1c2433;font-size:13px;font-weight:700;text-align:center;padding:6px 10px}
 .X{background:var(--card2);color:#5d6a82}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .tile{background:var(--card2);border-radius:18px;padding:12px 14px}
@@ -172,6 +173,7 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
 <script data-goatcounter="https://spilatex.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+<div id="offB" hidden></div>
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="inH"><div class="in" id="inBox"></div></div>
 <div class="wrap">
   <div class="row head" id="top">
@@ -248,7 +250,7 @@ after:n=>n?"Potom "+n+" "+pl(n,"deň","dni","dní")+" voľna":"",
 offIn:"Voľno o",offNow:"Dnes",days:n=>n+" "+pl(n,"deň","dni","dní"),nights:m=>"Nočné · "+m,
 vac:"Dovolenka",shut:"Voľno (odstávka)",free:"Voľno",vacS:"dov",
 names:{R:"Ranná",D:"D zmena",N:"Nočná",S:"Sviatok – v práci"},
-tap:"Ťukni na deň a uvidíš, kto vtedy robí.",food:"Objednať jedlo",fOn:"✓ Mám objednané",fOff:"Označiť ako objednané",fWk:"Označiť celý týždeň",fWkOff:"Zrušiť celý týždeň",fLeg:"objednané jedlo",dlB:"Objednať do",dlLate:"Termín objednávky už uplynul",vacOn:"🏖 Mám dovolenku",vacOff:"🏖 Dovolenka",otL:"Nadčas",vT:"Dovolenka 2027",vN:"Nárok (dni)",vP:"Prenesené z minulého roka",vSched:"z rozpisu",vMine:"moje",vLeft:"zostáva",vNone:"Dovolenku si označíš ťuknutím na deň v kalendári → 🏖 Dovolenka.",vNext:"Naplánované:",oFood:"Pripomenúť objednanie jedla o 19:00 – hodinu pred termínom (deň vopred, na víkend vo štvrtok)",remFood:"🍽 Objednaj jedlo do 20:00 na",remWk:"víkend",foodS:"Stravovací systém WEGA – prihlás sa svojím číslom",red:"červené v rozpise",
+tap:"Ťukni na deň a uvidíš, kto vtedy robí.",food:"Objednať jedlo",fOn:"✓ Mám objednané",fOff:"Označiť ako objednané",fWk:"Označiť celý týždeň",fWkOff:"Zrušiť celý týždeň",fLeg:"objednané jedlo",dlB:"Objednať do",dlLate:"Termín objednávky už uplynul",vacOn:"🏖 Mám dovolenku",vacOff:"🏖 Dovolenka",pn:"PN",pnOn:"🤒 Som na PN",pnOff:"🤒 PN",pnY:"dní PN 2027",otY:"nadčas 2027",pnN:"PN aj nadčas označíš ťuknutím na deň v kalendári. Dni PN sa vo Výplate nepočítajú ako odpracované.",off:"Si offline – zobrazujem uloženú verziu.",otL:"Nadčas",vT:"Dovolenka 2027",vN:"Nárok (dni)",vP:"Prenesené z minulého roka",vSched:"z rozpisu",vMine:"moje",vLeft:"zostáva",vNone:"Dovolenku si označíš ťuknutím na deň v kalendári → 🏖 Dovolenka.",vNext:"Naplánované:",oFood:"Pripomenúť objednanie jedla o 19:00 – hodinu pred termínom (deň vopred, na víkend vo štvrtok)",remFood:"🍽 Objednaj jedlo do 20:00 na",remWk:"víkend",foodS:"Stravovací systém WEGA – prihlás sa svojím číslom",red:"červené v rozpise",
 st:["zmien","nočných","víkendových","sviatkov","dovolenka"],hol:"sviatok",tv:"Turnusové voľno",tvY:"spolu za rok 2027",tvS:"turnus. voľno",
 remT:"Pripomienky",remP:"Pri rannej, dennej aj nočnej si nastav začiatok a ako dlho vopred ťa má telefón upozorniť. Potom ťukni na tlačidlo a zmeny sa pridajú do kalendára v telefóne aj s pripomienkou.",
 start:"Začiatok",endT:"Koniec",leadL:"Upozorniť vopred",go:"Pridať zmeny do kalendára",
@@ -265,7 +267,7 @@ after:n=>n?"Then "+n+" "+(n===1?"day":"days")+" off":"",
 offIn:"Day off in",offNow:"Today",days:n=>n+" "+(n===1?"day":"days"),nights:m=>"Nights · "+m,
 vac:"Vacation",shut:"Off (shutdown)",free:"Day off",vacS:"vac",
 names:{R:"Morning",D:"D shift",N:"Night",S:"Holiday – working"},
-tap:"Tap a day to see who is working.",food:"Order food",fOn:"✓ Food ordered",fOff:"Mark as ordered",fWk:"Mark whole week",fWkOff:"Unmark whole week",fLeg:"food ordered",dlB:"Order by",dlLate:"Ordering deadline has passed",vacOn:"🏖 On vacation",vacOff:"🏖 Vacation",otL:"Overtime",vT:"Vacation 2027",vN:"Entitlement (days)",vP:"Carried over from last year",vSched:"from schedule",vMine:"mine",vLeft:"left",vNone:"Mark vacation by tapping a day in the calendar → 🏖 Vacation.",vNext:"Planned:",oFood:"Remind me to order food at 19:00 – one hour before the deadline (day before; for the weekend on Thursday)",remFood:"🍽 Order food by 20:00 for",remWk:"the weekend",foodS:"WEGA canteen system – log in with your ID number",red:"red in schedule",
+tap:"Tap a day to see who is working.",food:"Order food",fOn:"✓ Food ordered",fOff:"Mark as ordered",fWk:"Mark whole week",fWkOff:"Unmark whole week",fLeg:"food ordered",dlB:"Order by",dlLate:"Ordering deadline has passed",vacOn:"🏖 On vacation",vacOff:"🏖 Vacation",pn:"Sick leave",pnOn:"🤒 On sick leave",pnOff:"🤒 Sick leave",pnY:"sick days 2027",otY:"overtime 2027",pnN:"Mark sick leave and overtime by tapping a day in the calendar. Sick days are not counted as worked hours in Pay.",off:"You are offline – showing the saved version.",otL:"Overtime",vT:"Vacation 2027",vN:"Entitlement (days)",vP:"Carried over from last year",vSched:"from schedule",vMine:"mine",vLeft:"left",vNone:"Mark vacation by tapping a day in the calendar → 🏖 Vacation.",vNext:"Planned:",oFood:"Remind me to order food at 19:00 – one hour before the deadline (day before; for the weekend on Thursday)",remFood:"🍽 Order food by 20:00 for",remWk:"the weekend",foodS:"WEGA canteen system – log in with your ID number",red:"red in schedule",
 st:["shifts","nights","weekend","holidays","vacation"],hol:"holiday",tv:"Rota days off (TV)",tvY:"total for 2027",tvS:"rota days off",
 remT:"Reminders",remP:"For morning, day and night shifts, set the start time and how early your phone should remind you. Then tap the button and your shifts are added to your phone calendar with a reminder.",
 start:"Start",endT:"End",leadL:"Remind me before",go:"Add shifts to calendar",
@@ -282,7 +284,7 @@ after:n=>n?"Потім "+n+" "+pl(n,"вихідний","вихідні","вих�
 offIn:"Вихідний через",offNow:"Сьогодні",days:n=>n+" "+pl(n,"день","дні","днів"),nights:m=>"Нічні · "+m,
 vac:"Відпустка",shut:"Вихідний (простій)",free:"Вихідний",vacS:"відп",
 names:{R:"Ранкова",D:"Зміна D",N:"Нічна",S:"Свято – на роботі"},
-tap:"Торкніться дня, щоб побачити, хто працює.",food:"Замовити їжу",fOn:"✓ Їжу замовлено",fOff:"Позначити як замовлене",fWk:"Позначити весь тиждень",fWkOff:"Скасувати весь тиждень",fLeg:"їжу замовлено",dlB:"Замовити до",dlLate:"Термін замовлення минув",vacOn:"🏖 У відпустці",vacOff:"🏖 Відпустка",otL:"Понаднормові",vT:"Відпустка 2027",vN:"Належить (днів)",vP:"Перенесено з минулого року",vSched:"з графіка",vMine:"мої",vLeft:"залишилось",vNone:"Відпустку позначите, торкнувшись дня в календарі → 🏖 Відпустка.",vNext:"Заплановано:",oFood:"Нагадати замовити їжу о 19:00 – за годину до терміну (напередодні; на вихідні в четвер)",remFood:"🍽 Замовте їжу до 20:00 на",remWk:"вихідні",foodS:"Система харчування WEGA – увійдіть зі своїм номером",red:"червоне в графіку",
+tap:"Торкніться дня, щоб побачити, хто працює.",food:"Замовити їжу",fOn:"✓ Їжу замовлено",fOff:"Позначити як замовлене",fWk:"Позначити весь тиждень",fWkOff:"Скасувати весь тиждень",fLeg:"їжу замовлено",dlB:"Замовити до",dlLate:"Термін замовлення минув",vacOn:"🏖 У відпустці",vacOff:"🏖 Відпустка",pn:"Лікарняний",pnOn:"🤒 На лікарняному",pnOff:"🤒 Лікарняний",pnY:"днів лікарняного 2027",otY:"понаднормові 2027",pnN:"Лікарняний і понаднормові позначайте, торкнувшись дня в календарі. Дні лікарняного не рахуються у Зарплаті як відпрацьовані.",off:"Ви офлайн – показую збережену версію.",otL:"Понаднормові",vT:"Відпустка 2027",vN:"Належить (днів)",vP:"Перенесено з минулого року",vSched:"з графіка",vMine:"мої",vLeft:"залишилось",vNone:"Відпустку позначите, торкнувшись дня в календарі → 🏖 Відпустка.",vNext:"Заплановано:",oFood:"Нагадати замовити їжу о 19:00 – за годину до терміну (напередодні; на вихідні в четвер)",remFood:"🍽 Замовте їжу до 20:00 на",remWk:"вихідні",foodS:"Система харчування WEGA – увійдіть зі своїм номером",red:"червоне в графіку",
 st:["змін","нічних","у вихідні","свят","відпустка"],hol:"свято",tv:"Турнусні вихідні",tvY:"разом за 2027",tvS:"турн. вихідні",
 remT:"Нагадування",remP:"Вкажіть, коли починається зміна та за скільки часу телефон має нагадати. Потім натисніть кнопку – зміни додадуться до календаря телефону з нагадуванням.",
 start:"Початок",endT:"Кінець",leadL:"Нагадати заздалегідь",go:"Додати зміни до календаря",
@@ -299,7 +301,7 @@ after:n=>n?"Pagkatapos, "+n+" araw na day off":"",
 offIn:"Day off sa loob ng",offNow:"Ngayon",days:n=>n+" araw",nights:m=>"Night shift · "+m,
 vac:"Bakasyon",shut:"Walang pasok (shutdown)",free:"Day off",vacS:"bak",
 names:{R:"Umaga",D:"D shift",N:"Gabi",S:"Holiday – may pasok"},
-tap:"I-tap ang araw para makita kung sino ang may pasok.",food:"Mag-order ng pagkain",fOn:"✓ Naka-order na",fOff:"Markahan bilang na-order",fWk:"Markahan ang buong linggo",fWkOff:"Alisin ang buong linggo",fLeg:"naka-order na pagkain",dlB:"Mag-order bago",dlLate:"Lumipas na ang deadline ng order",vacOn:"🏖 Naka-bakasyon",vacOff:"🏖 Bakasyon",otL:"Overtime",vT:"Bakasyon 2027",vN:"Karapatan (araw)",vP:"Dala mula noong nakaraang taon",vSched:"mula sa iskedyul",vMine:"akin",vLeft:"natitira",vNone:"Markahan ang bakasyon: i-tap ang araw sa kalendaryo → 🏖 Bakasyon.",vNext:"Nakaplano:",oFood:"Paalalahanan akong mag-order ng pagkain nang 19:00 – isang oras bago ang deadline (isang araw bago; para sa weekend, tuwing Huwebes)",remFood:"🍽 Mag-order ng pagkain bago mag-20:00 para sa",remWk:"weekend",foodS:"WEGA canteen system – mag-log in gamit ang iyong ID number",red:"pula sa iskedyul",
+tap:"I-tap ang araw para makita kung sino ang may pasok.",food:"Mag-order ng pagkain",fOn:"✓ Naka-order na",fOff:"Markahan bilang na-order",fWk:"Markahan ang buong linggo",fWkOff:"Alisin ang buong linggo",fLeg:"naka-order na pagkain",dlB:"Mag-order bago",dlLate:"Lumipas na ang deadline ng order",vacOn:"🏖 Naka-bakasyon",vacOff:"🏖 Bakasyon",pn:"Sick leave",pnOn:"🤒 Naka-sick leave",pnOff:"🤒 Sick leave",pnY:"araw ng sick leave 2027",otY:"overtime 2027",pnN:"Markahan ang sick leave at overtime: i-tap ang araw sa kalendaryo. Hindi binibilang sa Sahod bilang oras ng trabaho ang mga araw ng sick leave.",off:"Offline ka – ipinapakita ang naka-save na bersyon.",otL:"Overtime",vT:"Bakasyon 2027",vN:"Karapatan (araw)",vP:"Dala mula noong nakaraang taon",vSched:"mula sa iskedyul",vMine:"akin",vLeft:"natitira",vNone:"Markahan ang bakasyon: i-tap ang araw sa kalendaryo → 🏖 Bakasyon.",vNext:"Nakaplano:",oFood:"Paalalahanan akong mag-order ng pagkain nang 19:00 – isang oras bago ang deadline (isang araw bago; para sa weekend, tuwing Huwebes)",remFood:"🍽 Mag-order ng pagkain bago mag-20:00 para sa",remWk:"weekend",foodS:"WEGA canteen system – mag-log in gamit ang iyong ID number",red:"pula sa iskedyul",
 st:["shift","gabi","weekend","holiday","bakasyon"],hol:"holiday",tv:"Rota day off (TV)",tvY:"kabuuan para sa 2027",tvS:"rota day off",
 remT:"Mga paalala",remP:"Para sa umaga, araw at gabi, itakda ang simula at gaano kaaga ka paalalahanan ng telepono. Pagkatapos, i-tap ang button at maidadagdag ang mga shift sa kalendaryo ng telepono kasama ang paalala.",
 start:"Simula",endT:"Tapos",leadL:"Paalala bago",go:"Idagdag ang mga shift sa kalendaryo",
@@ -381,9 +383,9 @@ function renderMonth(){
   const first=(DT(month,1).getDay()+6)%7;
   let h=T.WD.map((w,i)=>`<div class="wd${i>4?" we":""}">${w}</div>`).join("")+"<div class='blank'></div>".repeat(first);
   for(let d=1;d<=dim(month);d++){
-    const x=cell(month,d,crew),pv=VAC.has(fk(month,d))&&work(x.c),k=pv?"V":kind(x.c),hol=T.H[mOf(month)+"-"+d];
+    const x=cell(month,d,crew),pv=AWAY(fk(month,d))&&work(x.c),k=pv?(PN.has(fk(month,d))?"P":"V"):kind(x.c),hol=T.H[mOf(month)+"-"+d];
     const cls=["day",k,hol?"hol":"",inY&&month===sm&&d===sd?"today":"",sel===d?"sel":""].filter(Boolean).join(" ");
-    const inner=k==="X"?(x.c==="-"?"<span class='t'>–</span>":""):"RDN".includes(k)?"<span class='l'>"+k+"</span>":svg(k);
+    const inner=k==="X"?(x.c==="-"?"<span class='t'>–</span>":""):k==="P"?"<span class='t'>PN</span>":"RDN".includes(k)?"<span class='l'>"+k+"</span>":svg(k);
     h+=`<button class="${cls}" data-d="${d}" aria-label="${T.date(d,mOf(month))} ${esc(label(x.c))}"><span class="n">${d}</span>${inner}${FOOD.has(fk(month,d))&&!pv?"<span class='fd' aria-hidden='true'>🍽</span>":""}${OTL[fk(month,d)]?"<span class='ot'>+"+OTL[fk(month,d)]+"</span>":""}${month===0&&PARTY[crew]&&PARTY[crew][0]===d?"<span class='pmk' aria-hidden='true'>🎄</span>":""}</button>`;
   }
   $("grid").innerHTML=h;
@@ -397,6 +399,8 @@ function weekDays(m,d){const dt=DT(m,d),mon=new Date(dt);mon.setDate(dt.getDate(
   for(let i=0;i<7;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);const y=x.getFullYear(),mo=x.getMonth()+1,idx=y===2026&&mo===12?0:y===2027?mo:-1;
     if(idx>=0&&idx<=LAST&&work(cell(idx,x.getDate(),crew).c))o.push([idx,x.getDate()])}return o}
 const VAC=new Set(store.get("vac",[]));
+const PN=new Set(store.get("pn",[]));
+const AWAY=k=>VAC.has(k)||PN.has(k);
 let OTL=store.get("otlog",{});
 let VS=Object.assign({n:25,p:0},store.get("vacSet",{}));
 let OPT=Object.assign({food:true},store.get("remOpt",{}));
@@ -406,7 +410,8 @@ function deadline(m,d){const dt=DT(m,d),wd=dt.getDay(),x=new Date(dt);
   if(wd===6||wd===0)x.setDate(dt.getDate()-(wd===6?2:3));else x.setDate(dt.getDate()-1);x.setHours(20,0,0,0);return x}
 function dayExtra(){const k=fk(month,sel),dl=deadline(month,sel),late=dl<new Date(),ot=OTL[k]||0;
   return `<p class="dl${late?" late":""}">${late?esc(T.dlLate):esc(T.dlB)+": "+T.WDL[dl.getDay()]+" "+T.date(dl.getDate(),dl.getMonth()+1)+" 20:00"}</p>
-  <div class="fbtns"><button data-v="1" class="${VAC.has(k)?"on":""}">${esc(VAC.has(k)?T.vacOn:T.vacOff)}</button>
+  <div class="fbtns"><button data-v="1" class="${VAC.has(k)?"on":""}">${esc(VAC.has(k)?T.vacOn:T.vacOff)}</button><button data-p="1" class="${PN.has(k)?"on":""}">${esc(PN.has(k)?T.pnOn:T.pnOff)}</button></div>
+  <div class="fbtns">
   <div class="otc"><span>${esc(T.otL)}: ${ot} h</span><span style="display:flex;gap:4px"><button data-o="-0.5" aria-label="−0.5 h">−</button><button data-o="0.5" aria-label="+0.5 h">+</button></span></div></div>`}
 function renderVac(){const ci=CREWS.indexOf(crew);let sch=0;for(let m=1;m<=LAST;m++)for(let d=1;d<=dim(m);d++)if(cell(m,d,crew).c==="d")sch++;
   const mine=[...VAC].filter(k=>k.startsWith("2027-")).sort(),left=VS.n+VS.p-sch-mine.length,today=dkey(new Date());
@@ -416,7 +421,11 @@ function renderVac(){const ci=CREWS.indexOf(crew);let sch=0;for(let m=1;m<=LAST;
   <div class="two2" style="margin-top:10px"><label><span style="display:block;font-size:12px;color:var(--mut);font-weight:700;margin:0 0 4px">${esc(T.vN)}</span><input id="vN" inputmode="numeric" value="${VS.n}"></label><label><span style="display:block;font-size:12px;color:var(--mut);font-weight:700;margin:0 0 4px">${esc(T.vP)}</span><input id="vP" inputmode="numeric" value="${VS.p}"></label></div>
   <div class="kv"><div><b>${sch}</b><span>${esc(T.vSched)}</span></div><div><b>${mine.length}</b><span>${esc(T.vMine)}</span></div><div><b style="color:${left<0?"var(--red)":"var(--mint)"}">${left}</b><span>${esc(T.vLeft)}</span></div></div>
   <div class="bar"><i style="width:${Math.round(used/tot*100)}%"></i></div>
-  ${up?`<p class="note" style="margin:8px 0 0">${esc(T.vNext)}</p><div class="chips">${up}</div>`:`<p class="note" style="margin:8px 0 0">${esc(T.vNone)}</p>`}`}
+  ${up?`<p class="note" style="margin:8px 0 0">${esc(T.vNext)}</p><div class="chips">${up}</div>`:`<p class="note" style="margin:8px 0 0">${esc(T.vNone)}</p>`}
+  <h2 style="margin:16px 0 0;font-size:16px;font-weight:800">🤒 ${esc(T.pn)} · ⏱ ${esc(T.otL)}</h2>
+  <div class="kv"><div><b style="color:#ffb36b">${[...PN].filter(k=>k.startsWith("2027-")).length}</b><span>${esc(T.pnY)}</span></div><div><b>${otSum(fk(month,1).slice(0,8))} h</b><span>${esc(MNm(month))}</span></div><div><b>${otSum("2027-")} h</b><span>${esc(T.otY)}</span></div></div>
+  <p class="note" style="margin:8px 0 0">${esc(T.pnN)}</p>`}
+const otSum=pre=>{let t=0;for(const k in OTL)if(k.startsWith(pre))t+=+OTL[k]||0;return Math.round(t*10)/10};
 const CONT=[["sec","+421366332322"],["hr","+421366334555"],["prod","+421910255266"],["oper","+421911255014"],["maint","+421911359139"],["qual","+421911255023"]];
 const CT={sk:{t:"Kontakty Spilatex",sec:"Sekretariát",hr:"Personálne oddelenie",prod:"Vedúci výroby",oper:"Vedúca prevádzky",maint:"Vedúci údržby",qual:"Vedúci kvality",web:"Web spilatex.sk",n:"Kontakty sú z verejnej stránky spilatex.sk."},
 en:{t:"Spilatex contacts",sec:"Reception / office",hr:"HR department",prod:"Production manager",oper:"Plant manager",maint:"Maintenance manager",qual:"Quality manager",web:"Website spilatex.sk",n:"Contacts are taken from the public website spilatex.sk."},
@@ -445,7 +454,7 @@ function renderParty(){const el=$("party");if(!el)return;const X=PXl(),t0=new Da
   (n>=0?`<div class="pm1">${esc(X.me)} · ${esc(T.WDL[dt.getDay()])} ${T.date(d,12)} ${esc(X.at)} ${tm} · ${esc(X.cd(n))}<small>${esc(sh)}</small></div>`:"")+
   `<div class="pall" aria-label="${esc(X.all)}">${[...PORD].map(c=>`<span class="${c===crew?"me":""}">${esc(pName(c))} · ${T.date(PARTY[c][0],12)} ${PARTY[c][1]}</span>`).join("")}</div>`;el.hidden=false}
 function renderLegend(){
-  $("legend").innerHTML=["R","D","N","S","V"].map(k=>`<span><span class="${k}" style="width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:800">${"RDN".includes(k)?k:svg(k)}</span>${esc(k==="V"?T.vac:T.names[k])}${"RDN".includes(k)?" "+tr(k).replace(/:00/g,""):""}</span>`).join("")+`<span><span style="width:6px;height:6px;border-radius:50%;background:var(--mint)"></span>${esc(T.hol)}</span><span><span style="font-size:12px">🍽</span>${esc(T.fLeg)}</span>`;
+  $("legend").innerHTML=["R","D","N","S","V","P"].map(k=>`<span><span class="${k}" style="width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:${k==="P"?9:12}px;font-weight:800">${"RDN".includes(k)?k:k==="P"?"PN":svg(k)}</span>${esc(k==="V"?T.vac:k==="P"?T.pn:T.names[k])}${"RDN".includes(k)?" "+tr(k).replace(/:00/g,""):""}</span>`).join("")+`<span><span style="width:6px;height:6px;border-radius:50%;background:var(--mint)"></span>${esc(T.hol)}</span><span><span style="font-size:12px">🍽</span>${esc(T.fLeg)}</span>`;
 }
 function renderDetail(){
   const el=$("detail");
@@ -457,7 +466,7 @@ function renderDetail(){
 function renderStats(){
   const s=[0,0,0,0,0,TVD[month][CREWS.indexOf(crew)]];
   for(let d=1;d<=dim(month);d++){const x=cell(month,d,crew),wd=DT(month,d).getDay();
-    const pv=VAC.has(fk(month,d))&&work(x.c);if("RDN".includes(x.c)&&!pv)s[0]++;if(x.c==="N"&&!pv)s[1]++;if(x.c==="S")s[3]++;if(x.c==="d"||pv)s[4]++;
+    const pv=VAC.has(fk(month,d))&&work(x.c),pp=PN.has(fk(month,d))&&work(x.c);if("RDN".includes(x.c)&&!pv&&!pp)s[0]++;if(x.c==="N"&&!pv&&!pp)s[1]++;if(x.c==="S")s[3]++;if(x.c==="d"||pv)s[4]++;
     if(work(x.c)&&(wd===0||wd===6))s[2]++}
   $("stats").innerHTML=s.map((v,i)=>`<div><b>${v}</b><span>${esc(i===5?T.tvS:T.st[i])}</span></div>`).join("");
 }
@@ -481,7 +490,7 @@ function makeICS(){
   }
   const f2=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())+"T"+p2(x.getHours())+p2(x.getMinutes())+"00";
   const ev=(uid,st,min,sum)=>{const en=new Date(st);en.setMinutes(en.getMinutes()+min);L.push("BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+stamp,"SUMMARY:"+sum,"DTSTART:"+f2(st),"DTEND:"+f2(en),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+sum,"TRIGGER:PT0M","END:VALARM","END:VEVENT")};
-  if(OPT.food){const g={};for(let m=0;m<=LAST;m++)for(let d=1;d<=dim(m);d++){if(!work(cell(m,d,crew).c)||VAC.has(fk(m,d)))continue;const dl=deadline(m,d),key=dkey(dl);(g[key]=g[key]||{dl,days:[]}).days.push(DT(m,d))}
+  if(OPT.food){const g={};for(let m=0;m<=LAST;m++)for(let d=1;d<=dim(m);d++){if(!work(cell(m,d,crew).c)||AWAY(fk(m,d)))continue;const dl=deadline(m,d),key=dkey(dl);(g[key]=g[key]||{dl,days:[]}).days.push(DT(m,d))}
     const now=new Date();for(const key in g){const {dl,days}=g[key];if(dl<now)continue;const st=new Date(dl);st.setHours(19,0,0,0);const wk=days.every(x=>x.getDay()===0||x.getDay()===6)&&days.length>1;
       ev("spilatex-food-"+crew+"-"+key+"@github.io",st,15,T.remFood+" "+(wk?T.remWk+" ":"")+days.map(x=>T.date(x.getDate(),x.getMonth()+1)).join(", "))}}
   if(PARTY[crew]){const [pd,pt]=PARTY[crew],[ph,pmn]=pt.split(":").map(Number),st=new Date(2026,11,pd,ph,pmn),en=new Date(st);en.setHours(en.getHours()+2);
@@ -496,8 +505,8 @@ uk:{nav:["Календар","Обід","Сьогодні","Зарплата","В
 fil:{nav:["Kalendaryo","Pagkain","Ngayon","Sahod","Video"],close:"Isara",has:"Shift mo ngayon",off:"Day off mo ngayon",vac:"Naka-bakasyon ka ngayon",outS:"Magsisimula ang iskedyul sa 1 Dis 2026",run:"Kasalukuyang shift",nextS:"Susunod na shift",in:t=>"magsisimula sa loob ng "+t,runs:t=>"matatapos sa loob ng "+t,done:"Tapos na ang shift mo ngayon",dIn:n=>n===1?"bukas":"sa loob ng "+n+" araw",lunch:"Tanghalian",lFor:"para sa",yes:"✓ naka-order",no:"hindi pa naka-order",by:"Mag-order bago",order:"Mag-order",mark:"Naka-order na ako",unmark:"I-undo",noL:"Wala pang ma-oorder ngayon",rem:"Paalala",remB:t=>t+" bago ang shift",remOff:"naka-off",remNo:"Wala pa ang mga shift sa kalendaryo ng telepono",remSet:"I-set up",tom:"Bukas",month:"Ngayong buwan",worked:(a,b)=>a+" sa "+b+" shift ang tapos",est:"tantiya",payGo:"Kalkulahin"}};
 const WEGA=()=>"http://195.168.48.250/stravovanie/index.php?lng="+(lang==="en"||lang==="fil"?"en":"sk");
 function dayRef(x){const i=idxOf(x.getFullYear(),x.getMonth()+1);return i>=0&&i<=LAST?{m:i,d:x.getDate()}:null}
-const isWork=(m,d)=>work(cell(m,d,crew).c)&&!VAC.has(fk(m,d));
-function shiftIv(m,d){const c=cell(m,d,crew).c;if(!"RDN".includes(c)||VAC.has(fk(m,d)))return null;const [sh,smn]=times[c].s.split(":").map(Number),[eh,emn]=times[c].e.split(":").map(Number);const st=new Date(yOf(m),mOf(m)-1,d,sh,smn),en=new Date(yOf(m),mOf(m)-1,d,eh,emn);if(en<=st)en.setDate(en.getDate()+1);return {c,st,en}}
+const isWork=(m,d)=>work(cell(m,d,crew).c)&&!AWAY(fk(m,d));
+function shiftIv(m,d){const c=cell(m,d,crew).c;if(!"RDN".includes(c)||AWAY(fk(m,d)))return null;const [sh,smn]=times[c].s.split(":").map(Number),[eh,emn]=times[c].e.split(":").map(Number);const st=new Date(yOf(m),mOf(m)-1,d,sh,smn),en=new Date(yOf(m),mOf(m)-1,d,eh,emn);if(en<=st)en.setDate(en.getDate()+1);return {c,st,en}}
 function startRef(x){let s=dayRef(x);if(!s&&x<DT(0,1))s={m:0,d:1};return s}
 function nextWork(x){const s=startRef(x);let r=null;if(s)iter(s.m,s.d,(m,d)=>{if(isWork(m,d)){r={m,d};return true}});return r}
 function nextLunch(){const n=new Date(),s=startRef(n);let r=null;if(s)iter(s.m,s.d,(m,d)=>{if(isWork(m,d)&&deadline(m,d)>n){r={m,d};return true}});return r}
@@ -513,8 +522,8 @@ function renderDnes(){
   if(yiv&&n<yiv.en){main=card(D.run,yiv.c,D.runs(dur(yiv.en-n)));nc=yiv.c}
   else if(tiv&&n<tiv.st){main=card(D.has,tiv.c,D.in(dur(tiv.st-n)));nc=tiv.c}
   else if(tiv&&n<tiv.en){main=card(D.run,tiv.c,D.runs(dur(tiv.en-n)));nc=tiv.c}
-  else if(tc==="S"&&!VAC.has(fk(t0.m,t0.d)))main=card(D.has,"S",T.H[mOf(t0.m)+"-"+t0.d]||"");
-  else{const head=tiv?D.done:!t0?D.outS:(tc==="d"||VAC.has(fk(t0.m,t0.d)))?D.vac:D.off,nw=nextWork(tm);
+  else if(tc==="S"&&!AWAY(fk(t0.m,t0.d)))main=card(D.has,"S",T.H[mOf(t0.m)+"-"+t0.d]||"");
+  else{const head=tiv?D.done:!t0?D.outS:PN.has(fk(t0.m,t0.d))?"🤒 "+T.pn:(tc==="d"||VAC.has(fk(t0.m,t0.d)))?D.vac:D.off,nw=nextWork(tm);
     let h=`<div class="dc main"><div class="k" style="font-size:15px;color:var(--ink)">${esc(head)}</div>`;
     if(nw){const c=cell(nw.m,nw.d,crew).c,days=Math.round((DT(nw.m,nw.d)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);nc=c;
       h+=`<div class="k" style="margin-top:10px">${esc(D.nextS)}</div><div class="big">${esc(label(c))}${c!=="S"?" "+tr(c):""}</div><div class="cdn">${svg("clock")}${esc(dLab(nw.m,nw.d))} · ${esc(D.dIn(days))}</div>`}
@@ -526,7 +535,7 @@ function renderDnes(){
   const ld=nc&&"RDN".includes(nc)?leadBy[nc]:lead0,ics=store.get("icsDone",false);
   const rem=`<button class="dc" data-rem="1"><div><b><span style="color:var(--mint);display:inline-flex;vertical-align:-3px">${svg("bell")}</span> ${esc(D.rem)}</b><div class="sm">${esc(ics?(ld?D.remB(T.lead(ld)):D.remOff):D.remNo)}</div></div><span class="db gh">${esc(D.remSet)}</span></button>`;
   const tr1=dayRef(tm);let tom="";
-  if(tr1){const c=cell(tr1.m,tr1.d,crew).c,v=VAC.has(fk(tr1.m,tr1.d))&&work(c);tom=`<button class="dc" data-go="${tr1.m},${tr1.d}"><div><div class="k">${esc(D.tom)} · ${esc(dLab(tr1.m,tr1.d))}</div><b>${esc(v?T.vac:label(c))}${!v&&"RDN".includes(c)?" "+tr(c):""}</b></div><span class="chev">${svg("right")}</span></button>`}
+  if(tr1){const c=cell(tr1.m,tr1.d,crew).c,v=AWAY(fk(tr1.m,tr1.d))&&work(c),vp=PN.has(fk(tr1.m,tr1.d));tom=`<button class="dc" data-go="${tr1.m},${tr1.d}"><div><div class="k">${esc(D.tom)} · ${esc(dLab(tr1.m,tr1.d))}</div><b>${esc(v?(vp?T.pn:T.vac):label(c))}${!v&&"RDN".includes(c)?" "+tr(c):""}</b></div><span class="chev">${svg("right")}</span></button>`}
   let mon="";
   if(t0){let tot=0,dn=0;for(let d=1;d<=dim(t0.m);d++){if(!isWork(t0.m,d))continue;tot++;if(d<t0.d)dn++;else if(d===t0.d){const iv=shiftIv(t0.m,d);if(iv&&n>=iv.en)dn++}}
     const e=store.get("vy_est",null),key=yOf(t0.m)+"-"+p2(mOf(t0.m)),okP=e&&e.k===key&&e.rate>0;
@@ -542,11 +551,12 @@ function mine(){gcCrew(crew);renderParty();renderCrews();renderHero();renderMont
 const RC={sk:c=>`Pre tvoju zmenu ${c}: telefón ťa upozorní len na tvoje ranné, D a nočné podľa rozpisu zmeny ${c}.`,en:c=>`For your crew ${c}: your phone reminds you only of your own morning, D and night shifts from crew ${c}'s schedule.`,uk:c=>`Для твоєї зміни ${c}: телефон нагадає лише про твої ранкові, денні та нічні зміни за графіком зміни ${c}.`,fil:c=>`Para sa crew ${c}: ipapaalala lang ng telepono ang sarili mong umaga, D at gabi ayon sa iskedyul ng crew ${c}.`};
 function renderRemC(){$("remC").textContent=(RC[lang]||RC.sk)(crew==="J"?cn(crew):crew);$("go").innerHTML=svg("dl")+"<span>"+esc(T.go)+" · "+esc(cn(crew))+"</span>"}
 function all(){renderStatic();mine();renderLegend();renderCont();$("oFood").checked=OPT.food;$("oFoodL").textContent=T.oFood;$("introAgain").textContent=(IX[lang]||IX.sk).again;renderFirmCard()}
-$("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;T=TX[lang];store.set("lang",lang);all()});
+$("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;T=TX[lang];store.set("lang",lang);all();netB()});
 $("crews").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;crew=b.dataset.c;store.set("crew",crew);mine()});
-$("detail").addEventListener("click",e=>{const v=e.target.closest("[data-v]"),o=e.target.closest("[data-o]");
-  if(sel&&v){const k=fk(month,sel);VAC.has(k)?VAC.delete(k):VAC.add(k);store.set("vac",[...VAC]);renderMonth();renderVac();return}
-  if(sel&&o){const k=fk(month,sel),x=Math.max(0,Math.min(16,(OTL[k]||0)+ +o.dataset.o));if(x)OTL[k]=x;else delete OTL[k];store.set("otlog",OTL);renderMonth();return}});
+$("detail").addEventListener("click",e=>{const v=e.target.closest("[data-v]"),o=e.target.closest("[data-o]"),pb=e.target.closest("[data-p]");
+  if(sel&&v){const k=fk(month,sel);VAC.has(k)?VAC.delete(k):(VAC.add(k),PN.delete(k));store.set("vac",[...VAC]);store.set("pn",[...PN]);renderMonth();renderVac();return}
+  if(sel&&pb){const k=fk(month,sel);PN.has(k)?PN.delete(k):(PN.add(k),VAC.delete(k));store.set("vac",[...VAC]);store.set("pn",[...PN]);renderMonth();renderVac();return}
+  if(sel&&o){const k=fk(month,sel),x=Math.max(0,Math.min(16,(OTL[k]||0)+ +o.dataset.o));if(x)OTL[k]=x;else delete OTL[k];store.set("otlog",OTL);renderMonth();renderVac();return}});
 $("detail").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b||!sel)return;
   if(b.dataset.f==="day"){const k=fk(month,sel);FOOD.has(k)?FOOD.delete(k):FOOD.add(k)}
   else{const w=weekDays(month,sel),all=w.every(([m,d])=>FOOD.has(fk(m,d)));w.forEach(([m,d])=>all?FOOD.delete(fk(m,d)):FOOD.add(fk(m,d)))}
@@ -598,6 +608,8 @@ $("introAgain").addEventListener("click",openIntro);
 
 all();
 if(!store.get("introDone",false)&&localStorage.getItem("crew")===null)openIntro();
+function netB(){const b=$("offB");if(!b)return;b.textContent=(TX[lang]||TX.sk).off;b.hidden=navigator.onLine}
+window.addEventListener("online",netB);window.addEventListener("offline",netB);netB();
 }
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 </script>

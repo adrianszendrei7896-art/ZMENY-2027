@@ -269,16 +269,18 @@ const JN={sk:"Jednozmenní",en:"Single shift",uk:"Одна зміна",fil:"Isan
 const cn=c=>c==="J"?(JN[lang]||JN.sk):T.crew+" "+c;
 
 const VACS=new Set(store.get("vac",[]));
+const PNS=new Set(store.get("pn",[]));
 function fromSchedule(mo){
   if(mo.i==null)return null;
   const row=parse(DATA[mo.i][CREWS.indexOf(crew)]),h=S.shift;let o={h:0,hN:0,hSo:0,hNe:0,hSv:0,hDov:0,obedy:0};
   row.forEach((c,d)=>{const wd=new Date(mo.y,mo.m-1,d+1).getDay();
+    if("RDNS".includes(c)&&PNS.has(mo.k+"-"+String(d+1).padStart(2,"0")))return;
     if("RDNS".includes(c)&&VACS.has(mo.k+"-"+String(d+1).padStart(2,"0"))){o.hDov+=h;return}
     if("RDNS".includes(c))o.obedy++;
     if("RDN".includes(c)){o.h+=h;if(c==="N")o.hN+=h;if(wd===6)o.hSo+=h;if(wd===0)o.hNe+=h}
     else if(c==="S"){o.h+=h;o.hSv+=h;if(wd===6)o.hSo+=h;if(wd===0)o.hNe+=h}
     else if(c==="d")o.hDov+=h});
-  const fo=store.get("food",[]).filter(k=>k.startsWith(mo.k+"-")&&!VACS.has(k)).length;if(fo)o.obedy=fo;
+  const fo=store.get("food",[]).filter(k=>k.startsWith(mo.k+"-")&&!VACS.has(k)&&!PNS.has(k)).length;if(fo)o.obedy=fo;
   return o;
 }
 function monthData(idx){
