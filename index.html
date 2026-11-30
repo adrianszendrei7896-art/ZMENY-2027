@@ -129,6 +129,27 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
 #intro .bk{border:0;background:none;color:var(--mut);font-weight:700;min-height:44px}
 .firm{background:var(--card);border:1px solid #3ee6b855;border-radius:20px;padding:14px;margin:12px 0;display:flex;flex-direction:column;gap:10px}.firm b{display:block;font-size:18px;font-weight:800}.firm span{font-size:13px;color:var(--mut);font-weight:600}.firm .fb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#xmas{position:relative;overflow:hidden;background:linear-gradient(135deg,#7a1f2b,#1f4d3a);border-radius:20px;padding:14px 16px;margin:12px 0;display:flex;gap:12px;align-items:center}#xmas[hidden]{display:none}#xmas .xi{font-size:38px;line-height:1;flex:none;position:relative;z-index:1}#xmas .xt{position:relative;z-index:1}#xmas b{display:block;font-size:18px;font-weight:800;color:#fff}#xmas span{display:block;font-size:13px;font-weight:600;color:#f3e6c8}#xmas i{position:absolute;top:-12px;color:#fff;opacity:.7;font-style:normal;animation:xs linear infinite;pointer-events:none}@keyframes xs{to{transform:translateY(130px) rotate(180deg)}}@media(prefers-reduced-motion:reduce){#xmas i{display:none}}.firm .fb a{min-height:44px;display:grid;place-items:center;border-radius:12px;background:var(--mint);color:var(--mintT);font-weight:800;font-size:13px;text-decoration:none;text-align:center;padding:0 4px}
 .again{border:0;background:none;color:var(--mint);font-weight:700;font-size:13px;padding:8px 0;min-height:44px}
+
+#party{background:#16382c;border:1px solid var(--mint);border-radius:20px;padding:14px;margin:0 0 12px}
+#party .ph{display:flex;gap:10px;align-items:center;font-size:18px;font-weight:800;color:var(--mint)}
+#party .pp{font-size:13px;color:var(--mut);font-weight:600;margin-top:2px}
+#party .pm1{background:var(--mint);color:var(--mintT);border-radius:14px;padding:10px 12px;margin-top:10px;font-weight:800;font-size:15px}
+#party .pm1 small{display:block;font-size:12px;font-weight:700;opacity:.85}
+#party .pall{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:10px;font-size:12px;color:var(--mut);font-weight:700}
+#party .pall .me{color:var(--mint)}
+.day .pmk{position:absolute;top:1px;right:2px;font-size:10px;line-height:1}
+.mt{overflow-x:auto;border-radius:14px;background:#eef2f8;-webkit-overflow-scrolling:touch}
+.mt table{border-collapse:collapse;color:#1b2333;font-size:14px;text-align:center}
+.mt th,.mt td{min-width:36px;height:38px;border:1px solid #c9d2e0;padding:0;position:relative;background:#eef2f8}
+.mt th{font-size:11px;font-weight:700;line-height:1.15;color:#3a465c}.mt th b{display:block;font-size:14px;color:#1b2333}
+.mt td{font-weight:700;cursor:pointer}
+.mt .cz{position:sticky;left:0;z-index:2;min-width:52px;background:#dfe6f0;font-weight:800;font-size:13px;cursor:default}
+.mt .we{background:#5fd3e0}.mt .td{background:#f0d97a}
+.mt tr.me td{background-image:linear-gradient(#3ee6b840,#3ee6b840)}.mt tr.me .cz{background:var(--mint);color:var(--mintT)}
+.mt td.sel{outline:3px solid #1c2433;outline-offset:-3px}
+.mt .sm{font-size:10px;font-weight:700;color:#5d6a82}
+.mt .pmk{position:absolute;top:0;right:1px;font-size:9px;line-height:1}
+.mtn{font-size:12px;color:var(--mut);font-weight:600;margin:8px 2px 0}
 </style>
 <script data-goatcounter="https://spilatex.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -139,7 +160,7 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
     <div><small id="today"></small><h1 id="title"></h1></div>
     <div class="seg lang" id="lang" role="group" aria-label="Language"><button data-l="sk">SK</button><button data-l="en">EN</button><button data-l="uk">UA</button><button data-l="fil">FIL</button></div>
   </div>
-  <section id="xmas" hidden></section><section class="firm" id="firmCard"></section>
+  <section id="xmas" hidden></section><section id="party" hidden></section><section class="firm" id="firmCard"></section>
   <div class="seg crews" id="crews" role="group"></div>
   <div class="hero" id="hero"></div>
   <div class="tiles" id="tiles"></div>
@@ -150,6 +171,11 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
     <div class="detail" id="detail"></div>
     <div class="stats" id="stats"></div>
     <div class="months" id="months"></div>
+  </section>
+  <section class="card" id="mtab">
+    <div class="row nav"><button id="tprev"></button><h2 id="tname"></h2><button id="tnext"></button></div>
+    <div class="mt" id="mt"></div>
+    <p class="mtn" id="mtn"></p>
   </section>
   <section class="card" id="vacS"></section>
   <section class="card rem" id="rem">
@@ -339,13 +365,13 @@ function renderMonth(){
     const x=cell(month,d,crew),pv=VAC.has(fk(month,d))&&work(x.c),k=pv?"V":kind(x.c),hol=T.H[mOf(month)+"-"+d];
     const cls=["day",k,hol?"hol":"",inY&&month===sm&&d===sd?"today":"",sel===d?"sel":""].filter(Boolean).join(" ");
     const inner=k==="X"?(x.c==="-"?"<span class='t'>–</span>":""):"RDN".includes(k)?"<span class='l'>"+k+"</span>":svg(k);
-    h+=`<button class="${cls}" data-d="${d}" aria-label="${T.date(d,mOf(month))} ${esc(label(x.c))}"><span class="n">${d}</span>${inner}${FOOD.has(fk(month,d))&&!pv?"<span class='fd' aria-hidden='true'>🍽</span>":""}${OTL[fk(month,d)]?"<span class='ot'>+"+OTL[fk(month,d)]+"</span>":""}</button>`;
+    h+=`<button class="${cls}" data-d="${d}" aria-label="${T.date(d,mOf(month))} ${esc(label(x.c))}"><span class="n">${d}</span>${inner}${FOOD.has(fk(month,d))&&!pv?"<span class='fd' aria-hidden='true'>🍽</span>":""}${OTL[fk(month,d)]?"<span class='ot'>+"+OTL[fk(month,d)]+"</span>":""}${month===0&&PARTY[crew]&&PARTY[crew][0]===d?"<span class='pmk' aria-hidden='true'>🎄</span>":""}</button>`;
   }
   $("grid").innerHTML=h;
   $("months").innerHTML=Array.from({length:LAST+1},(_,i)=>`<button data-m="${i}" aria-current="${i===month}">${MNm(i).slice(0,3)}${i===0?" 26":""}</button>`).join("");
   const cur=$("months").querySelector("[aria-current=true]");if(cur){const ms=$("months");ms.scrollLeft=cur.offsetLeft-ms.clientWidth/2+cur.offsetWidth/2}
   $("t2").setAttribute("aria-label",MNm(month));
-  renderDetail();renderStats();
+  renderDetail();renderStats();renderTab();
 }
 const FOOD=new Set(store.get("food",[]));
 const fk=(m,d)=>yOf(m)+"-"+String(mOf(m)).padStart(2,"0")+"-"+String(d).padStart(2,"0");
@@ -384,6 +410,40 @@ function renderCont(){const C=CT[lang];$("cont").innerHTML=`<h2 style="margin:0 
   <a class="ct" href="mailto:mail@spilatex.sk"><span><b>E-mail</b>mail@spilatex.sk</span><i aria-hidden="true">✉</i></a>
   <a class="ct" href="http://spilatex.sk" target="_blank" rel="noopener" style="border-bottom:0"><span><b>${C.web}</b>www.spilatex.sk</span><i aria-hidden="true">↗</i></a>
   <p class="note" style="margin:6px 0 0">${C.n}</p>`}
+
+const PARTY={A:[9,"14:30"],C:[10,"14:30"],J:[11,"13:30"],D:[14,"14:30"],B:[16,"13:30"]},PORD="ACJDB";
+const PX={sk:{t:"Vianočné posedenie",p:"Školiaca miestnosť · srdečne Vás pozývame",me:"Tvoja zmena",j:"1- a 2-zmenní",at:"o",cd:n=>n===0?"dnes":n===1?"zajtra":"o "+n+" "+pl(n,"deň","dni","dní"),sh:"V ten deň máš",fr:"V ten deň máš voľno",all:"Všetky termíny",tab:"Mesačný rozpis",sw:"← posuň do strán pre ďalšie dni →",ics:"Vianočné posedenie"},
+en:{t:"Christmas get-together",p:"Training room · you're warmly invited",me:"Your crew",j:"1- and 2-shift",at:"at",cd:n=>n===0?"today":n===1?"tomorrow":"in "+n+" days",sh:"That day you have",fr:"That day you're off",all:"All dates",tab:"Monthly schedule",sw:"← swipe sideways for more days →",ics:"Christmas get-together"},
+uk:{t:"Різдвяна зустріч",p:"Навчальна кімната · щиро запрошуємо",me:"Твоя зміна",j:"1- і 2-змінні",at:"о",cd:n=>n===0?"сьогодні":n===1?"завтра":"через "+n+" дн.",sh:"Того дня в тебе",fr:"Того дня в тебе вихідний",all:"Усі дати",tab:"Місячний графік",sw:"← гортай убік, щоб побачити інші дні →",ics:"Різдвяна зустріч"},
+fil:{t:"Christmas salu-salo",p:"Training room · iniimbitahan kayong lahat",me:"Crew mo",j:"1- at 2-shift",at:"ng",cd:n=>n===0?"ngayon":n===1?"bukas":"sa loob ng "+n+" araw",sh:"Sa araw na iyon, may",fr:"Sa araw na iyon, day off ka",all:"Lahat ng petsa",tab:"Buwanang iskedyul",sw:"← i-swipe pakaliwa/pakanan para sa ibang araw →",ics:"Christmas salu-salo"}};
+const PXl=()=>PX[lang]||PX.sk;
+const pName=c=>c==="J"?PXl().j:cn(c);
+function partyOn(d){for(const c of PORD)if(PARTY[c][0]===d)return c;return null}
+function renderParty(){const el=$("party");if(!el)return;const X=PXl(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),last=new Date(2026,11,17);
+  if(t0>=last||t0<new Date(2026,10,1)){el.hidden=true;return}
+  const [d,tm]=PARTY[crew],dt=new Date(2026,11,d),n=Math.round((dt-t0)/864e5),x=cell(0,d,crew).c;
+  const sh=work(x)?X.sh+": "+label(x)+(x!=="S"?" "+tr(x):""):X.fr;
+  el.innerHTML=`<div class="ph"><span aria-hidden="true">🎄</span>${esc(X.t)}</div><div class="pp">${esc(X.p)}</div>`+
+  (n>=0?`<div class="pm1">${esc(X.me)} · ${esc(T.WDL[dt.getDay()])} ${T.date(d,12)} ${esc(X.at)} ${tm} · ${esc(X.cd(n))}<small>${esc(sh)}</small></div>`:"")+
+  `<div class="pall" aria-label="${esc(X.all)}">${[...PORD].map(c=>`<span class="${c===crew?"me":""}">${esc(pName(c))} · ${T.date(PARTY[c][0],12)} ${PARTY[c][1]}</span>`).join("")}</div>`;el.hidden=false}
+const TJ={sk:"Jedn.",en:"Single",uk:"Одна",fil:"Isa"};
+function renderTab(){const X=PXl(),n=dim(month),mo=mOf(month);
+  $("tname").textContent=X.tab+" · "+MNm(month)+" "+yOf(month);
+  $("tprev").innerHTML=svg("left");$("tnext").innerHTML=svg("right");$("tprev").setAttribute("aria-label",T.prev);$("tnext").setAttribute("aria-label",T.next);
+  const isT=d=>inY&&month===sm&&d===sd,isW=d=>{const w=DT(month,d).getDay();return w===0||w===6||(T.H[mo+"-"+d]&&!(mo===12&&d===23))};
+  let h=`<table><thead><tr><th class="cz">${esc(T.crew)}</th>`;
+  for(let d=1;d<=n;d++)h+=`<th class="${isT(d)?"td":isW(d)?"we":""}"><b>${d}</b>${esc(T.WD[(DT(month,d).getDay()+6)%7])}</th>`;
+  h+="</tr></thead><tbody>";
+  for(const c of CREWS){h+=`<tr class="${c===crew?"me":""}"><td class="cz">${esc(c==="J"?(TJ[lang]||TJ.sk):c)}</td>`;
+    for(let d=1;d<=n;d++){const x=cell(month,d,c),v=x.c,pm=month===0&&PARTY[c][0]===d;
+      const inner="RDNS".includes(v)?v:v==="d"?"<span class='sm'>dov</span>":v==="-"?"<span class='sm'>–</span>":"";
+      h+=`<td class="${[isT(d)?"td":isW(d)?"we":"",sel===d?"sel":""].filter(Boolean).join(" ")}" data-d="${d}" aria-label="${esc(cn(c))} ${T.date(d,mo)} ${esc(label(v))}">${inner}${pm?"<span class='pmk' aria-hidden='true'>🎄</span>":""}</td>`}
+    h+="</tr>"}
+  $("mt").innerHTML=h+"</tbody></table>";
+  const notes=Object.keys(T.H).filter(k=>+k.split("-")[0]===mo).map(k=>k.split("-")[1]+". "+mo+". "+T.H[k]);
+  if(month===0)notes.push("🎄 "+X.t+": "+[...PORD].map(c=>(c==="J"?X.j:c)+" "+PARTY[c][0]+". 12.").join(", "));
+  $("mtn").textContent=[X.sw,...notes].join(" · ");
+  const mt=$("mt"),fd=sel||(isT(sd)?sd:0);if(fd){const td=mt.querySelector(`tbody tr td[data-d="${fd}"]`);if(td)mt.scrollLeft=td.offsetLeft-mt.clientWidth/2}else mt.scrollLeft=0}
 function renderLegend(){
   $("legend").innerHTML=["R","D","N","S","V"].map(k=>`<span><span class="${k}" style="width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:800">${"RDN".includes(k)?k:svg(k)}</span>${esc(k==="V"?T.vac:T.names[k])}${"RDN".includes(k)?" "+tr(k).replace(/:00/g,""):""}</span>`).join("")+`<span><span style="width:6px;height:6px;border-radius:50%;background:var(--mint)"></span>${esc(T.hol)}</span><span><span style="font-size:12px">🍽</span>${esc(T.fLeg)}</span>`;
 }
@@ -392,6 +452,7 @@ function renderDetail(){
   if(!sel){el.innerHTML=`<p class="note" style="margin:0">${esc(T.tap)}</p>`;return}
   const dt=DT(month,sel),hol=T.H[mOf(month)+"-"+sel];
   el.innerHTML=`<h3>${T.WDL[dt.getDay()]} ${T.date(sel,mOf(month))}${hol?" · "+esc(hol):""}</h3><div class="who">${[...CREWS].map(c=>{const x=cell(month,sel,c),k=kind(x.c);return `<div class="${c===crew?"me":""}"><span>${esc(cn(c))}</span><div class="ic ${k}">${k==="X"?"–":svg(k)}</div><span>${esc(label(x.c))}${work(x.c)&&x.c!=="S"?"<br>"+tr(x.c):""}</span></div>`}).join("")}</div>`+(work(cell(month,sel,crew).c)?`<a class="food" href="http://195.168.48.250/stravovanie/index.php?lng=${lang==="en"||lang==="fil"?"en":"sk"}" target="_blank" rel="noopener"><span class="fi" aria-hidden="true">🍽</span><span>${esc(T.food)} · ${T.date(sel,mOf(month))}<small>${esc(T.foodS)}</small></span></a><div class="fbtns"><button data-f="day" class="${FOOD.has(fk(month,sel))?"on":""}">${esc(FOOD.has(fk(month,sel))?T.fOn:T.fOff)}</button><button data-f="week">${esc(weekDays(month,sel).every(([m,d])=>FOOD.has(fk(m,d)))?T.fWkOff:T.fWk)}</button></div>${dayExtra()}`:"");
+  {const pc=month===0&&partyOn(sel);if(pc)el.insertAdjacentHTML("beforeend",`<p class="note" style="font-size:13px;color:var(--mint);font-weight:700">🎄 ${esc(PXl().t)} · ${esc(pName(pc))} · ${PARTY[pc][1]}</p>`)}
 }
 function renderStats(){
   const s=[0,0,0,0,0,TVD[month][CREWS.indexOf(crew)]];
@@ -423,10 +484,12 @@ function makeICS(){
   if(OPT.food){const g={};for(let m=0;m<=LAST;m++)for(let d=1;d<=dim(m);d++){if(!work(cell(m,d,crew).c)||VAC.has(fk(m,d)))continue;const dl=deadline(m,d),key=dkey(dl);(g[key]=g[key]||{dl,days:[]}).days.push(DT(m,d))}
     const now=new Date();for(const key in g){const {dl,days}=g[key];if(dl<now)continue;const st=new Date(dl);st.setHours(19,0,0,0);const wk=days.every(x=>x.getDay()===0||x.getDay()===6)&&days.length>1;
       ev("spilatex-food-"+crew+"-"+key+"@github.io",st,15,T.remFood+" "+(wk?T.remWk+" ":"")+days.map(x=>T.date(x.getDate(),x.getMonth()+1)).join(", "))}}
+  if(PARTY[crew]){const [pd,pt]=PARTY[crew],[ph,pmn]=pt.split(":").map(Number),st=new Date(2026,11,pd,ph,pmn),en=new Date(st);en.setHours(en.getHours()+2);
+    if(en>new Date())L.push("BEGIN:VEVENT","UID:spilatex-party-2026-"+crew+"@github.io","DTSTAMP:"+stamp,"SUMMARY:🎄 "+PXl().ics,"LOCATION:Spilatex – školiaca miestnosť","DTSTART:"+f2(st),"DTEND:"+f2(en),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+PXl().ics,"TRIGGER:-P1D","END:VALARM","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+PXl().ics,"TRIGGER:-PT60M","END:VALARM","END:VEVENT")}
   L.push("END:VCALENDAR");return L.join(String.fromCharCode(13,10))+String.fromCharCode(13,10);
 }
 function gcCrew(c){try{const k="gcCrew"+c+new Date().toDateString();if(localStorage.getItem(k))return;const go=()=>{if(window.goatcounter&&goatcounter.count){goatcounter.count({path:"zmena-"+c,title:"Zmena "+c,event:true});localStorage.setItem(k,"1")}else setTimeout(go,1500)};go()}catch(e){}}
-function mine(){gcCrew(crew);renderCrews();renderHero();renderMonth();renderVac();renderRemC()}
+function mine(){gcCrew(crew);renderParty();renderCrews();renderHero();renderMonth();renderVac();renderRemC()}
 const RC={sk:c=>`Pre tvoju zmenu ${c}: telefón ťa upozorní len na tvoje ranné, D a nočné podľa rozpisu zmeny ${c}.`,en:c=>`For your crew ${c}: your phone reminds you only of your own morning, D and night shifts from crew ${c}'s schedule.`,uk:c=>`Для твоєї зміни ${c}: телефон нагадає лише про твої ранкові, денні та нічні зміни за графіком зміни ${c}.`,fil:c=>`Para sa crew ${c}: ipapaalala lang ng telepono ang sarili mong umaga, D at gabi ayon sa iskedyul ng crew ${c}.`};
 function renderRemC(){$("remC").textContent=(RC[lang]||RC.sk)(crew==="J"?cn(crew):crew);$("go").innerHTML=svg("dl")+"<span>"+esc(T.go)+" · "+esc(cn(crew))+"</span>"}
 function all(){renderStatic();mine();renderLegend();renderCont();$("oFood").checked=OPT.food;$("oFoodL").textContent=T.oFood;$("introAgain").textContent=(IX[lang]||IX.sk).again;renderFirmCard()}
@@ -441,6 +504,8 @@ $("detail").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if
   store.set("food",[...FOOD]);renderMonth()});
 $("grid").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;sel=+b.dataset.d;renderMonth()});
 $("months").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;month=+b.dataset.m;sel=null;renderMonth()});
+$("tprev").addEventListener("click",()=>$("prev").click());$("tnext").addEventListener("click",()=>$("next").click());
+$("mt").addEventListener("click",e=>{const td=e.target.closest("td[data-d]");if(!td)return;sel=+td.dataset.d;renderMonth();$("detail").scrollIntoView({block:"center"})});
 $("prev").addEventListener("click",()=>{if(month>0){month--;sel=null;renderMonth()}});
 $("next").addEventListener("click",()=>{if(month<LAST){month++;sel=null;renderMonth()}});
 let tx=null;const g=$("grid");
