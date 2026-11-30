@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Chat – Spilatex</title>
+<meta name="theme-color" content="#1c2433">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1c2433;--card:#263149;--card2:#222c40;--deep:#151c28;--line:#34425e;--ink:#e8edf5;--mut:#8a97ad;--mint:#3ee6b8;--mintT:#0d2a22;--red:#ff6b6b}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Manrope,system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 14px 0}
+.row{display:flex;align-items:center;gap:8px}
+.head{justify-content:space-between;gap:10px}
+.head small{display:block;font-size:13px;font-weight:600}
+.back{color:var(--mint);font-weight:700;text-decoration:none}
+h1{margin:0;font-size:24px;font-weight:800;line-height:1.15}
+.seg{display:flex;background:var(--deep);border-radius:14px;padding:4px;gap:2px}
+.seg button{flex:1;border:0;background:none;color:var(--mut);border-radius:10px;min-height:38px;font-weight:700;font-size:14px;position:relative}
+.seg button[aria-pressed=true]{background:var(--mint);color:var(--mintT)}
+.lang button{min-height:34px;padding:0 8px;font-size:13px;flex:none}
+.tabs{margin:12px 0 8px}
+.cnt{display:inline-block;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:var(--red);color:#fff;font-size:11px;font-weight:800;padding:0 6px;margin-left:6px;vertical-align:1px}
+.me{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:700;margin:2px 0 0}
+.me b{color:var(--ink)}
+.me button{border:0;background:none;color:var(--mint);font-weight:700;font-size:13px;padding:4px 2px}
+.st{font-size:12px;font-weight:700;color:var(--mut);display:flex;align-items:center;gap:6px}
+.st i{width:8px;height:8px;border-radius:50%;background:#f2b705;display:inline-block}.st.on i{background:var(--mint)}.st.off i{background:var(--red)}
+.list{flex:1;overflow-y:auto;padding:4px 0 10px;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}
+.note{font-size:12px;color:var(--mut);font-weight:600;margin:4px 2px;line-height:1.45}
+.empty{margin:auto;text-align:center;color:var(--mut);font-weight:700;font-size:14px;padding:30px 10px}
+.day{align-self:center;font-size:11px;font-weight:800;color:var(--mut);background:var(--deep);border-radius:10px;padding:2px 10px;margin:6px 0 2px}
+.msg{max-width:84%;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:6px 11px 7px}
+.msg.mine{align-self:flex-end;background:#1f4f49;border-color:#2c6b62;border-radius:16px 16px 4px 16px}
+.msg .who{display:flex;gap:6px;align-items:baseline;font-size:12px;font-weight:800;color:var(--mint);border:0;background:none;padding:0;text-align:left}
+.msg .who span{color:var(--mut);font-weight:700}
+.msg .tx{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;font-size:15px;font-weight:500}
+.msg .tm{font-size:10px;color:var(--mut);font-weight:700;text-align:right;margin-top:1px}
+.msg.mine .tm{color:#9fd8c9}
+.msg.fail{border-color:var(--red)}
+.bar{display:flex;gap:8px;align-items:flex-end;padding:8px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.bar textarea{flex:1;resize:none;max-height:120px;min-height:46px;background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:11px 12px;font-size:16px;line-height:1.35}
+.bar button{flex:none;width:48px;height:46px;border-radius:14px;border:0;background:var(--mint);color:var(--mintT);font-weight:800;display:grid;place-items:center}
+.bar button:disabled{opacity:.45}
+.card{background:var(--card2);border-radius:20px;padding:16px;margin:10px 0}
+.card h2{margin:0 0 4px;font-size:20px;font-weight:800}
+.card p{margin:0 0 12px;color:var(--mut);font-weight:600;font-size:14px}
+label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10px 0 4px}
+.in{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:0 12px;font-size:16px}
+.crews{flex-wrap:wrap}.crews button{min-width:56px}
+.btn{width:100%;margin-top:14px;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-weight:800;font-size:15px}
+.btn.main{background:var(--mint);color:var(--mintT);border:0}
+.err{color:var(--red);font-size:13px;font-weight:700;margin-top:8px;min-height:1em}
+.priv{background:#3ee6b812;border:1px solid #3ee6b855;color:#bff5e6;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600;margin-top:12px}
+.conv{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--deep);display:grid;place-items:center;font-weight:800;color:var(--mint)}
+.conv div{flex:1;min-width:0}.conv b{display:block;font-size:15px}.conv small{display:block;color:var(--mut);font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv .cnt{flex:none}
+.ch{display:flex;align-items:center;gap:10px;margin:4px 0 4px}
+.ch button{border:1px solid var(--line);background:var(--card);border-radius:12px;width:40px;height:40px;font-size:18px;flex:none}
+.ch b{display:block}.ch small{color:var(--mut);font-weight:700;font-size:12px}
+#sheet{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:9}
+#sheet.open{display:flex}
+#sheet .in2{width:min(560px,100%);background:var(--card2);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+#sheet h3{margin:0 0 2px;font-size:18px}#sheet p{margin:0 0 8px;color:var(--mut);font-size:13px;font-weight:700}
+</style>
+<script data-goatcounter="https://spilatex.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="row head">
+    <div><small><a class="back" href="./" id="back"></a></small><h1 id="ttl"></h1></div>
+    <div class="seg lang" id="lang" role="group" aria-label="Language"><button data-l="sk">SK</button><button data-l="en">EN</button><button data-l="uk">UA</button><button data-l="fil">FIL</button></div>
+  </div>
+  <div id="main" style="flex:1;display:flex;flex-direction:column;min-height:0"></div>
+</div>
+<div id="sheet" role="dialog" aria-modal="true"><div class="in2" id="sheetBox"></div></div>
+<script>
+"use strict";
+/* Verejný chat + šifrované súkromné správy cez bezplatnú službu ntfy.sh (bez registrácie).
+   Server drží správy 12 hodín; appka si ich ukladá v telefóne. Súkromné správy sú šifrované
+   (ECDH P-256 + AES-GCM) – kľúč je len v telefóne odosielateľa a adresáta. */
+const SRV=(()=>{try{const q=new URLSearchParams(location.search).get("srv");if(q&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return q}catch(e){}return "https://ntfy.sh"})();
+const ROOM="spilatex27-q7m4x";
+const TP_PUB=ROOM+"-pub",TP_KEY=ROOM+"-key",tpIn=u=>ROOM+"-in-"+u;
+const MAXLEN=500,KEEP_PUB=400,KEEP_DM=300;
+
+const TX={
+sk:{back:"← Spilatex",ttl:"Chat",joinH:"Pridaj sa do chatu",joinP:"Aby kolegovia vedeli, kto píše, zadaj svoje meno a zmenu.",name:"Tvoje meno",namePh:"napr. Jano K.",crewL:"Tvoja zmena",join:"Vstúpiť do chatu",errName:"Zadaj meno (aspoň 2 znaky).",errCrew:"Vyber svoju zmenu.",pub:"Verejný",priv:"Súkromné",ph:"Napíš správu…",send:"Poslať",
+pubNote:"Verejný chat vidia všetci, ktorí majú appku. Správy staršie ako 12 hodín uvidíš len vtedy, ak si mal chat medzitým otvorený.",privNote:"🔒 Súkromné správy sú šifrované – prečíta ich len ten, komu píšeš.",rules:"Píš slušne. Nezdieľaj tu heslá, rodné čísla ani iné osobné údaje.",
+newDm:"✉ Nová súkromná správa",pick:"Komu chceš napísať?",pickN:"Kolegovia, ktorí boli v chate za posledných 12 hodín alebo písali do verejného chatu.",none:"Zatiaľ tu nikto nie je. Skús to neskôr.",noConv:"Zatiaľ nemáš žiadne súkromné správy.",empty:"Zatiaľ tu nie sú žiadne správy. Napíš prvú!",emptyDm:"Napíš prvú správu. Prečíta ju len adresát.",
+dm:"✉ Napísať súkromne",hide:"🚫 Skryť jeho/jej správy",unhide:"👁 Znova zobrazovať",edit:"Upraviť",save:"Uložiť",cancel:"Zrušiť",you:"ty",on:"Pripojené",off:"Bez pripojenia – skúšam znova…",conn:"Pripájam…",fail:"Nepodarilo sa poslať – ťukni a skús znova.",
+crew:c=>c==="J"?"Jednozmenní":"Zmena "+c,today:"Dnes",yday:"Včera",noCrypto:"Tento prehliadač nevie šifrovať, súkromné správy tu nefungujú.",editH:"Tvoje meno a zmena",hidden:n=>"Skrytí ľudia: "+n},
+en:{back:"← Spilatex",ttl:"Chat",joinH:"Join the chat",joinP:"So your colleagues know who is writing, enter your name and shift.",name:"Your name",namePh:"e.g. John K.",crewL:"Your shift",join:"Join the chat",errName:"Enter your name (at least 2 characters).",errCrew:"Choose your shift.",pub:"Public",priv:"Private",ph:"Write a message…",send:"Send",
+pubNote:"Everyone with the app can see the public chat. Messages older than 12 hours only show up if you had the chat open in the meantime.",privNote:"🔒 Private messages are encrypted – only the person you write to can read them.",rules:"Be polite. Don't share passwords, ID numbers or other personal data here.",
+newDm:"✉ New private message",pick:"Who do you want to write to?",pickN:"Colleagues who were in the chat in the last 12 hours or wrote in the public chat.",none:"Nobody here yet. Try again later.",noConv:"You have no private messages yet.",empty:"No messages yet. Write the first one!",emptyDm:"Write the first message. Only they can read it.",
+dm:"✉ Message privately",hide:"🚫 Hide their messages",unhide:"👁 Show their messages again",edit:"Edit",save:"Save",cancel:"Cancel",you:"you",on:"Connected",off:"No connection – retrying…",conn:"Connecting…",fail:"Could not send – tap to try again.",
+crew:c=>c==="J"?"Single shift":"Shift "+c,today:"Today",yday:"Yesterday",noCrypto:"This browser can't encrypt, so private messages don't work here.",editH:"Your name and shift",hidden:n=>"Hidden people: "+n},
+uk:{back:"← Spilatex",ttl:"Чат",joinH:"Приєднуйся до чату",joinP:"Щоб колеги знали, хто пише, введи своє ім'я та зміну.",name:"Твоє ім'я",namePh:"напр. Іван К.",crewL:"Твоя зміна",join:"Увійти в чат",errName:"Введи ім'я (щонайменше 2 символи).",errCrew:"Обери свою зміну.",pub:"Загальний",priv:"Приватні",ph:"Напиши повідомлення…",send:"Надіслати",
+pubNote:"Загальний чат бачать усі, хто має застосунок. Повідомлення, старші за 12 годин, побачиш, лише якщо тим часом відкривав чат.",privNote:"🔒 Приватні повідомлення зашифровані – прочитати їх може лише адресат.",rules:"Пиши ввічливо. Не діліться тут паролями, номерами документів чи іншими особистими даними.",
+newDm:"✉ Нове приватне повідомлення",pick:"Кому хочеш написати?",pickN:"Колеги, які були в чаті за останні 12 годин або писали в загальний чат.",none:"Поки що тут нікого немає. Спробуй пізніше.",noConv:"У тебе ще немає приватних повідомлень.",empty:"Повідомлень ще немає. Напиши перше!",emptyDm:"Напиши перше повідомлення. Прочитає його лише адресат.",
+dm:"✉ Написати приватно",hide:"🚫 Приховати його/її повідомлення",unhide:"👁 Знову показувати",edit:"Змінити",save:"Зберегти",cancel:"Скасувати",you:"ти",on:"Підключено",off:"Немає з'єднання – пробую знову…",conn:"Підключення…",fail:"Не вдалося надіслати – торкнись, щоб спробувати знову.",
+crew:c=>c==="J"?"Одна зміна":"Зміна "+c,today:"Сьогодні",yday:"Учора",noCrypto:"Цей браузер не вміє шифрувати, тож приватні повідомлення тут не працюють.",editH:"Твоє ім'я та зміна",hidden:n=>"Приховані: "+n},
+fil:{back:"← Spilatex",ttl:"Chat",joinH:"Sumali sa chat",joinP:"Para alam ng mga kasama kung sino ang nagsusulat, ilagay ang pangalan at shift mo.",name:"Pangalan mo",namePh:"hal. Juan K.",crewL:"Shift mo",join:"Pumasok sa chat",errName:"Ilagay ang pangalan (kahit 2 letra).",errCrew:"Piliin ang shift mo.",pub:"Pampubliko",priv:"Pribado",ph:"Sumulat ng mensahe…",send:"Ipadala",
+pubNote:"Nakikita ng lahat ng may app ang pampublikong chat. Ang mga mensaheng mas luma sa 12 oras ay makikita mo lang kung nabuksan mo ang chat sa panahong iyon.",privNote:"🔒 Naka-encrypt ang mga pribadong mensahe – ang pinadalhan mo lang ang makakabasa.",rules:"Maging magalang. Huwag magbahagi rito ng password, ID number o iba pang personal na impormasyon.",
+newDm:"✉ Bagong pribadong mensahe",pick:"Kanino ka gustong sumulat?",pickN:"Mga kasamang nasa chat sa nakaraang 12 oras o sumulat sa pampublikong chat.",none:"Wala pang tao rito. Subukan ulit mamaya.",noConv:"Wala ka pang pribadong mensahe.",empty:"Wala pang mensahe. Ikaw na ang mauna!",emptyDm:"Isulat ang unang mensahe. Siya lang ang makakabasa.",
+dm:"✉ Sumulat nang pribado",hide:"🚫 Itago ang mga mensahe niya",unhide:"👁 Ipakita ulit",edit:"Baguhin",save:"I-save",cancel:"Kanselahin",you:"ikaw",on:"Konektado",off:"Walang koneksyon – sinusubukan ulit…",conn:"Kumokonekta…",fail:"Hindi naipadala – i-tap para subukan ulit.",
+crew:c=>c==="J"?"Isang shift":"Shift "+c,today:"Ngayon",yday:"Kahapon",noCrypto:"Hindi kayang mag-encrypt ng browser na ito, kaya hindi gagana rito ang pribadong mensahe.",editH:"Pangalan at shift mo",hidden:n=>"Nakatagong tao: "+n}};
+
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nl=(navigator.language||"sk").toLowerCase();
+let lang=store.get("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":nl.startsWith("uk")||nl.startsWith("ru")?"uk":nl.startsWith("fil")||nl.startsWith("tl")?"fil":"en");
+if(!TX[lang])lang="sk";let T=TX[lang];
+
+let ME=store.get("chatMe",null);              // {n,c,u,pub:{x,y},prv:jwk}
+let PUB=store.get("chatPub",[]);              // [{id,time,u,n,c,t,mine?,fail?}]
+let DIR=store.get("chatDir",{});              // uid -> {n,c,p:{x,y},seen}
+let DM=store.get("chatDM",{});                // uid -> [{id,time,me,t,fail?}]
+let READ=store.get("chatRead",{});            // "pub"|uid -> time
+let BLOCK=new Set(store.get("chatBlock",[]));
+let SEEN=new Set(store.get("chatSeen",[]));
+let SINCE=store.get("chatSince",0);
+let editing=false,view=store.get("chatView","pub"),openU=null,status="conn",sending=false;
+const CAN=!!(window.crypto&&crypto.subtle&&window.isSecureContext);
+
+/* ---------- šifrovanie ---------- */
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function uidOf(p){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p.x+"."+p.y));return [...new Uint8Array(h)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join("")}
+let PRV=null;const KC={};
+async function myKey(){if(!PRV)PRV=await crypto.subtle.importKey("jwk",ME.prv,{name:"ECDH",namedCurve:"P-256"},false,["deriveKey"]);return PRV}
+async function shared(p){const k=p.x+p.y;if(KC[k])return KC[k];
+  const pk=await crypto.subtle.importKey("jwk",{kty:"EC",crv:"P-256",x:p.x,y:p.y,ext:true},{name:"ECDH",namedCurve:"P-256"},false,[]);
+  return KC[k]=await crypto.subtle.deriveKey({name:"ECDH",public:pk},await myKey(),{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function enc(p,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await shared(p),new TextEncoder().encode(JSON.stringify(obj)));return {iv:b64(iv),ct:b64(ct)}}
+async function dec(p,iv,ct){const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(iv)},await shared(p),ub64(ct));return JSON.parse(new TextDecoder().decode(pt))}
+async function makeMe(n,c){
+  if(CAN){const kp=await crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},true,["deriveKey"]);
+    const prv=await crypto.subtle.exportKey("jwk",kp.privateKey),pub={x:prv.x,y:prv.y};return {n,c,u:await uidOf(pub),pub,prv}}
+  const r=crypto.getRandomValues?[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,"0")).join(""):Math.random().toString(16).slice(2,18);
+  return {n,c,u:"x"+r.slice(1),pub:null,prv:null}}
+
+/* ---------- ukladanie ---------- */
+function save(){PUB=PUB.slice(-KEEP_PUB);for(const u in DM)DM[u]=DM[u].slice(-KEEP_DM);
+  store.set("chatPub",PUB);store.set("chatDir",DIR);store.set("chatDM",DM);store.set("chatRead",READ);store.set("chatBlock",[...BLOCK]);
+  store.set("chatSeen",[...SEEN].slice(-1500));SEEN=new Set([...SEEN].slice(-1500));store.set("chatSince",SINCE)}
+function seeUser(u,n,c,p,time){if(!u||u===ME?.u)return;const d=DIR[u]||{};DIR[u]={n:String(n||d.n||"?").slice(0,30),c:String(c||d.c||""),p:p||d.p||null,seen:Math.max(time||0,d.seen||0)}}
+const okCrew=c=>"ABCDJ".includes(c)&&c.length===1;
+
+/* ---------- prijímanie ---------- */
+async function onMsg(m){
+  if(!m||m.event!=="message"||!m.id||SEEN.has(m.id))return false;
+  SEEN.add(m.id);if(m.time>SINCE)SINCE=m.time;
+  let d;try{d=JSON.parse(m.message)}catch(e){return false}
+  if(!d||d.v!==1)return false;
+  const p=d.p&&typeof d.p.x==="string"&&typeof d.p.y==="string"?{x:d.p.x,y:d.p.y}:null;
+  let u=String(d.u||"");
+  if(p&&CAN){try{u=await uidOf(p)}catch(e){return false}}        // identita = odtlačok kľúča, nedá sa podvrhnúť v súkromných správach
+  if(!okCrew(d.c))return false;
+  if(m.topic===TP_PUB&&d.k==="m"&&typeof d.t==="string"){
+    seeUser(u,d.n,d.c,p,m.time);
+    const mine=ME&&u===ME.u;
+    if(mine){const loc=PUB.find(x=>x.lid&&x.lid===d.lid);if(loc){loc.id=m.id;loc.time=m.time;delete loc.lid;delete loc.fail;return true}}
+    PUB.push({id:m.id,time:m.time,u,n:String(d.n).slice(0,30),c:d.c,t:d.t.slice(0,MAXLEN),mine});PUB.sort((a,b)=>a.time-b.time);return true}
+  if(m.topic===TP_KEY&&d.k==="key"){seeUser(u,d.n,d.c,p,m.time);return true}
+  if(ME&&m.topic===tpIn(ME.u)&&d.k==="dm"&&p&&CAN){
+    try{const o=await dec(p,d.iv,d.ct);if(typeof o.t!=="string")return false;
+      seeUser(u,d.n,d.c,p,m.time);(DM[u]=DM[u]||[]).push({id:m.id,time:m.time,me:false,t:o.t.slice(0,MAXLEN)});DM[u].sort((a,b)=>a.time-b.time);
+      if(document.hidden)ping();return true}catch(e){return false}}
+  return false}
+
+let es=null,retry=null,pollT=null,useSSE=!!window.EventSource,errs=0;
+function topics(){return [TP_PUB,TP_KEY].concat(ME?[tpIn(ME.u)]:[]).join(",")}
+function since(){return SINCE?String(Math.max(0,SINCE-5)):"all"}
+function setStatus(s){status=s;const el=$("st");if(el){el.className="st "+s;el.innerHTML=`<i></i>${esc(T[s])}`}}
+let dirty=false,rt=null;function changed(){dirty=true;clearTimeout(rt);rt=setTimeout(()=>{if(dirty){dirty=false;save();render(true)}},60)}
+function connect(){
+  clearTimeout(retry);clearTimeout(pollT);if(es){es.close();es=null}
+  if(!navigator.onLine){setStatus("off");retry=setTimeout(connect,5000);return}
+  if(useSSE){
+    es=new EventSource(`${SRV}/${topics()}/sse?since=${since()}`);
+    es.onopen=()=>{errs=0;setStatus("on")};
+    es.onmessage=async e=>{try{if(await onMsg(JSON.parse(e.data)))changed()}catch(x){}};
+    es.onerror=()=>{if(es){es.close();es=null}errs++;setStatus("off");if(errs>=3)useSSE=false;retry=setTimeout(connect,Math.min(30000,3000*errs))};
+  }else poll()}
+async function poll(){
+  try{const r=await fetch(`${SRV}/${topics()}/json?poll=1&since=${since()}`,{cache:"no-store"});if(!r.ok)throw 0;
+    const tx=await r.text();let ch=false;for(const line of tx.split("\n")){if(!line.trim())continue;try{if(await onMsg(JSON.parse(line)))ch=true}catch(e){}}
+    setStatus("on");if(ch)changed()}catch(e){setStatus("off")}
+  pollT=setTimeout(poll,document.hidden?60000:8000)}
+
+/* ---------- posielanie ---------- */
+async function post(topic,obj){const r=await fetch(`${SRV}/${topic}`,{method:"POST",body:JSON.stringify(obj)});if(!r.ok)throw new Error("HTTP "+r.status)}
+const mePart=()=>({v:1,n:ME.n,c:ME.c,u:ME.u,p:ME.pub||undefined});
+async function announce(force){if(!ME)return;const last=store.get("chatAnn",0);if(!force&&Date.now()-last<6*36e5)return;
+  try{await post(TP_KEY,{...mePart(),k:"key"});store.set("chatAnn",Date.now())}catch(e){}}
+async function sendPub(t,old){
+  const lid=old?.lid||Math.random().toString(36).slice(2);
+  if(old){delete old.fail}else PUB.push({lid,id:"l"+lid,time:Date.now()/1e3,u:ME.u,n:ME.n,c:ME.c,t,mine:true});
+  save();render(true);
+  try{await post(TP_PUB,{...mePart(),k:"m",t,lid})}catch(e){const m=PUB.find(x=>x.lid===lid);if(m)m.fail=true}
+  save();render(true)}
+async function sendDm(u,t,old){
+  const who=DIR[u];if(!who||!who.p)return;
+  const lid=old?.lid||Math.random().toString(36).slice(2),list=DM[u]=DM[u]||[];
+  if(old){delete old.fail}else list.push({lid,id:"l"+lid,time:Date.now()/1e3,me:true,t});
+  save();render(true);
+  try{const e=await enc(who.p,{t});await post(tpIn(u),{...mePart(),k:"dm",iv:e.iv,ct:e.ct});const m=list.find(x=>x.lid===lid);if(m){m.id="s"+lid;delete m.lid}}
+  catch(e){const m=list.find(x=>x.lid===lid);if(m)m.fail=true}
+  save();render(true)}
+
+/* ---------- zobrazenie ---------- */
+const pad=n=>String(n).padStart(2,"0");
+function hm(t){const d=new Date(t*1e3);return pad(d.getHours())+":"+pad(d.getMinutes())}
+function dayLbl(t){const d=new Date(t*1e3),n=new Date(),y=new Date();y.setDate(n.getDate()-1);
+  if(d.toDateString()===n.toDateString())return T.today;if(d.toDateString()===y.toDateString())return T.yday;return d.getDate()+". "+(d.getMonth()+1)+"."}
+function bubbles(arr,isDm){let h="",last="";
+  for(const m of arr){const dl=dayLbl(m.time);if(dl!==last){h+=`<div class="day">${esc(dl)}</div>`;last=dl}
+    const mine=isDm?m.me:m.mine,key=m.lid||m.id;
+    h+=`<div class="msg${mine?" mine":""}${m.fail?" fail":""}"${m.fail?` data-retry="${esc(key)}" role="button"`:""}>`+
+      (!isDm&&!mine?`<button class="who" data-u="${esc(m.u)}">${esc(m.n)}<span>${esc(T.crew(m.c))}</span></button>`:"")+
+      (!isDm&&mine?`<div class="who">${esc(ME.n)}<span>${esc(T.crew(ME.c))} · ${esc(T.you)}</span></div>`:"")+
+      `<div class="tx">${esc(m.t)}</div><div class="tm">${m.fail?"⚠ "+esc(T.fail):(m.lid?"…":hm(m.time))}</div></div>`}
+  return h}
+function unreadPub(){const r=READ.pub||0;return PUB.filter(m=>!m.mine&&m.time>r&&!BLOCK.has(m.u)).length}
+function unreadDm(u){const r=READ[u]||0;return (DM[u]||[]).filter(m=>!m.me&&m.time>r).length}
+function unreadDmAll(){return Object.keys(DM).filter(u=>!BLOCK.has(u)).reduce((s,u)=>s+unreadDm(u),0)}
+function bar(){return `<div class="bar"><textarea id="txt" rows="1" maxlength="${MAXLEN}" placeholder="${esc(T.ph)}" aria-label="${esc(T.ph)}">${esc(store.get("chatDraft",""))}</textarea><button id="snd" aria-label="${esc(T.send)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></div>`}
+function head(){const up=unreadPub(),ud=unreadDmAll();
+  return `<div class="me">👤 <b>${esc(ME.n)}</b> · ${esc(T.crew(ME.c))}<button id="edit">${esc(T.edit)}</button><span style="margin-left:auto" class="st ${status}" id="st"><i></i>${esc(T[status])}</span></div>
+  <div class="seg tabs" role="group"><button data-v="pub" aria-pressed="${view==="pub"}">💬 ${esc(T.pub)}${up&&view!=="pub"?`<span class="cnt">${up}</span>`:""}</button><button data-v="dm" aria-pressed="${view==="dm"}">🔒 ${esc(T.priv)}${ud?`<span class="cnt">${ud}</span>`:""}</button></div>`}
+function render(keepInput){
+  document.documentElement.lang=lang;document.title=T.ttl+" – Spilatex";
+  $("back").textContent=T.back;$("ttl").textContent=T.ttl;
+  for(const b of $("lang").children)b.setAttribute("aria-pressed",b.dataset.l===lang);
+  const M=$("main");
+  if(!ME||editing){M.innerHTML=joinForm(editing);return}
+  const ta=$("txt"),hadFocus=ta&&document.activeElement===ta,val=ta?ta.value:null,listEl=$("list"),atBottom=!listEl||listEl.scrollHeight-listEl.scrollTop-listEl.clientHeight<80;
+  let body="";
+  if(view==="pub"){const arr=PUB.filter(m=>!BLOCK.has(m.u));
+    body=`<div class="list" id="list">${arr.length?`<p class="note">${esc(T.pubNote)} ${esc(T.rules)}</p>`+bubbles(arr,false):`<div class="empty">💬<br>${esc(T.empty)}<p class="note">${esc(T.pubNote)}</p><p class="note">${esc(T.rules)}</p></div>`}</div>`+bar();
+    READ.pub=Math.max(READ.pub||0,...arr.map(m=>m.time),0)}
+  else if(openU){const who=DIR[openU]||{n:"?",c:""},arr=DM[openU]||[];
+    body=`<div class="ch"><button id="cBack" aria-label="←">←</button><div class="av">${esc((who.n||"?").slice(0,1).toUpperCase())}</div><div><b>${esc(who.n)}</b><small>${esc(who.c?T.crew(who.c):"")} · 🔒</small></div></div>
+      <div class="list" id="list">${arr.length?bubbles(arr,true):`<div class="empty">🔒<br>${esc(T.emptyDm)}</div>`}</div>`+(who.p&&CAN?bar():`<p class="note">${esc(T.noCrypto)}</p>`);
+    READ[openU]=Math.max(READ[openU]||0,...arr.map(m=>m.time),0)}
+  else{const us=Object.keys(DM).filter(u=>DM[u].length&&!BLOCK.has(u)).sort((a,b)=>DM[b].at(-1).time-DM[a].at(-1).time);
+    body=`<div class="list" id="list">${CAN?`<button class="btn main" id="newDm" style="margin-top:0">${esc(T.newDm)}</button>`:`<p class="note">${esc(T.noCrypto)}</p>`}
+      ${us.length?us.map(u=>{const w=DIR[u]||{n:"?"},l=DM[u].at(-1),n=unreadDm(u);return `<button class="conv" data-open="${esc(u)}"><span class="av">${esc((w.n||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(w.n)} <span style="color:var(--mut);font-weight:700;font-size:12px">${esc(w.c?T.crew(w.c):"")}</span></b><small>${l.me?esc(T.you)+": ":""}${esc(l.t)}</small></div>${n?`<span class="cnt">${n}</span>`:`<small style="flex:none">${hm(l.time)}</small>`}</button>`}).join(""):`<div class="empty">🔒<br>${esc(T.noConv)}</div>`}
+      <p class="priv">${esc(T.privNote)}</p>${BLOCK.size?`<p class="note">${esc(T.hidden(BLOCK.size))}</p>`:""}</div>`}
+  M.innerHTML=head()+body;
+  store.set("chatRead",READ);
+  const tot=unreadPub()+unreadDmAll();document.title=(tot?"("+tot+") ":"")+T.ttl+" – Spilatex";
+  const nt=$("txt");if(nt){if(keepInput&&val!=null)nt.value=val;grow(nt);if(hadFocus)nt.focus()}
+  const L=$("list");if(L&&(view!=="dm"||openU)&&(atBottom||!keepInput))L.scrollTop=L.scrollHeight}
+function joinForm(edit){const c0=ME?.c||store.get("crew",null);
+  return `<div class="card"><h2>${esc(edit?T.editH:T.joinH)}</h2><p>${esc(T.joinP)}</p>
+  <label class="l" for="jn">${esc(T.name)}</label><input class="in" id="jn" maxlength="30" autocomplete="name" placeholder="${esc(T.namePh)}" value="${esc(ME?.n||store.get("chatName",""))}">
+  <label class="l">${esc(T.crewL)}</label><div class="seg crews" id="jc" role="group">${[..."ABCDJ"].map(c=>`<button data-c="${c}" aria-pressed="${c===c0}">${esc(c==="J"?T.crew("J"):c)}</button>`).join("")}</div>
+  <div class="err" id="jerr" role="alert"></div>
+  <button class="btn main" id="jgo">${esc(edit?T.save:T.join)}</button>${edit?`<button class="btn" id="jx">${esc(T.cancel)}</button>`:""}
+  <p class="priv">${esc(T.privNote)}<br>${esc(T.rules)}</p></div>`}
+function grow(t){t.style.height="auto";t.style.height=Math.min(120,t.scrollHeight+2)+"px"}
+function ping(){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+function sheet(h){$("sheetBox").innerHTML=h;$("sheet").classList.add("open")}
+function closeSheet(){$("sheet").classList.remove("open")}
+function openConv(u){view="dm";openU=u;store.set("chatView",view);closeSheet();render()}
+
+/* ---------- udalosti ---------- */
+$("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;T=TX[lang];store.set("lang",lang);render(true)});
+$("main").addEventListener("click",async e=>{
+  const t=e.target;
+  const cb=t.closest("#jc button");if(cb){for(const b of $("jc").children)b.setAttribute("aria-pressed",b===cb);return}
+  if(t.closest("#jx")){editing=false;render();return}
+  if(t.closest("#jgo")){const n=$("jn").value.trim().replace(/\s+/g," "),c=[...$("jc").children].find(b=>b.getAttribute("aria-pressed")==="true")?.dataset.c;
+    if(n.length<2){$("jerr").textContent=T.errName;$("jn").focus();return}if(!c){$("jerr").textContent=T.errCrew;return}
+    $("jgo").disabled=true;
+    if(ME){ME.n=n;ME.c=c}else{ME=await makeMe(n,c);if(!store.get("crew",null))store.set("crew",c)}
+    store.set("chatMe",ME);store.set("chatName",n);editing=false;
+    try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"chat-join",title:"Chat – nový člen",event:true})}catch(x){}
+    render();connect();announce(true);return}
+  if(t.closest("#edit")){editing=true;render();return}
+  const v=t.closest("[data-v]");if(v){view=v.dataset.v;openU=null;store.set("chatView",view);render();return}
+  if(t.closest("#snd")){const ta=$("txt"),s=ta.value.trim().slice(0,MAXLEN);if(!s||sending)return;ta.value="";store.set("chatDraft","");grow(ta);ta.focus();
+    sending=true;try{if(view==="pub")await sendPub(s);else if(openU)await sendDm(openU,s)}finally{sending=false}return}
+  const rt=t.closest("[data-retry]");if(rt){const k=rt.dataset.retry;
+    if(view==="pub"){const m=PUB.find(x=>x.lid===k);if(m)sendPub(m.t,m)}else if(openU){const m=(DM[openU]||[]).find(x=>x.lid===k);if(m)sendDm(openU,m.t,m)}return}
+  const w=t.closest(".who[data-u]");if(w){const u=w.dataset.u,d=DIR[u]||{};
+    sheet(`<h3>${esc(d.n||"?")}</h3><p>${esc(d.c?T.crew(d.c):"")}</p>${d.p&&CAN?`<button class="btn main" data-dm="${esc(u)}">${esc(T.dm)}</button>`:""}<button class="btn" data-block="${esc(u)}">${esc(BLOCK.has(u)?T.unhide:T.hide)}</button><button class="btn" data-close>${esc(T.cancel)}</button>`);return}
+  if(t.closest("#cBack")){openU=null;render();return}
+  const o=t.closest("[data-open]");if(o){openConv(o.dataset.open);return}
+  if(t.closest("#newDm")){const us=Object.keys(DIR).filter(u=>DIR[u].p&&!BLOCK.has(u)).sort((a,b)=>DIR[a].n.localeCompare(DIR[b].n));
+    sheet(`<h3>${esc(T.pick)}</h3><p>${esc(T.pickN)}</p><div style="display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow-y:auto">${us.length?us.map(u=>`<button class="conv" data-dm="${esc(u)}"><span class="av">${esc(DIR[u].n.slice(0,1).toUpperCase())}</span><div><b>${esc(DIR[u].n)}</b><small>${esc(T.crew(DIR[u].c))}</small></div></button>`).join(""):`<p class="empty">${esc(T.none)}</p>`}</div><button class="btn" data-close>${esc(T.cancel)}</button>`);return}
+});
+$("main").addEventListener("input",e=>{if(e.target.id==="txt"){grow(e.target);store.set("chatDraft",e.target.value)}});
+$("main").addEventListener("keydown",e=>{if(e.target.id==="txt"&&e.key==="Enter"&&!e.shiftKey&&matchMedia("(pointer:fine)").matches){e.preventDefault();$("snd").click()}
+  if(e.target.id==="jn"&&e.key==="Enter")$("jgo").click()});
+$("sheet").addEventListener("click",e=>{const t=e.target;
+  if(t===$("sheet")||t.closest("[data-close]")){closeSheet();return}
+  const d=t.closest("[data-dm]");if(d){openConv(d.dataset.dm);return}
+  const b=t.closest("[data-block]");if(b){const u=b.dataset.block;BLOCK.has(u)?BLOCK.delete(u):BLOCK.add(u);save();closeSheet();render()}});
+window.addEventListener("online",connect);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(!es&&!pollT)connect();render(true)}});
+window.addEventListener("pageshow",e=>{if(e.persisted)connect()});
+if(location.hash==="#dm")view="dm";
+render();
+if(ME){connect();announce(false)}
+</script>
+</body>
+</html>
