@@ -69,6 +69,12 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
 #sheet{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:9}
 #sheet.open{display:flex}
 #sheet .in2{width:min(560px,100%);background:var(--card2);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.msg .gif{display:block;width:190px;max-width:100%;min-height:90px;border-radius:12px;margin:4px 0 2px;background:var(--deep)}
+.bar #gifB{background:var(--deep);color:var(--mint);border:1px solid var(--line);font-size:13px;letter-spacing:.5px}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:52vh;overflow-y:auto;padding:2px;overscroll-behavior:contain}
+.ggrid button{border:0;padding:0;background:var(--deep);border-radius:14px;overflow:hidden;aspect-ratio:1}
+.ggrid img{width:100%;height:100%;object-fit:cover;display:block}
+#sheet .seg{margin:8px 0 10px}
 #sheet h3{margin:0 0 2px;font-size:18px}#sheet p{margin:0 0 8px;color:var(--mut);font-size:13px;font-weight:700}
 </style>
 <script data-goatcounter="https://spilatex.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -91,24 +97,36 @@ const SRV=(()=>{try{const q=new URLSearchParams(location.search).get("srv");if(q
 const ROOM="spilatex27-q7m4x";
 const TP_PUB=ROOM+"-pub",TP_KEY=ROOM+"-key",tpIn=u=>ROOM+"-in-"+u;
 const MAXLEN=500,KEEP_PUB=400,KEEP_DM=300;
+/* GIFy: vlastný balík v priečinku gif/ + odkazy z GIPHY/Tenor. Ak sem dáš bezplatný GIPHY API kľúč
+   (developers.giphy.com), zobrazí sa aj záložka Hľadať. */
+const GIPHY_KEY="";
+const GIFS=["ahoj","vdaka","rano","noc","pauza","obed","makat","civka","fajront","ok","super","haha","wow","fakt","skoda","meskam","vymena","dovolenka"];
+const GIFT="🎞 GIF";
+function okGif(g){if(typeof g!=="string"||g.length>400)return null;
+  if(/^b:[a-z]{2,12}$/.test(g))return GIFS.includes(g.slice(2))?g:null;
+  if(/^https:\/\/(media\d?\.giphy\.com|i\.giphy\.com|media\d?\.tenor\.com|c\.tenor\.com)\/[A-Za-z0-9_\-./%?=&]+$/.test(g))return g;return null}
+const gifSrc=g=>g.startsWith("b:")?"gif/"+g.slice(2)+".gif":g;
+function linkToGif(s){s=String(s||"").trim().replace(/^http:\/\//,"https://");
+  const m=s.match(/^https:\/\/(?:www\.)?giphy\.com\/(?:gifs|stickers)\/(?:[^/?#]*-)?([A-Za-z0-9]+)\/?(?:[?#].*)?$/);
+  if(m)return `https://media.giphy.com/media/${m[1]}/giphy.gif`;return okGif(s)}
 
 const TX={
-sk:{back:"← Spilatex",ttl:"Chat",joinH:"Pridaj sa do chatu",joinP:"Aby kolegovia vedeli, kto píše, zadaj svoje meno a zmenu.",name:"Tvoje meno",namePh:"napr. Jano K.",crewL:"Tvoja zmena",join:"Vstúpiť do chatu",errName:"Zadaj meno (aspoň 2 znaky).",errCrew:"Vyber svoju zmenu.",pub:"Verejný",priv:"Súkromné",ph:"Napíš správu…",send:"Poslať",
+sk:{gifH:"Pošli GIF",gOur:"Naše GIFy",gFind:"Hľadať",gLink:"Odkaz",gLinkP:"Vlož odkaz na GIF z GIPHY alebo Tenor (v appke GIPHY: Zdieľať → Kopírovať odkaz).",gLinkPh:"https://giphy.com/gifs/…",gBad:"Toto nie je odkaz na GIF z GIPHY ani Tenor.",gSearchPh:"Hľadaj GIF (napr. happy, coffee)…",gNone:"Nič som nenašiel.",gErr:"Hľadanie teraz nefunguje.",gSend:"Poslať GIF",back:"← Spilatex",ttl:"Chat",joinH:"Pridaj sa do chatu",joinP:"Aby kolegovia vedeli, kto píše, zadaj svoje meno a zmenu.",name:"Tvoje meno",namePh:"napr. Jano K.",crewL:"Tvoja zmena",join:"Vstúpiť do chatu",errName:"Zadaj meno (aspoň 2 znaky).",errCrew:"Vyber svoju zmenu.",pub:"Verejný",priv:"Súkromné",ph:"Napíš správu…",send:"Poslať",
 pubNote:"Verejný chat vidia všetci, ktorí majú appku. Správy staršie ako 12 hodín uvidíš len vtedy, ak si mal chat medzitým otvorený.",privNote:"🔒 Súkromné správy sú šifrované – prečíta ich len ten, komu píšeš.",rules:"Píš slušne. Nezdieľaj tu heslá, rodné čísla ani iné osobné údaje.",
 newDm:"✉ Nová súkromná správa",pick:"Komu chceš napísať?",pickN:"Kolegovia, ktorí boli v chate za posledných 12 hodín alebo písali do verejného chatu.",none:"Zatiaľ tu nikto nie je. Skús to neskôr.",noConv:"Zatiaľ nemáš žiadne súkromné správy.",empty:"Zatiaľ tu nie sú žiadne správy. Napíš prvú!",emptyDm:"Napíš prvú správu. Prečíta ju len adresát.",
 dm:"✉ Napísať súkromne",hide:"🚫 Skryť jeho/jej správy",unhide:"👁 Znova zobrazovať",edit:"Upraviť",save:"Uložiť",cancel:"Zrušiť",you:"ty",on:"Pripojené",off:"Bez pripojenia – skúšam znova…",conn:"Pripájam…",fail:"Nepodarilo sa poslať – ťukni a skús znova.",
 crew:c=>c==="J"?"Jednozmenní":"Zmena "+c,today:"Dnes",yday:"Včera",noCrypto:"Tento prehliadač nevie šifrovať, súkromné správy tu nefungujú.",editH:"Tvoje meno a zmena",hidden:n=>"Skrytí ľudia: "+n},
-en:{back:"← Spilatex",ttl:"Chat",joinH:"Join the chat",joinP:"So your colleagues know who is writing, enter your name and shift.",name:"Your name",namePh:"e.g. John K.",crewL:"Your shift",join:"Join the chat",errName:"Enter your name (at least 2 characters).",errCrew:"Choose your shift.",pub:"Public",priv:"Private",ph:"Write a message…",send:"Send",
+en:{gifH:"Send a GIF",gOur:"Our GIFs",gFind:"Search",gLink:"Link",gLinkP:"Paste a GIF link from GIPHY or Tenor (in the GIPHY app: Share → Copy link).",gLinkPh:"https://giphy.com/gifs/…",gBad:"This is not a GIF link from GIPHY or Tenor.",gSearchPh:"Search GIFs (e.g. happy, coffee)…",gNone:"Nothing found.",gErr:"Search isn't working right now.",gSend:"Send GIF",back:"← Spilatex",ttl:"Chat",joinH:"Join the chat",joinP:"So your colleagues know who is writing, enter your name and shift.",name:"Your name",namePh:"e.g. John K.",crewL:"Your shift",join:"Join the chat",errName:"Enter your name (at least 2 characters).",errCrew:"Choose your shift.",pub:"Public",priv:"Private",ph:"Write a message…",send:"Send",
 pubNote:"Everyone with the app can see the public chat. Messages older than 12 hours only show up if you had the chat open in the meantime.",privNote:"🔒 Private messages are encrypted – only the person you write to can read them.",rules:"Be polite. Don't share passwords, ID numbers or other personal data here.",
 newDm:"✉ New private message",pick:"Who do you want to write to?",pickN:"Colleagues who were in the chat in the last 12 hours or wrote in the public chat.",none:"Nobody here yet. Try again later.",noConv:"You have no private messages yet.",empty:"No messages yet. Write the first one!",emptyDm:"Write the first message. Only they can read it.",
 dm:"✉ Message privately",hide:"🚫 Hide their messages",unhide:"👁 Show their messages again",edit:"Edit",save:"Save",cancel:"Cancel",you:"you",on:"Connected",off:"No connection – retrying…",conn:"Connecting…",fail:"Could not send – tap to try again.",
 crew:c=>c==="J"?"Single shift":"Shift "+c,today:"Today",yday:"Yesterday",noCrypto:"This browser can't encrypt, so private messages don't work here.",editH:"Your name and shift",hidden:n=>"Hidden people: "+n},
-uk:{back:"← Spilatex",ttl:"Чат",joinH:"Приєднуйся до чату",joinP:"Щоб колеги знали, хто пише, введи своє ім'я та зміну.",name:"Твоє ім'я",namePh:"напр. Іван К.",crewL:"Твоя зміна",join:"Увійти в чат",errName:"Введи ім'я (щонайменше 2 символи).",errCrew:"Обери свою зміну.",pub:"Загальний",priv:"Приватні",ph:"Напиши повідомлення…",send:"Надіслати",
+uk:{gifH:"Надіслати GIF",gOur:"Наші GIF",gFind:"Пошук",gLink:"Посилання",gLinkP:"Встав посилання на GIF з GIPHY або Tenor (у застосунку GIPHY: Поділитися → Копіювати посилання).",gLinkPh:"https://giphy.com/gifs/…",gBad:"Це не посилання на GIF з GIPHY чи Tenor.",gSearchPh:"Шукай GIF (напр. happy, coffee)…",gNone:"Нічого не знайдено.",gErr:"Пошук зараз не працює.",gSend:"Надіслати GIF",back:"← Spilatex",ttl:"Чат",joinH:"Приєднуйся до чату",joinP:"Щоб колеги знали, хто пише, введи своє ім'я та зміну.",name:"Твоє ім'я",namePh:"напр. Іван К.",crewL:"Твоя зміна",join:"Увійти в чат",errName:"Введи ім'я (щонайменше 2 символи).",errCrew:"Обери свою зміну.",pub:"Загальний",priv:"Приватні",ph:"Напиши повідомлення…",send:"Надіслати",
 pubNote:"Загальний чат бачать усі, хто має застосунок. Повідомлення, старші за 12 годин, побачиш, лише якщо тим часом відкривав чат.",privNote:"🔒 Приватні повідомлення зашифровані – прочитати їх може лише адресат.",rules:"Пиши ввічливо. Не діліться тут паролями, номерами документів чи іншими особистими даними.",
 newDm:"✉ Нове приватне повідомлення",pick:"Кому хочеш написати?",pickN:"Колеги, які були в чаті за останні 12 годин або писали в загальний чат.",none:"Поки що тут нікого немає. Спробуй пізніше.",noConv:"У тебе ще немає приватних повідомлень.",empty:"Повідомлень ще немає. Напиши перше!",emptyDm:"Напиши перше повідомлення. Прочитає його лише адресат.",
 dm:"✉ Написати приватно",hide:"🚫 Приховати його/її повідомлення",unhide:"👁 Знову показувати",edit:"Змінити",save:"Зберегти",cancel:"Скасувати",you:"ти",on:"Підключено",off:"Немає з'єднання – пробую знову…",conn:"Підключення…",fail:"Не вдалося надіслати – торкнись, щоб спробувати знову.",
 crew:c=>c==="J"?"Одна зміна":"Зміна "+c,today:"Сьогодні",yday:"Учора",noCrypto:"Цей браузер не вміє шифрувати, тож приватні повідомлення тут не працюють.",editH:"Твоє ім'я та зміна",hidden:n=>"Приховані: "+n},
-fil:{back:"← Spilatex",ttl:"Chat",joinH:"Sumali sa chat",joinP:"Para alam ng mga kasama kung sino ang nagsusulat, ilagay ang pangalan at shift mo.",name:"Pangalan mo",namePh:"hal. Juan K.",crewL:"Shift mo",join:"Pumasok sa chat",errName:"Ilagay ang pangalan (kahit 2 letra).",errCrew:"Piliin ang shift mo.",pub:"Pampubliko",priv:"Pribado",ph:"Sumulat ng mensahe…",send:"Ipadala",
+fil:{gifH:"Magpadala ng GIF",gOur:"Aming mga GIF",gFind:"Hanapin",gLink:"Link",gLinkP:"I-paste ang link ng GIF mula sa GIPHY o Tenor (sa GIPHY app: Share → Copy link).",gLinkPh:"https://giphy.com/gifs/…",gBad:"Hindi ito link ng GIF mula sa GIPHY o Tenor.",gSearchPh:"Maghanap ng GIF (hal. happy, coffee)…",gNone:"Walang nahanap.",gErr:"Hindi gumagana ang paghahanap ngayon.",gSend:"Ipadala ang GIF",back:"← Spilatex",ttl:"Chat",joinH:"Sumali sa chat",joinP:"Para alam ng mga kasama kung sino ang nagsusulat, ilagay ang pangalan at shift mo.",name:"Pangalan mo",namePh:"hal. Juan K.",crewL:"Shift mo",join:"Pumasok sa chat",errName:"Ilagay ang pangalan (kahit 2 letra).",errCrew:"Piliin ang shift mo.",pub:"Pampubliko",priv:"Pribado",ph:"Sumulat ng mensahe…",send:"Ipadala",
 pubNote:"Nakikita ng lahat ng may app ang pampublikong chat. Ang mga mensaheng mas luma sa 12 oras ay makikita mo lang kung nabuksan mo ang chat sa panahong iyon.",privNote:"🔒 Naka-encrypt ang mga pribadong mensahe – ang pinadalhan mo lang ang makakabasa.",rules:"Maging magalang. Huwag magbahagi rito ng password, ID number o iba pang personal na impormasyon.",
 newDm:"✉ Bagong pribadong mensahe",pick:"Kanino ka gustong sumulat?",pickN:"Mga kasamang nasa chat sa nakaraang 12 oras o sumulat sa pampublikong chat.",none:"Wala pang tao rito. Subukan ulit mamaya.",noConv:"Wala ka pang pribadong mensahe.",empty:"Wala pang mensahe. Ikaw na ang mauna!",emptyDm:"Isulat ang unang mensahe. Siya lang ang makakabasa.",
 dm:"✉ Sumulat nang pribado",hide:"🚫 Itago ang mga mensahe niya",unhide:"👁 Ipakita ulit",edit:"Baguhin",save:"I-save",cancel:"Kanselahin",you:"ikaw",on:"Konektado",off:"Walang koneksyon – sinusubukan ulit…",conn:"Kumokonekta…",fail:"Hindi naipadala – i-tap para subukan ulit.",
@@ -170,11 +188,11 @@ async function onMsg(m){
     seeUser(u,d.n,d.c,p,m.time);
     const mine=ME&&u===ME.u;
     if(mine){const loc=PUB.find(x=>x.lid&&x.lid===d.lid);if(loc){loc.id=m.id;loc.time=m.time;delete loc.lid;delete loc.fail;return true}}
-    PUB.push({id:m.id,time:m.time,u,n:String(d.n).slice(0,30),c:d.c,t:d.t.slice(0,MAXLEN),mine});PUB.sort((a,b)=>a.time-b.time);return true}
+    const g=okGif(d.g);PUB.push({id:m.id,time:m.time,u,n:String(d.n).slice(0,30),c:d.c,t:d.t.slice(0,MAXLEN),g:g||undefined,mine});PUB.sort((a,b)=>a.time-b.time);return true}
   if(m.topic===TP_KEY&&d.k==="key"){seeUser(u,d.n,d.c,p,m.time);return true}
   if(ME&&m.topic===tpIn(ME.u)&&d.k==="dm"&&p&&CAN){
     try{const o=await dec(p,d.iv,d.ct);if(typeof o.t!=="string")return false;
-      seeUser(u,d.n,d.c,p,m.time);(DM[u]=DM[u]||[]).push({id:m.id,time:m.time,me:false,t:o.t.slice(0,MAXLEN)});DM[u].sort((a,b)=>a.time-b.time);
+      seeUser(u,d.n,d.c,p,m.time);(DM[u]=DM[u]||[]).push({id:m.id,time:m.time,me:false,t:o.t.slice(0,MAXLEN),g:okGif(o.g)||undefined});DM[u].sort((a,b)=>a.time-b.time);
       if(document.hidden)ping();return true}catch(e){return false}}
   return false}
 
@@ -203,20 +221,22 @@ async function post(topic,obj){const r=await fetch(`${SRV}/${topic}`,{method:"PO
 const mePart=()=>({v:1,n:ME.n,c:ME.c,u:ME.u,p:ME.pub||undefined});
 async function announce(force){if(!ME)return;const last=store.get("chatAnn",0);if(!force&&Date.now()-last<6*36e5)return;
   try{await post(TP_KEY,{...mePart(),k:"key"});store.set("chatAnn",Date.now())}catch(e){}}
-async function sendPub(t,old){
-  const lid=old?.lid||Math.random().toString(36).slice(2);
-  if(old){delete old.fail}else PUB.push({lid,id:"l"+lid,time:Date.now()/1e3,u:ME.u,n:ME.n,c:ME.c,t,mine:true});
+async function sendPub(t,old,g){
+  const lid=old?.lid||Math.random().toString(36).slice(2);if(old)g=old.g;
+  if(old){delete old.fail}else PUB.push({lid,id:"l"+lid,time:Date.now()/1e3,u:ME.u,n:ME.n,c:ME.c,t,g:g||undefined,mine:true});
   save();render(true);
-  try{await post(TP_PUB,{...mePart(),k:"m",t,lid})}catch(e){const m=PUB.find(x=>x.lid===lid);if(m)m.fail=true}
+  try{await post(TP_PUB,{...mePart(),k:"m",t,g:g||undefined,lid})}catch(e){const m=PUB.find(x=>x.lid===lid);if(m)m.fail=true}
   save();render(true)}
-async function sendDm(u,t,old){
+async function sendDm(u,t,old,g){
   const who=DIR[u];if(!who||!who.p)return;
-  const lid=old?.lid||Math.random().toString(36).slice(2),list=DM[u]=DM[u]||[];
-  if(old){delete old.fail}else list.push({lid,id:"l"+lid,time:Date.now()/1e3,me:true,t});
+  const lid=old?.lid||Math.random().toString(36).slice(2),list=DM[u]=DM[u]||[];if(old)g=old.g;
+  if(old){delete old.fail}else list.push({lid,id:"l"+lid,time:Date.now()/1e3,me:true,t,g:g||undefined});
   save();render(true);
-  try{const e=await enc(who.p,{t});await post(tpIn(u),{...mePart(),k:"dm",iv:e.iv,ct:e.ct});const m=list.find(x=>x.lid===lid);if(m){m.id="s"+lid;delete m.lid}}
+  try{const e=await enc(who.p,g?{t,g}:{t});await post(tpIn(u),{...mePart(),k:"dm",iv:e.iv,ct:e.ct});const m=list.find(x=>x.lid===lid);if(m){m.id="s"+lid;delete m.lid}}
   catch(e){const m=list.find(x=>x.lid===lid);if(m)m.fail=true}
   save();render(true)}
+async function sendGif(g){if(!ME||sending||!okGif(g))return;closeSheet();sending=true;
+  try{if(view==="pub")await sendPub(GIFT,null,g);else if(openU)await sendDm(openU,GIFT,null,g)}finally{sending=false}}
 
 /* ---------- zobrazenie ---------- */
 const pad=n=>String(n).padStart(2,"0");
@@ -229,12 +249,12 @@ function bubbles(arr,isDm){let h="",last="";
     h+=`<div class="msg${mine?" mine":""}${m.fail?" fail":""}"${m.fail?` data-retry="${esc(key)}" role="button"`:""}>`+
       (!isDm&&!mine?`<button class="who" data-u="${esc(m.u)}">${esc(m.n)}<span>${esc(T.crew(m.c))}</span></button>`:"")+
       (!isDm&&mine?`<div class="who">${esc(ME.n)}<span>${esc(T.crew(ME.c))} · ${esc(T.you)}</span></div>`:"")+
-      `<div class="tx">${esc(m.t)}</div><div class="tm">${m.fail?"⚠ "+esc(T.fail):(m.lid?"…":hm(m.time))}</div></div>`}
+      (m.g?`<img class="gif" src="${esc(gifSrc(m.g))}" alt="GIF" loading="lazy">`:"")+(m.t&&!(m.g&&m.t===GIFT)?`<div class="tx">${esc(m.t)}</div>`:"")+`<div class="tm">${m.fail?"⚠ "+esc(T.fail):(m.lid?"…":hm(m.time))}</div></div>`}
   return h}
 function unreadPub(){const r=READ.pub||0;return PUB.filter(m=>!m.mine&&m.time>r&&!BLOCK.has(m.u)).length}
 function unreadDm(u){const r=READ[u]||0;return (DM[u]||[]).filter(m=>!m.me&&m.time>r).length}
 function unreadDmAll(){return Object.keys(DM).filter(u=>!BLOCK.has(u)).reduce((s,u)=>s+unreadDm(u),0)}
-function bar(){return `<div class="bar"><textarea id="txt" rows="1" maxlength="${MAXLEN}" placeholder="${esc(T.ph)}" aria-label="${esc(T.ph)}">${esc(store.get("chatDraft",""))}</textarea><button id="snd" aria-label="${esc(T.send)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></div>`}
+function bar(){return `<div class="bar"><button id="gifB" aria-label="${esc(T.gifH)}">GIF</button><textarea id="txt" rows="1" maxlength="${MAXLEN}" placeholder="${esc(T.ph)}" aria-label="${esc(T.ph)}">${esc(store.get("chatDraft",""))}</textarea><button id="snd" aria-label="${esc(T.send)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></div>`}
 function head(){const up=unreadPub(),ud=unreadDmAll();
   return `<div class="me">👤 <b>${esc(ME.n)}</b> · ${esc(T.crew(ME.c))}<button id="edit">${esc(T.edit)}</button><span style="margin-left:auto" class="st ${status}" id="st"><i></i>${esc(T[status])}</span></div>
   <div class="seg tabs" role="group"><button data-v="pub" aria-pressed="${view==="pub"}">💬 ${esc(T.pub)}${up&&view!=="pub"?`<span class="cnt">${up}</span>`:""}</button><button data-v="dm" aria-pressed="${view==="dm"}">🔒 ${esc(T.priv)}${ud?`<span class="cnt">${ud}</span>`:""}</button></div>`}
@@ -255,7 +275,7 @@ function render(keepInput){
     READ[openU]=Math.max(READ[openU]||0,...arr.map(m=>m.time),0)}
   else{const us=Object.keys(DM).filter(u=>DM[u].length&&!BLOCK.has(u)).sort((a,b)=>DM[b].at(-1).time-DM[a].at(-1).time);
     body=`<div class="list" id="list">${CAN?`<button class="btn main" id="newDm" style="margin-top:0">${esc(T.newDm)}</button>`:`<p class="note">${esc(T.noCrypto)}</p>`}
-      ${us.length?us.map(u=>{const w=DIR[u]||{n:"?"},l=DM[u].at(-1),n=unreadDm(u);return `<button class="conv" data-open="${esc(u)}"><span class="av">${esc((w.n||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(w.n)} <span style="color:var(--mut);font-weight:700;font-size:12px">${esc(w.c?T.crew(w.c):"")}</span></b><small>${l.me?esc(T.you)+": ":""}${esc(l.t)}</small></div>${n?`<span class="cnt">${n}</span>`:`<small style="flex:none">${hm(l.time)}</small>`}</button>`}).join(""):`<div class="empty">🔒<br>${esc(T.noConv)}</div>`}
+      ${us.length?us.map(u=>{const w=DIR[u]||{n:"?"},l=DM[u].at(-1),n=unreadDm(u);return `<button class="conv" data-open="${esc(u)}"><span class="av">${esc((w.n||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(w.n)} <span style="color:var(--mut);font-weight:700;font-size:12px">${esc(w.c?T.crew(w.c):"")}</span></b><small>${l.me?esc(T.you)+": ":""}${esc(l.g?GIFT:l.t)}</small></div>${n?`<span class="cnt">${n}</span>`:`<small style="flex:none">${hm(l.time)}</small>`}</button>`}).join(""):`<div class="empty">🔒<br>${esc(T.noConv)}</div>`}
       <p class="priv">${esc(T.privNote)}</p>${BLOCK.size?`<p class="note">${esc(T.hidden(BLOCK.size))}</p>`:""}</div>`}
   M.innerHTML=head()+body;
   store.set("chatRead",READ);
@@ -273,6 +293,21 @@ function grow(t){t.style.height="auto";t.style.height=Math.min(120,t.scrollHeigh
 function ping(){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
 function sheet(h){$("sheetBox").innerHTML=h;$("sheet").classList.add("open")}
 function closeSheet(){$("sheet").classList.remove("open")}
+let gTab="our",gQ="",gRes=null,gT=null;
+function gifSheet(){const tabs=[["our",T.gOur]].concat(GIPHY_KEY?[["find",T.gFind]]:[]).concat([["link",T.gLink]]);
+  let body="";
+  if(gTab==="our")body=`<div class="ggrid">${GIFS.map(n=>`<button data-gif="b:${n}" aria-label="GIF ${n}"><img src="gif/${n}.gif" alt="" loading="lazy"></button>`).join("")}</div>`;
+  else if(gTab==="find")body=`<input class="in" id="gq" type="search" placeholder="${esc(T.gSearchPh)}" value="${esc(gQ)}" autocomplete="off"><div id="gres" style="margin-top:8px">${gResHtml()}</div><p class="note" style="text-align:right">Powered by GIPHY</p>`;
+  else body=`<p>${esc(T.gLinkP)}</p><input class="in" id="gl" type="url" inputmode="url" placeholder="${esc(T.gLinkPh)}" autocomplete="off"><div class="err" id="gerr" role="alert"></div><button class="btn main" id="glGo" style="margin-top:6px">${esc(T.gSend)}</button>`;
+  sheet(`<h3>${esc(T.gifH)}</h3>${tabs.length>1?`<div class="seg" role="group">${tabs.map(([k,l])=>`<button data-gtab="${k}" aria-pressed="${gTab===k}">${esc(l)}</button>`).join("")}</div>`:""}${body}<button class="btn" data-close>${esc(T.cancel)}</button>`)}
+function gResHtml(){if(gRes==="err")return `<p class="note">${esc(T.gErr)}</p>`;if(!gRes)return "";if(!gRes.length)return `<p class="note">${esc(T.gNone)}</p>`;
+  return `<div class="ggrid">${gRes.map(r=>`<button data-gif="${esc(r.g)}"><img src="${esc(r.s)}" alt="" loading="lazy"></button>`).join("")}</div>`}
+async function gSearch(q){gQ=q;if(!q.trim()){gRes=null;const el=$("gres");if(el)el.innerHTML="";return}
+  try{const r=await fetch(`https://api.giphy.com/v1/gifs/search?api_key=${encodeURIComponent(GIPHY_KEY)}&q=${encodeURIComponent(q)}&limit=24&rating=pg-13`);if(!r.ok)throw 0;
+    const j=await r.json();if(q!==gQ)return;
+    gRes=(j.data||[]).map(x=>{const im=x.images||{},g=okGif((im.fixed_height||im.original||{}).url),s=(im.fixed_width_small||im.fixed_height_small||im.fixed_height||{}).url;return g&&okGif(s)?{g,s}:null}).filter(Boolean)}
+  catch(e){gRes="err"}
+  const el=$("gres");if(el)el.innerHTML=gResHtml()}
 function openConv(u){view="dm";openU=u;store.set("chatView",view);closeSheet();render()}
 
 /* ---------- udalosti ---------- */
@@ -290,6 +325,7 @@ $("main").addEventListener("click",async e=>{
     render();connect();announce(true);return}
   if(t.closest("#edit")){editing=true;render();return}
   const v=t.closest("[data-v]");if(v){view=v.dataset.v;openU=null;store.set("chatView",view);render();return}
+  if(t.closest("#gifB")){if(!sending)gifSheet();return}
   if(t.closest("#snd")){const ta=$("txt"),s=ta.value.trim().slice(0,MAXLEN);if(!s||sending)return;ta.value="";store.set("chatDraft","");grow(ta);ta.focus();
     sending=true;try{if(view==="pub")await sendPub(s);else if(openU)await sendDm(openU,s)}finally{sending=false}return}
   const rt=t.closest("[data-retry]");if(rt){const k=rt.dataset.retry;
@@ -306,8 +342,14 @@ $("main").addEventListener("keydown",e=>{if(e.target.id==="txt"&&e.key==="Enter"
   if(e.target.id==="jn"&&e.key==="Enter")$("jgo").click()});
 $("sheet").addEventListener("click",e=>{const t=e.target;
   if(t===$("sheet")||t.closest("[data-close]")){closeSheet();return}
+  const gb=t.closest("[data-gif]");if(gb){sendGif(gb.dataset.gif);return}
+  const gt=t.closest("[data-gtab]");if(gt){gTab=gt.dataset.gtab;gifSheet();const f=$("gq")||$("gl");if(f&&gTab!=="our")f.focus();return}
+  if(t.closest("#glGo")){const g=linkToGif($("gl").value);if(g)sendGif(g);else $("gerr").textContent=T.gBad;return}
   const d=t.closest("[data-dm]");if(d){openConv(d.dataset.dm);return}
   const b=t.closest("[data-block]");if(b){const u=b.dataset.block;BLOCK.has(u)?BLOCK.delete(u):BLOCK.add(u);save();closeSheet();render()}});
+$("sheet").addEventListener("input",e=>{if(e.target.id==="gq"){clearTimeout(gT);const q=e.target.value;gT=setTimeout(()=>gSearch(q),450)}if(e.target.id==="gl")$("gerr").textContent=""});
+$("sheet").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="gl"){e.preventDefault();$("glGo").click()}if(e.key==="Escape")closeSheet()});
+$("main").addEventListener("load",e=>{if(e.target.classList&&e.target.classList.contains("gif")){const L=$("list");if(L&&L.scrollHeight-L.scrollTop-L.clientHeight<320)L.scrollTop=L.scrollHeight}},true);
 window.addEventListener("online",connect);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(!es&&!pollT)connect();render(true)}});
 window.addEventListener("pageshow",e=>{if(e.persisted)connect()});
