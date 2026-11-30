@@ -138,18 +138,6 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
 #party .pall{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:10px;font-size:12px;color:var(--mut);font-weight:700}
 #party .pall .me{color:var(--mint)}
 .day .pmk{position:absolute;top:1px;right:2px;font-size:10px;line-height:1}
-.mt{overflow-x:auto;border-radius:14px;background:#eef2f8;-webkit-overflow-scrolling:touch}
-.mt table{border-collapse:collapse;color:#1b2333;font-size:14px;text-align:center}
-.mt th,.mt td{min-width:36px;height:38px;border:1px solid #c9d2e0;padding:0;position:relative;background:#eef2f8}
-.mt th{font-size:11px;font-weight:700;line-height:1.15;color:#3a465c}.mt th b{display:block;font-size:14px;color:#1b2333}
-.mt td{font-weight:700;cursor:pointer}
-.mt .cz{position:sticky;left:0;z-index:2;min-width:52px;background:#dfe6f0;font-weight:800;font-size:13px;cursor:default}
-.mt .we{background:#5fd3e0}.mt .td{background:#f0d97a}
-.mt tr.me td{background-image:linear-gradient(#3ee6b840,#3ee6b840)}.mt tr.me .cz{background:var(--mint);color:var(--mintT)}
-.mt td.sel{outline:3px solid #1c2433;outline-offset:-3px}
-.mt .sm{font-size:10px;font-weight:700;color:#5d6a82}
-.mt .pmk{position:absolute;top:0;right:1px;font-size:9px;line-height:1}
-.mtn{font-size:12px;color:var(--mut);font-weight:600;margin:8px 2px 0}
 </style>
 <script data-goatcounter="https://spilatex.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -171,11 +159,6 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
     <div class="detail" id="detail"></div>
     <div class="stats" id="stats"></div>
     <div class="months" id="months"></div>
-  </section>
-  <section class="card" id="mtab">
-    <div class="row nav"><button id="tprev"></button><h2 id="tname"></h2><button id="tnext"></button></div>
-    <div class="mt" id="mt"></div>
-    <p class="mtn" id="mtn"></p>
   </section>
   <section class="card" id="vacS"></section>
   <section class="card rem" id="rem">
@@ -371,7 +354,7 @@ function renderMonth(){
   $("months").innerHTML=Array.from({length:LAST+1},(_,i)=>`<button data-m="${i}" aria-current="${i===month}">${MNm(i).slice(0,3)}${i===0?" 26":""}</button>`).join("");
   const cur=$("months").querySelector("[aria-current=true]");if(cur){const ms=$("months");ms.scrollLeft=cur.offsetLeft-ms.clientWidth/2+cur.offsetWidth/2}
   $("t2").setAttribute("aria-label",MNm(month));
-  renderDetail();renderStats();renderTab();
+  renderDetail();renderStats();
 }
 const FOOD=new Set(store.get("food",[]));
 const fk=(m,d)=>yOf(m)+"-"+String(mOf(m)).padStart(2,"0")+"-"+String(d).padStart(2,"0");
@@ -426,24 +409,6 @@ function renderParty(){const el=$("party");if(!el)return;const X=PXl(),t0=new Da
   el.innerHTML=`<div class="ph"><span aria-hidden="true">🎄</span>${esc(X.t)}</div><div class="pp">${esc(X.p)}</div>`+
   (n>=0?`<div class="pm1">${esc(X.me)} · ${esc(T.WDL[dt.getDay()])} ${T.date(d,12)} ${esc(X.at)} ${tm} · ${esc(X.cd(n))}<small>${esc(sh)}</small></div>`:"")+
   `<div class="pall" aria-label="${esc(X.all)}">${[...PORD].map(c=>`<span class="${c===crew?"me":""}">${esc(pName(c))} · ${T.date(PARTY[c][0],12)} ${PARTY[c][1]}</span>`).join("")}</div>`;el.hidden=false}
-const TJ={sk:"Jedn.",en:"Single",uk:"Одна",fil:"Isa"};
-function renderTab(){const X=PXl(),n=dim(month),mo=mOf(month);
-  $("tname").textContent=X.tab+" · "+MNm(month)+" "+yOf(month);
-  $("tprev").innerHTML=svg("left");$("tnext").innerHTML=svg("right");$("tprev").setAttribute("aria-label",T.prev);$("tnext").setAttribute("aria-label",T.next);
-  const isT=d=>inY&&month===sm&&d===sd,isW=d=>{const w=DT(month,d).getDay();return w===0||w===6||(T.H[mo+"-"+d]&&!(mo===12&&d===23))};
-  let h=`<table><thead><tr><th class="cz">${esc(T.crew)}</th>`;
-  for(let d=1;d<=n;d++)h+=`<th class="${isT(d)?"td":isW(d)?"we":""}"><b>${d}</b>${esc(T.WD[(DT(month,d).getDay()+6)%7])}</th>`;
-  h+="</tr></thead><tbody>";
-  for(const c of CREWS){h+=`<tr class="${c===crew?"me":""}"><td class="cz">${esc(c==="J"?(TJ[lang]||TJ.sk):c)}</td>`;
-    for(let d=1;d<=n;d++){const x=cell(month,d,c),v=x.c,pm=month===0&&PARTY[c][0]===d;
-      const inner="RDNS".includes(v)?v:v==="d"?"<span class='sm'>dov</span>":v==="-"?"<span class='sm'>–</span>":"";
-      h+=`<td class="${[isT(d)?"td":isW(d)?"we":"",sel===d?"sel":""].filter(Boolean).join(" ")}" data-d="${d}" aria-label="${esc(cn(c))} ${T.date(d,mo)} ${esc(label(v))}">${inner}${pm?"<span class='pmk' aria-hidden='true'>🎄</span>":""}</td>`}
-    h+="</tr>"}
-  $("mt").innerHTML=h+"</tbody></table>";
-  const notes=Object.keys(T.H).filter(k=>+k.split("-")[0]===mo).map(k=>k.split("-")[1]+". "+mo+". "+T.H[k]);
-  if(month===0)notes.push("🎄 "+X.t+": "+[...PORD].map(c=>(c==="J"?X.j:c)+" "+PARTY[c][0]+". 12.").join(", "));
-  $("mtn").textContent=[X.sw,...notes].join(" · ");
-  const mt=$("mt"),fd=sel||(isT(sd)?sd:0);if(fd){const td=mt.querySelector(`tbody tr td[data-d="${fd}"]`);if(td)mt.scrollLeft=td.offsetLeft-mt.clientWidth/2}else mt.scrollLeft=0}
 function renderLegend(){
   $("legend").innerHTML=["R","D","N","S","V"].map(k=>`<span><span class="${k}" style="width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:800">${"RDN".includes(k)?k:svg(k)}</span>${esc(k==="V"?T.vac:T.names[k])}${"RDN".includes(k)?" "+tr(k).replace(/:00/g,""):""}</span>`).join("")+`<span><span style="width:6px;height:6px;border-radius:50%;background:var(--mint)"></span>${esc(T.hol)}</span><span><span style="font-size:12px">🍽</span>${esc(T.fLeg)}</span>`;
 }
@@ -504,8 +469,6 @@ $("detail").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if
   store.set("food",[...FOOD]);renderMonth()});
 $("grid").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;sel=+b.dataset.d;renderMonth()});
 $("months").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;month=+b.dataset.m;sel=null;renderMonth()});
-$("tprev").addEventListener("click",()=>$("prev").click());$("tnext").addEventListener("click",()=>$("next").click());
-$("mt").addEventListener("click",e=>{const td=e.target.closest("td[data-d]");if(!td)return;sel=+td.dataset.d;renderMonth();$("detail").scrollIntoView({block:"center"})});
 $("prev").addEventListener("click",()=>{if(month>0){month--;sel=null;renderMonth()}});
 $("next").addEventListener("click",()=>{if(month<LAST){month++;sel=null;renderMonth()}});
 let tx=null;const g=$("grid");
