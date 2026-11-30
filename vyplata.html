@@ -331,6 +331,7 @@ function render(){
   $("hlbl").textContent=T.hlbl+" · "+T.MNL[mo.m-1]+" "+mo.y;
   $("pay").textContent=eur(c.pay);$("gross").textContent=eur(c.g);$("net").textContent=eur(c.net);
   $("hnote").textContent=T.hnote(crew,S.shift)+(otLog(mo).n?T.otNote:"");renderYear();
+  try{const n=new Date(),ri=MONTHS.findIndex(x=>x.y===n.getFullYear()&&x.m===n.getMonth()+1);if(ri>=0)store.set("vy_est",{k:MONTHS[ri].k,pay:calc(monthData(ri),MONTHS[ri].y).pay,rate:S.rate})}catch(e){}
   $("fromSched").hidden=mo.i==null;
   let t=c.L.map(([a,b,v])=>`<tr><td>${a}${b?`<small>${b}</small>`:""}</td><td>${eur(v)}</td></tr>`).join("");
   t+=`<tr class="sum"><td>${T.gross}</td><td>${eur(c.g)}</td></tr>`;

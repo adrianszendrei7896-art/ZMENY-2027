@@ -27,7 +27,7 @@ button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.wrap{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom))}
 .row{display:flex;align-items:center;gap:8px}
 .head{justify-content:space-between;margin-bottom:14px}
 .head small{display:block;font-size:13px;color:var(--mut);font-weight:600}
@@ -115,8 +115,32 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
 .ok{font-size:13px;color:var(--mint);font-weight:700;margin-top:8px;min-height:20px}
 .note{font-size:12px;color:var(--mut);margin:8px 2px 0}
 .tab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(528px,calc(100% - 32px));display:flex;justify-content:space-around;background:var(--deep);border:1px solid var(--line);border-radius:20px;padding:6px;z-index:5}
-.tab a{display:grid;place-items:center;width:56px;height:44px;border-radius:14px;color:#5d6a82;font-size:22px}
+.tab{align-items:flex-end;padding:6px 4px}
+.tab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1;min-width:0;height:54px;border-radius:14px;color:#8a97ad;font-size:22px;text-decoration:none;position:relative}
+.tab a span{font-size:11px;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tab a .eu{font-size:21px;font-weight:800;line-height:1}
 .tab a.on{color:var(--mint);background:#3ee6b815}
+.tab a.now{flex:none;width:70px;height:70px;margin:-30px 2px 0;border-radius:50%;background:var(--mint);color:var(--mintT);border:5px solid var(--bg);font-size:24px}
+.tab a.now span{font-size:11px;font-weight:800;max-width:56px}
+.tab a .dot{position:absolute;top:5px;left:calc(50% + 8px);width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--deep)}
+#dnes{position:fixed;inset:0;z-index:15;background:#000a;display:none;align-items:flex-end;justify-content:center}
+#dnes.open{display:flex}
+#dnes .dn{width:100%;max-width:560px;max-height:92vh;overflow-y:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:10px 16px calc(22px + env(safe-area-inset-bottom));animation:dnUp .22s ease-out}
+@keyframes dnUp{from{transform:translateY(40px);opacity:.4}}
+@media (prefers-reduced-motion:reduce){#dnes .dn{animation:none}}
+.dn .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.dn .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}.dn .hd small{display:block;color:var(--mut);font-weight:700;font-size:13px}.dn .hd h2{margin:0;font-size:22px;font-weight:800}
+.dn .x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:18px;flex:none}
+.dc{background:var(--card);border-radius:18px;padding:14px;margin-top:10px;display:flex;align-items:center;gap:12px;justify-content:space-between;color:inherit;text-decoration:none;width:100%;border:0;text-align:left;font:inherit}
+.dc.main{border:1.5px solid var(--mint);display:block}
+.dc .k{font-size:12px;color:var(--mut);font-weight:700}.dc b{display:block;font-size:16px;font-weight:800}.dc .big{font-size:26px;font-weight:800;color:var(--mint);line-height:1.15;margin-top:2px}
+.dc .cdn{font-size:14px;font-weight:700;color:var(--mut);margin-top:6px;display:flex;gap:6px;align-items:center}
+.dc .sm{font-size:13px;color:var(--mut);font-weight:600}
+.tg{display:inline-block;font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;margin-top:4px}.tg.no{background:#ff6b6b22;color:var(--red)}.tg.yes{background:#3ee6b822;color:var(--mint)}
+.dbs{display:flex;gap:8px;flex:none;flex-direction:column}
+.db{min-height:44px;white-space:nowrap;border-radius:12px;border:0;background:var(--mint);color:var(--mintT);font-weight:800;font-size:14px;padding:0 14px;display:grid;place-items:center;text-decoration:none;font-family:inherit}
+.db.gh{background:none;border:1px solid var(--line);color:var(--ink)}
+.chev{color:var(--mut);font-size:20px;flex:none;display:flex}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.day{transition:none}}
 #intro{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none}
 #intro .in{max-width:520px;margin:0 auto;min-height:100%;box-sizing:border-box;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
@@ -180,7 +204,8 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
   <p class="note" id="foot"></p>
   <button class="again" id="introAgain"></button>
 </div>
-<nav class="tab" aria-label="Menu"><a href="#top" class="on" id="t1"></a><a href="#cal" id="t2"></a><a href="#rem" id="t3"></a><a href="vyplata.html" id="t4" aria-label="Výplata" style="font-size:20px;font-weight:800">€</a><a href="videa.html" id="t5" aria-label="Videá / Videos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></a></nav>
+<nav class="tab" aria-label="Menu"><a href="#cal" id="t2"></a><a href="#cal" id="t3"></a><a href="#" id="t1" class="now" role="button" aria-haspopup="dialog"></a><a href="vyplata.html" id="t4"></a><a href="videa.html" id="t5"></a></nav>
+<div id="dnes" role="dialog" aria-modal="true" aria-labelledby="dnH"><div class="dn" id="dnBox"></div></div>
 <script>
 {
 const DATA={
@@ -207,7 +232,11 @@ bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
 cal:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',
 dash:'<rect x="4" y="4" width="7" height="9" rx="2"/><rect x="13" y="4" width="7" height="5" rx="2"/><rect x="4" y="15" width="7" height="5" rx="2"/><rect x="13" y="11" width="7" height="9" rx="2"/>',
 left:'<path d="M15 6l-6 6 6 6"/>',right:'<path d="M9 6l6 6-6 6"/>',
-dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'};
+dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+food:'<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.2 0-4 2.5-4 6.5 0 2.5 1.8 4 4 4"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>'};
 const svg=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
 const pl=(n,a,b,c)=>n===1?a:n>=2&&n<=4?b:c;
 const TX={
@@ -324,8 +353,9 @@ function renderStatic(){
   
   $("times").innerHTML=["R","D","N"].map(c=>`<div class="trow"><div class="ic ${c}">${svg(c)}</div><label><span class="l" style="margin:0 0 4px;display:block;font-size:12px;color:var(--mut);font-weight:700">${esc(T.names[c])} · ${esc(T.start)}</span><input type="time" id="s-${c}" value="${times[c].s}"></label><label><span style="margin:0 0 4px;display:block;font-size:12px;color:var(--mut);font-weight:700">${esc(T.leadL)}</span><select id="l-${c}">${LEADS.map(m=>`<option value="${m}"${m===leadBy[c]?" selected":""}>${m?esc(T.lead(m)):esc(T.none)}</option>`).join("")}</select></label></div>`).join("");
   $("foot").textContent=T.foot;
-  $("t1").innerHTML=svg("dash");$("t2").innerHTML=svg("cal");$("t3").innerHTML=svg("bell");
-  $("t1").setAttribute("aria-label",T.today);$("t2").setAttribute("aria-label",MNm(month));$("t3").setAttribute("aria-label",T.remT);
+  const D=DNX[lang]||DNX.sk,lb=s=>"<span>"+esc(s)+"</span>";
+  $("t2").innerHTML=svg("cal")+lb(D.nav[0]);$("t3").innerHTML=svg("food")+lb(D.nav[1])+(lunchDue()?'<i class="dot" aria-hidden="true"></i>':"");$("t1").innerHTML=svg("clock")+lb(D.nav[2]);
+  $("t4").innerHTML='<b class="eu" aria-hidden="true">€</b>'+lb(D.nav[3]);$("t5").innerHTML=svg("video")+lb(D.nav[4]);
 }
 function renderCrews(){$("crews").innerHTML=[...CREWS].map(c=>`<button data-c="${c}" aria-pressed="${c===crew}">${esc(cn(c))}</button>`).join("")}
 function offRun(m,d){let n=0;iter(m,d,(m2,d2)=>{if(work(cell(m2,d2,crew).c))return n>0;n++});return n}
@@ -359,8 +389,7 @@ function renderMonth(){
   $("grid").innerHTML=h;
   $("months").innerHTML=Array.from({length:LAST+1},(_,i)=>`<button data-m="${i}" aria-current="${i===month}">${MNm(i).slice(0,3)}${i===0?" 26":""}</button>`).join("");
   const cur=$("months").querySelector("[aria-current=true]");if(cur){const ms=$("months");ms.scrollLeft=cur.offsetLeft-ms.clientWidth/2+cur.offsetWidth/2}
-  $("t2").setAttribute("aria-label",MNm(month));
-  renderDetail();renderStats();
+  renderDetail();renderStats();renderNavDot();
 }
 const FOOD=new Set(store.get("food",[]));
 const fk=(m,d)=>yOf(m)+"-"+String(mOf(m)).padStart(2,"0")+"-"+String(d).padStart(2,"0");
@@ -460,6 +489,55 @@ function makeICS(){
   L.push("END:VCALENDAR");return L.join(String.fromCharCode(13,10))+String.fromCharCode(13,10);
 }
 function gcCrew(c){try{const k="gcCrew"+c+new Date().toDateString();if(localStorage.getItem(k))return;const go=()=>{if(window.goatcounter&&goatcounter.count){goatcounter.count({path:"zmena-"+c,title:"Zmena "+c,event:true});localStorage.setItem(k,"1")}else setTimeout(go,1500)};go()}catch(e){}}
+const DNX={
+sk:{nav:["Kalendár","Obed","Dnes","Výplata","Videá"],close:"Zavrieť",has:"Dnes máš",off:"Dnes máš voľno",vac:"Dnes máš dovolenku",outS:"Rozpis začína 1. 12. 2026",run:"Práve prebieha",nextS:"Najbližšia zmena",in:t=>"začína o "+t,runs:t=>"končí o "+t,done:"Dnešná zmena sa už skončila",dIn:n=>n===1?"zajtra":"o "+n+" "+pl(n,"deň","dni","dní"),lunch:"Obed",lFor:"na",yes:"✓ objednaný",no:"neobjednaný",by:"Objednať do",order:"Objednať",mark:"Mám objednané",unmark:"Zrušiť",noL:"Teraz nie je čo objednať",rem:"Pripomienka",remB:t=>t+" pred zmenou",remOff:"vypnutá",remNo:"Zmeny ešte nie sú v kalendári telefónu",remSet:"Nastaviť",tom:"Zajtra",month:"Tento mesiac",worked:(a,b)=>a+" z "+b+" zmien odrobených",est:"orientačne",payGo:"Vyrátať"},
+en:{nav:["Calendar","Lunch","Today","Pay","Videos"],close:"Close",has:"Today you have",off:"You're off today",vac:"You're on vacation today",outS:"The schedule starts on 1 Dec 2026",run:"Happening now",nextS:"Next shift",in:t=>"starts in "+t,runs:t=>"ends in "+t,done:"Today's shift is over",dIn:n=>n===1?"tomorrow":"in "+n+" days",lunch:"Lunch",lFor:"for",yes:"✓ ordered",no:"not ordered",by:"Order by",order:"Order",mark:"I've ordered",unmark:"Undo",noL:"Nothing to order right now",rem:"Reminder",remB:t=>t+" before the shift",remOff:"off",remNo:"Shifts aren't in your phone calendar yet",remSet:"Set up",tom:"Tomorrow",month:"This month",worked:(a,b)=>a+" of "+b+" shifts done",est:"estimate",payGo:"Calculate"},
+uk:{nav:["Календар","Обід","Сьогодні","Зарплата","Відео"],close:"Закрити",has:"Сьогодні в тебе",off:"Сьогодні вихідний",vac:"Сьогодні відпустка",outS:"Графік починається 1.12.2026",run:"Зараз триває",nextS:"Найближча зміна",in:t=>"починається через "+t,runs:t=>"закінчується через "+t,done:"Сьогоднішня зміна вже закінчилась",dIn:n=>n===1?"завтра":"через "+n+" "+pl(n,"день","дні","днів"),lunch:"Обід",lFor:"на",yes:"✓ замовлено",no:"не замовлено",by:"Замовити до",order:"Замовити",mark:"Я замовив(ла)",unmark:"Скасувати",noL:"Зараз нічого замовляти",rem:"Нагадування",remB:t=>"за "+t+" до зміни",remOff:"вимкнено",remNo:"Зміни ще не додані в календар телефону",remSet:"Налаштувати",tom:"Завтра",month:"Цей місяць",worked:(a,b)=>a+" з "+b+" змін відпрацьовано",est:"орієнтовно",payGo:"Розрахувати"},
+fil:{nav:["Kalendaryo","Pagkain","Ngayon","Sahod","Video"],close:"Isara",has:"Shift mo ngayon",off:"Day off mo ngayon",vac:"Naka-bakasyon ka ngayon",outS:"Magsisimula ang iskedyul sa 1 Dis 2026",run:"Kasalukuyang shift",nextS:"Susunod na shift",in:t=>"magsisimula sa loob ng "+t,runs:t=>"matatapos sa loob ng "+t,done:"Tapos na ang shift mo ngayon",dIn:n=>n===1?"bukas":"sa loob ng "+n+" araw",lunch:"Tanghalian",lFor:"para sa",yes:"✓ naka-order",no:"hindi pa naka-order",by:"Mag-order bago",order:"Mag-order",mark:"Naka-order na ako",unmark:"I-undo",noL:"Wala pang ma-oorder ngayon",rem:"Paalala",remB:t=>t+" bago ang shift",remOff:"naka-off",remNo:"Wala pa ang mga shift sa kalendaryo ng telepono",remSet:"I-set up",tom:"Bukas",month:"Ngayong buwan",worked:(a,b)=>a+" sa "+b+" shift ang tapos",est:"tantiya",payGo:"Kalkulahin"}};
+const WEGA=()=>"http://195.168.48.250/stravovanie/index.php?lng="+(lang==="en"||lang==="fil"?"en":"sk");
+function dayRef(x){const i=idxOf(x.getFullYear(),x.getMonth()+1);return i>=0&&i<=LAST?{m:i,d:x.getDate()}:null}
+const isWork=(m,d)=>work(cell(m,d,crew).c)&&!VAC.has(fk(m,d));
+function shiftIv(m,d){const c=cell(m,d,crew).c;if(!"RDN".includes(c)||VAC.has(fk(m,d)))return null;const [sh,smn]=times[c].s.split(":").map(Number),[eh,emn]=times[c].e.split(":").map(Number);const st=new Date(yOf(m),mOf(m)-1,d,sh,smn),en=new Date(yOf(m),mOf(m)-1,d,eh,emn);if(en<=st)en.setDate(en.getDate()+1);return {c,st,en}}
+function startRef(x){let s=dayRef(x);if(!s&&x<DT(0,1))s={m:0,d:1};return s}
+function nextWork(x){const s=startRef(x);let r=null;if(s)iter(s.m,s.d,(m,d)=>{if(isWork(m,d)){r={m,d};return true}});return r}
+function nextLunch(){const n=new Date(),s=startRef(n);let r=null;if(s)iter(s.m,s.d,(m,d)=>{if(isWork(m,d)&&deadline(m,d)>n){r={m,d};return true}});return r}
+function lunchDue(){const L=nextLunch();return !!L&&!FOOD.has(fk(L.m,L.d))&&deadline(L.m,L.d)-new Date()<48*36e5}
+function renderNavDot(){const t=$("t3"),dt=t.querySelector(".dot");if(lunchDue()){if(!dt)t.insertAdjacentHTML("beforeend",'<i class="dot" aria-hidden="true"></i>')}else if(dt)dt.remove()}
+const dur=ms=>T.lead(Math.max(1,Math.round(ms/6e4)));
+const dLab=(m,d)=>T.WDL[DT(m,d).getDay()]+" "+T.date(d,mOf(m));
+function renderDnes(){
+  const D=DNX[lang]||DNX.sk,n=new Date(),t0=dayRef(n),y=new Date(n);y.setDate(n.getDate()-1);
+  const tm=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),yr=dayRef(y),yiv=yr&&shiftIv(yr.m,yr.d),tiv=t0&&shiftIv(t0.m,t0.d),tc=t0?cell(t0.m,t0.d,crew).c:null;
+  const card=(k,c,cd)=>`<div class="dc main"><div class="k">${esc(k)}</div><div class="big">${esc(label(c))}${c!=="S"?" "+tr(c):""}</div>${cd?`<div class="cdn">${svg("clock")}${esc(cd)}</div>`:""}</div>`;
+  let main,nc=null;
+  if(yiv&&n<yiv.en){main=card(D.run,yiv.c,D.runs(dur(yiv.en-n)));nc=yiv.c}
+  else if(tiv&&n<tiv.st){main=card(D.has,tiv.c,D.in(dur(tiv.st-n)));nc=tiv.c}
+  else if(tiv&&n<tiv.en){main=card(D.run,tiv.c,D.runs(dur(tiv.en-n)));nc=tiv.c}
+  else if(tc==="S"&&!VAC.has(fk(t0.m,t0.d)))main=card(D.has,"S",T.H[mOf(t0.m)+"-"+t0.d]||"");
+  else{const head=tiv?D.done:!t0?D.outS:(tc==="d"||VAC.has(fk(t0.m,t0.d)))?D.vac:D.off,nw=nextWork(tm);
+    let h=`<div class="dc main"><div class="k" style="font-size:15px;color:var(--ink)">${esc(head)}</div>`;
+    if(nw){const c=cell(nw.m,nw.d,crew).c,days=Math.round((DT(nw.m,nw.d)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);nc=c;
+      h+=`<div class="k" style="margin-top:10px">${esc(D.nextS)}</div><div class="big">${esc(label(c))}${c!=="S"?" "+tr(c):""}</div><div class="cdn">${svg("clock")}${esc(dLab(nw.m,nw.d))} · ${esc(D.dIn(days))}</div>`}
+    main=h+"</div>"}
+  const L=nextLunch();let lunch;
+  if(L){const k=fk(L.m,L.d),o=FOOD.has(k),dl=deadline(L.m,L.d);
+    lunch=`<div class="dc"><div><b><span style="color:var(--mint);display:inline-flex;vertical-align:-3px">${svg("food")}</span> ${esc(D.lunch)} ${esc(D.lFor)} ${esc(dLab(L.m,L.d))}</b><span class="tg ${o?"yes":"no"}">${esc(o?D.yes:D.no)}</span><div class="sm" style="margin-top:4px">${esc(D.by)} ${esc(T.WDL[dl.getDay()])} ${T.date(dl.getDate(),dl.getMonth()+1)} 20:00</div></div><div class="dbs">${o?"":`<a class="db" href="${WEGA()}" target="_blank" rel="noopener">${esc(D.order)}</a>`}<button class="db gh" data-fm="${k}">${esc(o?D.unmark:D.mark)}</button></div></div>`}
+  else lunch=`<div class="dc"><div><b>${esc(D.lunch)}</b><div class="sm">${esc(D.noL)}</div></div></div>`;
+  const ld=nc&&"RDN".includes(nc)?leadBy[nc]:lead0,ics=store.get("icsDone",false);
+  const rem=`<button class="dc" data-rem="1"><div><b><span style="color:var(--mint);display:inline-flex;vertical-align:-3px">${svg("bell")}</span> ${esc(D.rem)}</b><div class="sm">${esc(ics?(ld?D.remB(T.lead(ld)):D.remOff):D.remNo)}</div></div><span class="db gh">${esc(D.remSet)}</span></button>`;
+  const tr1=dayRef(tm);let tom="";
+  if(tr1){const c=cell(tr1.m,tr1.d,crew).c,v=VAC.has(fk(tr1.m,tr1.d))&&work(c);tom=`<button class="dc" data-go="${tr1.m},${tr1.d}"><div><div class="k">${esc(D.tom)} · ${esc(dLab(tr1.m,tr1.d))}</div><b>${esc(v?T.vac:label(c))}${!v&&"RDN".includes(c)?" "+tr(c):""}</b></div><span class="chev">${svg("right")}</span></button>`}
+  let mon="";
+  if(t0){let tot=0,dn=0;for(let d=1;d<=dim(t0.m);d++){if(!isWork(t0.m,d))continue;tot++;if(d<t0.d)dn++;else if(d===t0.d){const iv=shiftIv(t0.m,d);if(iv&&n>=iv.en)dn++}}
+    const e=store.get("vy_est",null),key=yOf(t0.m)+"-"+p2(mOf(t0.m)),okP=e&&e.k===key&&e.rate>0;
+    mon=`<a class="dc" href="vyplata.html"><div><div class="k">${esc(D.month)} · ${esc(MNm(t0.m))}</div><b>${esc(D.worked(dn,tot))}</b></div>${okP?`<div style="text-align:right;flex:none"><div class="k">${esc(D.est)}</div><b style="color:var(--mint)">~ ${Math.round(e.pay).toLocaleString("sk-SK")} €</b></div>`:`<span class="db gh">€ ${esc(D.payGo)}</span>`}</a>`}
+  $("dnBox").innerHTML=`<div class="grab" aria-hidden="true"></div><div class="hd"><div><small>${esc(T.WDL[n.getDay()])} ${T.date(n.getDate(),n.getMonth()+1)} · ${esc(cn(crew))}</small><h2 id="dnH">${esc(D.nav[2])}</h2></div><button class="x" data-dx="1" aria-label="${esc(D.close)}">${svg("x")}</button></div>${main}${lunch}${rem}${tom}${mon}`;
+}
+let dnT=null;
+function openDnes(){renderDnes();$("dnes").classList.add("open");document.body.style.overflow="hidden";clearInterval(dnT);dnT=setInterval(renderDnes,30000);
+  try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"dnes",title:"Dnes",event:true})}catch(e){}
+  setTimeout(()=>{const x=$("dnBox").querySelector(".x");if(x)x.focus()},60)}
+function closeDnes(){$("dnes").classList.remove("open");document.body.style.overflow="";clearInterval(dnT)}
 function mine(){gcCrew(crew);renderParty();renderCrews();renderHero();renderMonth();renderVac();renderRemC()}
 const RC={sk:c=>`Pre tvoju zmenu ${c}: telefón ťa upozorní len na tvoje ranné, D a nočné podľa rozpisu zmeny ${c}.`,en:c=>`For your crew ${c}: your phone reminds you only of your own morning, D and night shifts from crew ${c}'s schedule.`,uk:c=>`Для твоєї зміни ${c}: телефон нагадає лише про твої ранкові, денні та нічні зміни за графіком зміни ${c}.`,fil:c=>`Para sa crew ${c}: ipapaalala lang ng telepono ang sarili mong umaga, D at gabi ayon sa iskedyul ng crew ${c}.`};
 function renderRemC(){$("remC").textContent=(RC[lang]||RC.sk)(crew==="J"?cn(crew):crew);$("go").innerHTML=svg("dl")+"<span>"+esc(T.go)+" · "+esc(cn(crew))+"</span>"}
@@ -486,10 +564,18 @@ for(const [id,k] of [["oFood","food"]])$(id).addEventListener("change",e=>{OPT[k
 
 $("go").addEventListener("click",()=>{
   const txt=makeICS(),name="rozpis-zmien-"+crew+".ics";
-  try{const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(txt);a.download=name;document.body.appendChild(a);a.click();a.remove();$("ok").textContent=T.ok}catch(err){$("ok").textContent="–"}
+  try{const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(txt);a.download=name;document.body.appendChild(a);a.click();a.remove();$("ok").textContent=T.ok;store.set("icsDone",true)}catch(err){$("ok").textContent="–"}
 });
-const tabs=[["t1","top"],["t2","cal"],["t3","rem"]];
-if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){for(const [t,s] of tabs)$(t).classList.toggle("on",s===en.target.id)}},{rootMargin:"-40% 0px -55% 0px"});for(const [,s] of tabs)io.observe($(s))}
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{for(const en of es)$("t2").classList.toggle("on",en.isIntersecting)},{rootMargin:"-40% 0px -55% 0px"});io.observe($("cal"))}
+function goDay(m,d,el){month=m;sel=d;renderMonth();closeDnes();setTimeout(()=>$(el||"detail").scrollIntoView({behavior:"smooth",block:"center"}),30)}
+$("t3").addEventListener("click",e=>{e.preventDefault();const L=nextLunch();if(L)goDay(L.m,L.d);else $("cal").scrollIntoView({behavior:"smooth"})});
+$("t1").addEventListener("click",e=>{e.preventDefault();openDnes()});
+$("dnes").addEventListener("click",e=>{if(e.target.id==="dnes"||e.target.closest("[data-dx]")){closeDnes();return}
+  const g=e.target.closest("[data-go]"),f=e.target.closest("[data-fm]"),r=e.target.closest("[data-rem]");
+  if(g){const [m,d]=g.dataset.go.split(",").map(Number);goDay(m,d);return}
+  if(f){const k=f.dataset.fm;FOOD.has(k)?FOOD.delete(k):FOOD.add(k);store.set("food",[...FOOD]);renderMonth();renderDnes();return}
+  if(r){closeDnes();setTimeout(()=>$("rem").scrollIntoView({behavior:"smooth"}),30)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("dnes").classList.contains("open"))closeDnes()});
 const IX={sk:{h1:"Vitaj v aplikácii Spilatex",p1:"Spilatex z Levíc vyrába špeciálne priadze od roku 2005 – pre ochranné odevy, filtre, autá aj šport. Najprv si vyber jazyk.",h2:"Zaškoľovanie a o firme",p2:"Všetko, čo potrebuješ vedieť o práci v Spilatexe, máš v telefóne.",fA:[["▶","Zaškoľovacie videá","Cesta materiálu od balíka po niť a obsluha strojov."],["❓","Kvíz s certifikátom","Over si, čo vieš – po úspešnom kvíze dostaneš potvrdenie."],["📖","Slovník","Odborné výrazy v slovenčine, angličtine, ukrajinčine a filipínčine."],["🏭","O firme","Čo vyrábame, kam ide naša priadza, kvalita a benefity."]],h3:"Pre zamestnancov",p3:"Ktorá je tvoja zmena? Podľa nej ti ukážeme tvoje dni.",fB:[["📅","Kalendár zmien","Ťukni na deň a uvidíš, kto robí."],["🔔","Pripomienky","Zmeny a objednanie obeda do kalendára v telefóne."],["🍽","Obedy","Objednanie cez WEGA a označenie objednaných dní."],["€","Výplata","Orientačný výpočet budúcej výplaty."]],priv:"🔒 Všetko, čo si tu zadáš, ostáva len v tvojom telefóne.",next:"Ďalej",back:"Späť",go:"Začať",again:"Zobraziť úvod znova",crew:"Zmena",cT:"Spilatex",cS:"Špeciálne priadze z Levíc od roku 2005",cV:"Videá",cQ:"Kvíz",cF:"O firme"},
 en:{h1:"Welcome to the Spilatex app",p1:"Spilatex in Levice has been making special yarns since 2005 – for protective clothing, filters, cars and sportswear. First, choose your language.",h2:"Training and the company",p2:"Everything you need to know about working at Spilatex, right on your phone.",fA:[["▶","Training videos","The path of the material from bale to yarn and machine operation."],["❓","Quiz with certificate","Test what you know – pass the quiz and get a certificate."],["📖","Glossary","Work terms in Slovak, English, Ukrainian and Filipino."],["🏭","About the company","What we make, where our yarn goes, quality and benefits."]],h3:"For employees",p3:"Which shift are you on? We will show your days based on it.",fB:[["📅","Shift calendar","Tap a day to see who is working."],["🔔","Reminders","Shifts and meal ordering in your phone calendar."],["🍽","Meals","Order via WEGA and mark the days you ordered."],["€","Pay","An estimate of your next pay."]],priv:"🔒 Everything you enter here stays only on your phone.",next:"Next",back:"Back",go:"Start",again:"Show the intro again",crew:"Shift",cT:"Spilatex",cS:"Special yarns from Levice since 2005",cV:"Videos",cQ:"Quiz",cF:"Company"},
 uk:{h1:"Вітаємо в застосунку Spilatex",p1:"Spilatex з Левіце виробляє спеціальну пряжу з 2005 року – для захисного одягу, фільтрів, автомобілів і спорту. Спершу оберіть мову.",h2:"Навчання і фірма",p2:"Усе, що треба знати про роботу в Spilatex, у вашому телефоні.",fA:[["▶","Навчальні відео","Шлях матеріалу від тюка до нитки та обслуговування машин."],["❓","Тест із сертифікатом","Перевірте свої знання – після успішного тесту отримаєте підтвердження."],["📖","Словник","Робочі терміни словацькою, англійською, українською та філіппінською."],["🏭","Про фірму","Що ми виробляємо, куди йде наша пряжа, якість і переваги."]],h3:"Для працівників",p3:"Яка ваша зміна? За нею ми покажемо ваші дні.",fB:[["📅","Календар змін","Торкніться дня, щоб побачити, хто працює."],["🔔","Нагадування","Зміни й замовлення обіду в календар телефону."],["🍽","Обіди","Замовлення через WEGA і позначення замовлених днів."],["€","Зарплата","Орієнтовний розрахунок наступної зарплати."]],priv:"🔒 Усе, що ви тут вводите, залишається лише у вашому телефоні.",next:"Далі",back:"Назад",go:"Почати",again:"Показати вступ знову",crew:"Зміна",cT:"Spilatex",cS:"Спеціальна пряжа з Левіце з 2005 року",cV:"Відео",cQ:"Тест",cF:"Про фірму"},
@@ -515,7 +601,7 @@ if(!store.get("introDone",false)&&localStorage.getItem("crew")===null)openIntro(
 }
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 </script>
-<div id="payTip" role="dialog" aria-live="polite" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));width:min(528px,calc(100% - 32px));background:var(--card);border:1px solid #3ee6b855;border-radius:18px;padding:12px 14px;z-index:6;box-shadow:0 10px 30px #0008;gap:12px;align-items:center">
+<div id="payTip" role="dialog" aria-live="polite" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom));width:min(528px,calc(100% - 32px));background:var(--card);border:1px solid #3ee6b855;border-radius:18px;padding:12px 14px;z-index:6;box-shadow:0 10px 30px #0008;gap:12px;align-items:center">
 <div style="width:40px;height:40px;border-radius:12px;background:var(--mint);color:var(--mintT);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none" aria-hidden="true" id="ptI">€</div>
 <div style="flex:1"><b id="ptT" style="display:block;font-size:14px"></b><span id="ptP" style="font-size:12px;color:var(--mut);font-weight:600"></span></div>
 <a id="ptGo" href="vyplata.html" style="background:var(--mint);color:var(--mintT);font-weight:800;font-size:13px;border-radius:12px;padding:10px 12px;text-decoration:none;white-space:nowrap"></a>
