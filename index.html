@@ -102,6 +102,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .whoL .wc i{font-style:normal;font-weight:800;font-size:14px;min-width:30px;height:30px;padding:0 8px;border-radius:9px;display:grid;place-items:center;background:var(--deep);color:var(--ink)}
 .whoL .wc i.on{background:var(--mint);color:#fff}
 #cal .whoL .ic.R{background:#3ee6b8}#cal .whoL .ic.D{background:#3d8bff}#cal .whoL .ic.N{background:#2c3e63}#cal .whoL .ic.X{color:#9aa4b5;background:#e6eaf1}
+.jt.flash{animation:jtf 1.2s ease 2}@keyframes jtf{50%{box-shadow:0 0 0 3px var(--mint)}}
 .jt{margin:-4px 0 14px;padding:12px 14px}.jt h2{margin:0 0 2px;font-size:15px;font-weight:800}.jt p{margin:0 0 10px;font-size:12px;color:var(--mut);font-weight:600}
 .jt .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.jt label span{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:0 0 4px}
 .jt .rs{margin-top:8px;background:none;border:0;color:var(--mint);font:inherit;font-size:13px;font-weight:700;padding:6px 0}
@@ -682,12 +683,21 @@ en:["📅","New in the calendar","Tap your day in the calendar to order lunch an
 uk:["📅","Новинка в календарі","Торкніться свого дня в календарі: замовите обід і позначите відпустку. Відпустка потім правильно врахується в Зарплаті.","Спробувати"],
 fil:["📅","Bago sa kalendaryo","I-tap ang araw mo sa kalendaryo para mag-order ng tanghalian at mag-set ng bakasyon. Tama nang mabibilang ang bakasyon sa Sahod.","Subukan"]};
 let newsOn=false;
-if(g("introDone",false)&&!g("tipCalNews",false)){newsOn=true;
+const JW={sk:["🕒","Novinka: tvoja pracovná doba","Jednozmenní si už môžu nastaviť vlastný začiatok a koniec práce. Platí pre zmeny, pripomienky aj kalendár.","Nastaviť"],
+en:["🕒","New: your working hours","Single-shift workers can now set their own start and end time. Used for shifts, reminders and calendar.","Set"],
+uk:["🕒","Новинка: ваш робочий час","Тепер можна вказати власний початок і кінець роботи. Діє для змін, нагадувань і календаря.","Налаштувати"],
+fil:["🕒","Bago: oras ng trabaho mo","Puwede mo nang itakda ang sarili mong simula at tapos ng trabaho. Para sa shift, paalala at kalendaryo.","Itakda"]};
+if(g("introDone",false)&&g("crew","A")==="J"&&!g("tipJTime",false)){newsOn=true;
+  setTimeout(()=>{if($e("intro")&&$e("intro").style.display==="block")return;
+    const nl=(navigator.language||"sk").toLowerCase(),L=g("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":nl.startsWith("uk")||nl.startsWith("ru")?"uk":nl.startsWith("fil")||nl.startsWith("tl")?"fil":"en"),t=JW[L]||JW.sk;
+    $e("ptI").textContent=t[0];$e("ptT").textContent=t[1];$e("ptP").textContent=t[2];$e("ptGo").textContent=t[3];$e("ptGo").setAttribute("href","#jt");$e("ptX").setAttribute("aria-label",CL[L]||CL.sk);
+    $e("payTip").style.display="flex";$e("payTip").dataset.news="j"},1500)}
+if(!newsOn&&g("introDone",false)&&!g("tipCalNews",false)){newsOn=true;
   setTimeout(()=>{if($e("intro")&&$e("intro").style.display==="block")return;
     const nl=(navigator.language||"sk").toLowerCase(),L=g("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":nl.startsWith("uk")||nl.startsWith("ru")?"uk":nl.startsWith("fil")||nl.startsWith("tl")?"fil":"en"),t=NW[L]||NW.sk;
     $e("ptI").textContent=t[0];$e("ptT").textContent=t[1];$e("ptP").textContent=t[2];$e("ptGo").textContent=t[3];$e("ptGo").setAttribute("href","#cal");$e("ptX").setAttribute("aria-label",CL[L]||CL.sk);
     $e("payTip").style.display="flex";$e("payTip").dataset.news="1"},1500)}
-const newsDone=()=>{if($e("payTip").dataset.news){s("tipCalNews",true);s("tipLast",Date.now());delete $e("payTip").dataset.news}};
+const newsDone=()=>{if($e("payTip").dataset.news){s($e("payTip").dataset.news==="j"?"tipJTime":"tipCalNews",true);s("tipLast",Date.now());delete $e("payTip").dataset.news}};
 if(!newsOn&&g("introDone",false)&&now-last>2*DAY){
   setTimeout(()=>{
     if($e("intro")&&$e("intro").style.display==="block")return;
@@ -697,7 +707,7 @@ if(!newsOn&&g("introDone",false)&&now-last>2*DAY){
   },2500);
 }
 $e("ptX").addEventListener("click",()=>{newsDone();$e("payTip").style.display="none"});
-$e("ptGo").addEventListener("click",()=>{newsDone();$e("payTip").style.display="none"});
+$e("ptGo").addEventListener("click",ev=>{if($e("ptGo").getAttribute("href")==="#jt"){ev.preventDefault();const j=$e("jt");if(j&&!j.hidden){j.scrollIntoView({behavior:"smooth",block:"center"});j.classList.add("flash");setTimeout(()=>j.classList.remove("flash"),2400)}}newsDone();$e("payTip").style.display="none"});
 }
 </script>
 </body>
