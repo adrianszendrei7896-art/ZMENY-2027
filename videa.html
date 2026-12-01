@@ -44,13 +44,14 @@ h1{margin:0;font-size:clamp(26px,7vw,34px);font-weight:800;line-height:1.1;lette
 .opt2.sel{border-color:var(--mint);color:var(--mint)}.opt2.good{border-color:var(--mint);background:#3ee6b822;color:var(--mint)}.opt2.wrong{border-color:#ff6b6b;color:#ffb4b4}
 .qb{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--mint);color:var(--mintT);font-weight:800;font-size:16px;margin-top:10px}
 .dr{display:grid;gap:2px;padding:10px 2px;border-bottom:1px solid #2e3a52}.dr b{font-size:16px}.dr span{font-size:14px;color:#b9c3d4}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;margin:0 0 10px;border-radius:14px;background:#3ee6b81a;border:1.5px solid #3ee6b8;color:#3ee6b8;font-weight:800;font-size:17px;text-decoration:none;line-height:1}.back::before{content:"←";font-size:24px;line-height:1}.back:active{transform:scale(.97)}
 </style>
 <script data-goatcounter="https://spilatex.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="wrap">
   <div class="head">
-    <div><small><a id="sub" href="./" style="color:var(--mint);text-decoration:none"></a></small><h1 id="ttl"></h1></div>
+    <div><a id="sub" class="back" href="./"></a><h1 id="ttl"></h1></div>
     <div class="seg" id="lang" role="group" aria-label="Language"><button data-l="sk">SK</button><button data-l="en">EN</button><button data-l="uk">UA</button><button data-l="fil">FIL</button></div>
   </div>
   <p class="lead" id="lead"></p>
@@ -75,10 +76,10 @@ const V=[
   d:{sk:"Podrobná cesta celou výrobou s rezmi strojov: rozvoľňovač, karde TC 15, pasáže s reguláciou, Flyer a ďalej.",en:"A detailed walk through the whole mill with machine cut-aways: opener, TC 15 card, drawing with autoleveller, flyer and beyond.",uk:"Детальний шлях через усе виробництво з розрізами машин: розпушувач, кардна машина TC 15, пасажі з регулюванням, флаєр і далі.",fil:"Detalyadong paglalakad sa buong planta na may cut-away ng mga makina: opener, TC 15 card, drawing na may autoleveller, flyer at higit pa."}}
 ];
 const TX={
- sk:{sub:"← Spilatex",ttl:"Zaškoľovacie videá",lead:"Krátke animované videá o práci na sortimente. Pozri si ich pred prvou zmenou alebo keď si chceš niečo pripomenúť.",min:"min",only:"len SK",note:"Videá sú bez zvuku. Pri nejasnostiach platí pracovný návod a pokyny majstra.",vl:"Jazyk videa"},
- en:{sub:"← Spilatex",ttl:"Training videos",lead:"Short animated videos about work in spinning preparation. Watch them before your first shift or whenever you need a reminder.",min:"min",only:"Slovak only",note:"The videos have no sound. If in doubt, the work instructions and your foreman's guidance apply.",vl:"Video language"},
- uk:{sub:"← Spilatex",ttl:"Навчальні відео",lead:"Короткі анімовані відео про роботу в підготовчому цеху. Перегляньте їх перед першою зміною або коли треба щось пригадати.",min:"хв",only:"лише SK",note:"Відео без звуку. Українською мовою відео поки немає, тому показується англійська версія. У разі сумнівів діють робочі інструкції та вказівки майстра.",vl:"Мова відео"},
- fil:{sub:"← Spilatex",ttl:"Mga training video",lead:"Maiikling animated na video tungkol sa trabaho sa spinning preparation. Panoorin bago ang unang shift mo o kapag kailangan mong maalala ang isang bagay.",min:"min",only:"Slovak lang",note:"Walang tunog ang mga video. Kung may duda, ang work instructions at ang gabay ng foreman ang masusunod.",vl:"Wika ng video"}};
+ sk:{sub:"Spilatex",ttl:"Zaškoľovacie videá",lead:"Krátke animované videá o práci na sortimente. Pozri si ich pred prvou zmenou alebo keď si chceš niečo pripomenúť.",min:"min",only:"len SK",note:"Videá sú bez zvuku. Pri nejasnostiach platí pracovný návod a pokyny majstra.",vl:"Jazyk videa"},
+ en:{sub:"Spilatex",ttl:"Training videos",lead:"Short animated videos about work in spinning preparation. Watch them before your first shift or whenever you need a reminder.",min:"min",only:"Slovak only",note:"The videos have no sound. If in doubt, the work instructions and your foreman's guidance apply.",vl:"Video language"},
+ uk:{sub:"Spilatex",ttl:"Навчальні відео",lead:"Короткі анімовані відео про роботу в підготовчому цеху. Перегляньте їх перед першою зміною або коли треба щось пригадати.",min:"хв",only:"лише SK",note:"Відео без звуку. Українською мовою відео поки немає, тому показується англійська версія. У разі сумнівів діють робочі інструкції та вказівки майстра.",vl:"Мова відео"},
+ fil:{sub:"Spilatex",ttl:"Mga training video",lead:"Maiikling animated na video tungkol sa trabaho sa spinning preparation. Panoorin bago ang unang shift mo o kapag kailangan mong maalala ang isang bagay.",min:"min",only:"Slovak lang",note:"Walang tunog ang mga video. Kung may duda, ang work instructions at ang gabay ng foreman ang masusunod.",vl:"Wika ng video"}};
 const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const nl=(navigator.language||"sk").toLowerCase();
 let lang=get("lang",nl.startsWith("sk")||nl.startsWith("cs")?"sk":nl.startsWith("uk")||nl.startsWith("ru")?"uk":nl.startsWith("fil")||nl.startsWith("tl")?"fil":"en");if(!TX[lang])lang="sk";
