@@ -71,6 +71,8 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .fbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .fbtns button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:13px;padding:0 8px}
 .fbtns button.on{border-color:var(--mint);color:var(--mint)}
+.mls{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.mls button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:16px;color:var(--ink)}.mls button.on{border-color:var(--mint);background:var(--mint);color:#0f1722}
+.day .fd{font-weight:800;color:var(--mint)}
 .day .ot{position:absolute;bottom:1px;left:3px;font-size:9px;font-weight:800;color:var(--mint);background:var(--deep);border-radius:4px;padding:0 2px;line-height:1.3}
 .dl{font-size:12px;font-weight:700;color:var(--mut);margin:6px 2px 0}.dl.late{color:#ffb4b4}
 .otc{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:0 6px 0 12px;font-weight:700;font-size:13px}
@@ -390,14 +392,14 @@ function renderMonth(){
     const x=cell(month,d,crew),pv=AWAY(fk(month,d))&&work(x.c),k=pv?(PN.has(fk(month,d))?"P":"V"):kind(x.c),hol=T.H[mOf(month)+"-"+d];
     const cls=["day",k,hol?"hol":"",inY&&month===sm&&d===sd?"today":"",sel===d?"sel":""].filter(Boolean).join(" ");
     const inner=k==="X"?(x.c==="-"?"<span class='t'>–</span>":""):k==="P"?"<span class='t'>PN</span>":"RDN".includes(k)?"<span class='l'>"+k+"</span>":svg(k);
-    h+=`<button class="${cls}" data-d="${d}" aria-label="${T.date(d,mOf(month))} ${esc(label(x.c))}"><span class="n">${d}</span>${inner}${FOOD.has(fk(month,d))&&!pv?"<span class='fd' aria-hidden='true'>🍽</span>":""}${OTL[fk(month,d)]?"<span class='ot'>+"+OTL[fk(month,d)]+"</span>":""}${month===0&&PARTY[crew]&&PARTY[crew][0]===d?"<span class='pmk' aria-hidden='true'>🎄</span>":""}</button>`;
+    h+=`<button class="${cls}" data-d="${d}" aria-label="${T.date(d,mOf(month))} ${esc(label(x.c))}"><span class="n">${d}</span>${inner}${FOOD.has(fk(month,d))&&!pv?"<span class='fd' aria-hidden='true'>"+(MEAL[fk(month,d)]||"🍽")+"</span>":""}${OTL[fk(month,d)]?"<span class='ot'>+"+OTL[fk(month,d)]+"</span>":""}${month===0&&PARTY[crew]&&PARTY[crew][0]===d?"<span class='pmk' aria-hidden='true'>🎄</span>":""}</button>`;
   }
   $("grid").innerHTML=h;
   $("months").innerHTML=Array.from({length:LAST+1},(_,i)=>`<button data-m="${i}" aria-current="${i===month}">${MNm(i).slice(0,3)}${i===0?" 26":""}</button>`).join("");
   const cur=$("months").querySelector("[aria-current=true]");if(cur){const ms=$("months");ms.scrollLeft=cur.offsetLeft-ms.clientWidth/2+cur.offsetWidth/2}
   renderDetail();renderStats();renderNavDot();
 }
-const FOOD=new Set(store.get("food",[]));
+const FOOD=new Set(store.get("food",[]));const MEAL=store.get("meal",{});const saveMeal=()=>store.set("meal",MEAL);const ML={sk:"Ktorý obed?",en:"Which meal?",uk:"Який обід?",fil:"Aling pagkain?"};const MLW={sk:"Obed",en:"Meal",uk:"Обід",fil:"Pagkain"};
 const fk=(m,d)=>yOf(m)+"-"+String(mOf(m)).padStart(2,"0")+"-"+String(d).padStart(2,"0");
 function weekDays(m,d){const dt=DT(m,d),mon=new Date(dt);mon.setDate(dt.getDate()-(dt.getDay()+6)%7);const o=[];
   for(let i=0;i<7;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);const y=x.getFullYear(),mo=x.getMonth()+1,idx=y===2026&&mo===12?0:y===2027?mo:-1;
@@ -464,7 +466,7 @@ function renderDetail(){
   const el=$("detail");
   if(!sel){el.innerHTML=`<p class="note" style="margin:0">${esc(T.tap)}</p>`;return}
   const dt=DT(month,sel),hol=T.H[mOf(month)+"-"+sel];
-  el.innerHTML=`<h3>${T.WDL[dt.getDay()]} ${T.date(sel,mOf(month))}${hol?" · "+esc(hol):""}</h3><div class="who">${[...CREWS].map(c=>{const x=cell(month,sel,c),k=kind(x.c);return `<div class="${c===crew?"me":""}"><span>${esc(cn(c))}</span><div class="ic ${k}">${k==="X"?"–":svg(k)}</div><span>${esc(label(x.c))}${work(x.c)&&x.c!=="S"?"<br>"+tr(x.c):""}</span></div>`}).join("")}</div>`+(work(cell(month,sel,crew).c)?`<a class="food" href="http://195.168.48.250/stravovanie/index.php?lng=${lang==="en"||lang==="fil"?"en":"sk"}" target="_blank" rel="noopener"><span class="fi" aria-hidden="true">🍽</span><span>${esc(T.food)} · ${T.date(sel,mOf(month))}<small>${esc(T.foodS)}</small></span></a><div class="fbtns"><button data-f="day" class="${FOOD.has(fk(month,sel))?"on":""}">${esc(FOOD.has(fk(month,sel))?T.fOn:T.fOff)}</button><button data-f="week">${esc(weekDays(month,sel).every(([m,d])=>FOOD.has(fk(m,d)))?T.fWkOff:T.fWk)}</button></div>${dayExtra()}`:"");
+  el.innerHTML=`<h3>${T.WDL[dt.getDay()]} ${T.date(sel,mOf(month))}${hol?" · "+esc(hol):""}</h3><div class="who">${[...CREWS].map(c=>{const x=cell(month,sel,c),k=kind(x.c);return `<div class="${c===crew?"me":""}"><span>${esc(cn(c))}</span><div class="ic ${k}">${k==="X"?"–":svg(k)}</div><span>${esc(label(x.c))}${work(x.c)&&x.c!=="S"?"<br>"+tr(x.c):""}</span></div>`}).join("")}</div>`+(work(cell(month,sel,crew).c)?`<a class="food" href="http://195.168.48.250/stravovanie/index.php?lng=${lang==="en"||lang==="fil"?"en":"sk"}" target="_blank" rel="noopener"><span class="fi" aria-hidden="true">🍽</span><span>${esc(T.food)} · ${T.date(sel,mOf(month))}<small>${esc(T.foodS)}</small></span></a><div class="fbtns"><button data-f="day" class="${FOOD.has(fk(month,sel))?"on":""}">${esc(FOOD.has(fk(month,sel))?T.fOn:T.fOff)}</button><button data-f="week">${esc(weekDays(month,sel).every(([m,d])=>FOOD.has(fk(m,d)))?T.fWkOff:T.fWk)}</button></div><p class="note" style="margin:10px 2px 4px">${esc(ML[lang]||ML.sk)}</p><div class="mls">${"ABCDE".split("").map(x=>`<button data-ml="${x}" class="${MEAL[fk(month,sel)]===x?"on":""}" aria-pressed="${MEAL[fk(month,sel)]===x}">${x}</button>`).join("")}</div>${dayExtra()}`:"");
   {const pc=month===0&&partyOn(sel);if(pc)el.insertAdjacentHTML("beforeend",`<p class="note" style="font-size:13px;color:var(--mint);font-weight:700">🎄 ${esc(PXl().t)} · ${esc(pName(pc))} · ${PARTY[pc][1]}</p>`)}
 }
 function renderStats(){
@@ -534,7 +536,7 @@ function renderDnes(){
     main=h+"</div>"}
   const L=nextLunch();let lunch;
   if(L){const k=fk(L.m,L.d),o=FOOD.has(k),dl=deadline(L.m,L.d);
-    lunch=`<div class="dc"><div><b><span style="color:var(--mint);display:inline-flex;vertical-align:-3px">${svg("food")}</span> ${esc(D.lunch)} ${esc(D.lFor)} ${esc(dLab(L.m,L.d))}</b><span class="tg ${o?"yes":"no"}">${esc(o?D.yes:D.no)}</span><div class="sm" style="margin-top:4px">${esc(D.by)} ${esc(T.WDL[dl.getDay()])} ${T.date(dl.getDate(),dl.getMonth()+1)} 20:00</div></div><div class="dbs">${o?"":`<a class="db" href="${WEGA()}" target="_blank" rel="noopener">${esc(D.order)}</a>`}<button class="db gh" data-fm="${k}">${esc(o?D.unmark:D.mark)}</button></div></div>`}
+    lunch=`<div class="dc"><div><b><span style="color:var(--mint);display:inline-flex;vertical-align:-3px">${svg("food")}</span> ${esc(D.lunch)} ${esc(D.lFor)} ${esc(dLab(L.m,L.d))}</b><span class="tg ${o?"yes":"no"}">${esc(o?D.yes:D.no)}${o&&MEAL[k]?" · "+esc((MLW[lang]||MLW.sk)+" "+MEAL[k]):""}</span><div class="sm" style="margin-top:4px">${esc(D.by)} ${esc(T.WDL[dl.getDay()])} ${T.date(dl.getDate(),dl.getMonth()+1)} 20:00</div></div><div class="dbs">${o?"":`<a class="db" href="${WEGA()}" target="_blank" rel="noopener">${esc(D.order)}</a>`}<button class="db gh" data-fm="${k}">${esc(o?D.unmark:D.mark)}</button></div></div>`}
   else lunch=`<div class="dc"><div><b>${esc(D.lunch)}</b><div class="sm">${esc(D.noL)}</div></div></div>`;
   const ld=nc&&"RDN".includes(nc)?leadBy[nc]:lead0,ics=store.get("icsDone",false);
   const rem=`<button class="dc" data-rem="1"><div><b><span style="color:var(--mint);display:inline-flex;vertical-align:-3px">${svg("bell")}</span> ${esc(D.rem)}</b><div class="sm">${esc(ics?(ld?D.remB(T.lead(ld)):D.remOff):D.remNo)}</div></div><span class="db gh">${esc(D.remSet)}</span></button>`;
@@ -561,9 +563,10 @@ $("detail").addEventListener("click",e=>{const v=e.target.closest("[data-v]"),o=
   if(sel&&v){const k=fk(month,sel);VAC.has(k)?VAC.delete(k):(VAC.add(k),PN.delete(k));store.set("vac",[...VAC]);store.set("pn",[...PN]);renderMonth();renderVac();return}
   if(sel&&pb){const k=fk(month,sel);PN.has(k)?PN.delete(k):(PN.add(k),VAC.delete(k));store.set("vac",[...VAC]);store.set("pn",[...PN]);renderMonth();renderVac();return}
   if(sel&&o){const k=fk(month,sel),x=Math.max(0,Math.min(16,(OTL[k]||0)+ +o.dataset.o));if(x)OTL[k]=x;else delete OTL[k];store.set("otlog",OTL);renderMonth();renderVac();return}});
-$("detail").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b||!sel)return;
-  if(b.dataset.f==="day"){const k=fk(month,sel);FOOD.has(k)?FOOD.delete(k):FOOD.add(k)}
-  else{const w=weekDays(month,sel),all=w.every(([m,d])=>FOOD.has(fk(m,d)));w.forEach(([m,d])=>all?FOOD.delete(fk(m,d)):FOOD.add(fk(m,d)))}
+$("detail").addEventListener("click",e=>{const mb=e.target.closest("[data-ml]");if(mb&&sel){const k=fk(month,sel),x=mb.dataset.ml;if(MEAL[k]===x)delete MEAL[k];else{MEAL[k]=x;FOOD.add(k);store.set("food",[...FOOD])}saveMeal();renderMonth();if(typeof renderDnes==="function")renderDnes();return}
+  const b=e.target.closest("[data-f]");if(!b||!sel)return;
+  if(b.dataset.f==="day"){const k=fk(month,sel);if(FOOD.has(k)){FOOD.delete(k);delete MEAL[k];saveMeal()}else FOOD.add(k)}
+  else{const w=weekDays(month,sel),all=w.every(([m,d])=>FOOD.has(fk(m,d)));w.forEach(([m,d])=>{if(all){FOOD.delete(fk(m,d));delete MEAL[fk(m,d)]}else FOOD.add(fk(m,d))});saveMeal()}
   store.set("food",[...FOOD]);renderMonth()});
 $("grid").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;sel=+b.dataset.d;renderMonth()});
 $("pickD").addEventListener("change",e=>{const v=e.target.value;if(!v)return;const [y,mo,d]=v.split("-").map(Number),i=idxOf(y,mo);$("pickE").hidden=i>=0&&i<=LAST;if(i<0||i>LAST)return;goDay(i,d)});
@@ -588,7 +591,7 @@ $("t1").addEventListener("click",e=>{e.preventDefault();openDnes()});
 $("dnes").addEventListener("click",e=>{if(e.target.id==="dnes"||e.target.closest("[data-dx]")){closeDnes();return}
   const g=e.target.closest("[data-go]"),f=e.target.closest("[data-fm]"),r=e.target.closest("[data-rem]");
   if(g){const [m,d]=g.dataset.go.split(",").map(Number);goDay(m,d);return}
-  if(f){const k=f.dataset.fm;FOOD.has(k)?FOOD.delete(k):FOOD.add(k);store.set("food",[...FOOD]);renderMonth();renderDnes();return}
+  if(f){const k=f.dataset.fm;if(FOOD.has(k)){FOOD.delete(k);delete MEAL[k];saveMeal()}else FOOD.add(k);store.set("food",[...FOOD]);renderMonth();renderDnes();return}
   if(r){closeDnes();setTimeout(()=>$("rem").scrollIntoView({behavior:"smooth"}),30)}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("dnes").classList.contains("open"))closeDnes()});
 const IX={sk:{h1:"Vitaj v aplikácii Spilatex",p1:"Spilatex z Levíc vyrába špeciálne priadze od roku 2005 – pre ochranné odevy, filtre, autá aj šport. Najprv si vyber jazyk.",h2:"Zaškoľovanie a o firme",p2:"Všetko, čo potrebuješ vedieť o práci v Spilatexe, máš v telefóne.",fA:[["▶","Zaškoľovacie videá","Cesta materiálu od balíka po niť a obsluha strojov."],["❓","Kvíz s certifikátom","Over si, čo vieš – po úspešnom kvíze dostaneš potvrdenie."],["📖","Slovník","Odborné výrazy v slovenčine, angličtine, ukrajinčine a filipínčine."],["🏭","O firme","Čo vyrábame, kam ide naša priadza, kvalita a benefity."]],h3:"Pre zamestnancov",p3:"Ktorá je tvoja zmena? Podľa nej ti ukážeme tvoje dni.",fB:[["📅","Kalendár zmien","Ťukni na deň a uvidíš, kto robí."],["🔔","Pripomienky","Zmeny a objednanie obeda do kalendára v telefóne."],["🍽","Obedy","Objednanie cez WEGA a označenie objednaných dní."],["€","Výplata","Orientačný výpočet budúcej výplaty."]],priv:"🔒 Všetko, čo si tu zadáš, ostáva len v tvojom telefóne.",next:"Ďalej",back:"Späť",go:"Začať",again:"Zobraziť úvod znova",crew:"Zmena",cT:"Spilatex",cS:"Špeciálne priadze z Levíc od roku 2005",cV:"Videá",cQ:"Kvíz",cF:"O firme",chT:"Chatuj s kolegami",chS:"Verejný chat, súkromné správy aj GIFy"},
