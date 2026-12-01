@@ -206,6 +206,8 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
   </section>
   <section class="card" id="cont"></section>
   <p class="note" id="foot"></p>
+  <p class="note" id="disc"></p>
+  <p class="note" id="privx"></p>
   <button class="again" id="introAgain"></button>
 </div>
 <nav class="tab" aria-label="Menu"><a href="#cal" id="t2"></a><a href="#cal" id="t3"></a><a href="#" id="t1" class="now" role="button" aria-haspopup="dialog"></a><a href="vyplata.html" id="t4"></a><a href="videa.html" id="t5"></a></nav>
@@ -244,7 +246,7 @@ x:'<path d="M6 6l12 12M18 6L6 18"/>'};
 const svg=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
 const pl=(n,a,b,c)=>n===1?a:n>=2&&n<=4?b:c;
 const TX={
-sk:{title:"Spilatex",crew:"Zmena",prev:"Predchádzajúci mesiac",next:"Ďalší mesiac",
+sk:{disc:"ℹ️ Neoficiálna aplikácia, ktorú vytvoril zamestnanec pre kolegov. Neprevádzkuje ju ani neschválila spoločnosť Spilatex, s.r.o. Záväzné sú vždy oficiálny rozpis a pokyny zamestnávateľa.",privx:"🔒 Ochrana údajov: kalendár, obedy, dovolenka, výplata a nastavenia sa ukladajú len v tvojom telefóne a nikam sa neposielajú. Appka anonymne počíta návštevy (GoatCounter) – bez cookies a bez mena. Chat: meno, zmena a správy idú cez verejnú službu ntfy.sh, kde sa uchovávajú asi 12 hodín.",title:"Spilatex",crew:"Zmena",prev:"Predchádzajúci mesiac",next:"Ďalší mesiac",
 MN:["Január","Február","Marec","Apríl","Máj","Jún","Júl","August","September","Október","November","December"],
 WD:["Po","Ut","St","Št","Pi","So","Ne"],WDL:["Nedeľa","Pondelok","Utorok","Streda","Štvrtok","Piatok","Sobota"],
 date:(d,m)=>d+". "+m+".",pickL:"📅 Zadaj dátum – ako robím v ten deň?",pickE:"Rozpis platí len od 1. 12. 2026 do 31. 12. 2027",today:"Dnes",next1:"Najbližšie",first:"Najbližšie",end:"Koniec rozpisu",
@@ -261,7 +263,7 @@ remN:"Keď zmeníš čas, ťukni znova. Staré udalosti v kalendári sa prepíš
 lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"Vypnuté",
 foot:"Prepísané z papierového rozpisu (december 2026 – december 2027). Pri nejasnostiach platí papierový rozpis.",
 H:{"12-23":"Inventúra – len zoraďovači a majstri","1-1":"Deň vzniku SR","1-6":"Zjavenie Pána","3-26":"Veľký piatok","3-29":"Veľkonočný pondelok","5-1":"Sviatok práce","5-8":"Deň víťazstva","7-5":"Sv. Cyril a Metod","8-29":"Výročie SNP","9-15":"Sedembolestná P. Mária","11-1":"Všetkých svätých","12-24":"Štedrý deň","12-25":"1. sviatok vianočný","12-26":"2. sviatok vianočný"}},
-en:{title:"Spilatex",crew:"Shift",prev:"Previous month",next:"Next month",
+en:{disc:"ℹ️ Unofficial app made by an employee for colleagues. It is not run or approved by Spilatex, s.r.o. The official schedule and your employer's instructions always apply.",privx:"🔒 Privacy: calendar, meals, vacation, pay and settings are stored only on your phone and are never sent anywhere. The app counts visits anonymously (GoatCounter) – no cookies, no names. Chat: your name, shift and messages go through the public service ntfy.sh, where they are kept for about 12 hours.",title:"Spilatex",crew:"Shift",prev:"Previous month",next:"Next month",
 MN:["January","February","March","April","May","June","July","August","September","October","November","December"],
 WD:["Mo","Tu","We","Th","Fr","Sa","Su"],WDL:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
 date:(d,m)=>d+"/"+m,pickL:"📅 Pick a date – what do I work that day?",pickE:"The schedule covers only 1 Dec 2026 – 31 Dec 2027",today:"Today",next1:"Next",first:"Next",end:"End of schedule",
@@ -278,7 +280,7 @@ remN:"If you change a time, tap again. Old events are replaced (in Google Calend
 lead:m=>m<60?m+" min":m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h",none:"Off",
 foot:"Copied from the paper schedule (December 2026 – December 2027). If in doubt, the paper schedule applies.",
 H:{"12-23":"Stocktaking – setters and foremen only","1-1":"Slovak Republic Day","1-6":"Epiphany","3-26":"Good Friday","3-29":"Easter Monday","5-1":"Labour Day","5-8":"Victory Day","7-5":"Sts Cyril and Methodius","8-29":"Slovak National Uprising","9-15":"Our Lady of Sorrows","11-1":"All Saints' Day","12-24":"Christmas Eve","12-25":"Christmas Day","12-26":"St Stephen's Day"}},
-uk:{title:"Spilatex",crew:"Зміна",prev:"Попередній місяць",next:"Наступний місяць",
+uk:{disc:"ℹ️ Неофіційний застосунок, створений працівником для колег. Його не веде і не схвалила компанія Spilatex, s.r.o. Завжди діють офіційний графік і вказівки роботодавця.",privx:"🔒 Захист даних: календар, обіди, відпустка, зарплата й налаштування зберігаються лише у твоєму телефоні й нікуди не надсилаються. Застосунок анонімно рахує відвідування (GoatCounter) – без cookies і без імен. Чат: ім'я, зміна й повідомлення йдуть через публічний сервіс ntfy.sh, де зберігаються приблизно 12 годин.",title:"Spilatex",crew:"Зміна",prev:"Попередній місяць",next:"Наступний місяць",
 MN:["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"],
 WD:["Пн","Вт","Ср","Чт","Пт","Сб","Нд"],WDL:["Неділя","Понеділок","Вівторок","Середа","Четвер","Пʼятниця","Субота"],
 date:(d,m)=>d+"."+m+".",pickL:"📅 Вибери дату – яка в мене зміна того дня?",pickE:"Графік діє лише з 1.12.2026 по 31.12.2027",today:"Сьогодні",next1:"Найближча",first:"Найближча",end:"Кінець графіка",
@@ -295,7 +297,7 @@ remN:"Якщо змінили час, натисніть ще раз. Старі
 lead:m=>m<60?m+" хв":m%60?Math.floor(m/60)+" год "+m%60+" хв":m/60+" год",none:"Вимкнено",
 foot:"Переписано з паперового графіка (грудень 2026 – грудень 2027). У разі сумнівів діє паперовий графік.",
 H:{"12-23":"Інвентаризація – лише наладчики й майстри","1-1":"День Словацької Республіки","1-6":"Богоявлення","3-26":"Страсна пʼятниця","3-29":"Великодній понеділок","5-1":"День праці","5-8":"День перемоги","7-5":"Св. Кирило і Мефодій","8-29":"Річниця СНП","9-15":"Богородиці Семи Скорбот","11-1":"День усіх святих","12-24":"Святвечір","12-25":"Різдво","12-26":"Другий день Різдва"}},
-fil:{title:"Spilatex",crew:"Shift",prev:"Nakaraang buwan",next:"Susunod na buwan",
+fil:{disc:"ℹ️ Hindi opisyal na app na ginawa ng isang empleyado para sa mga kasama. Hindi ito pinapatakbo o inaprubahan ng Spilatex, s.r.o. Ang opisyal na iskedyul at mga tagubilin ng employer ang laging masusunod.",privx:"🔒 Privacy: ang kalendaryo, pagkain, bakasyon, sahod at settings ay naka-save lang sa iyong telepono at hindi ipinapadala kahit saan. Anonymous na binibilang ng app ang mga bisita (GoatCounter) – walang cookies, walang pangalan. Chat: ang pangalan, shift at mga mensahe mo ay dumadaan sa pampublikong serbisyong ntfy.sh, kung saan itinatago ang mga ito nang mga 12 oras.",title:"Spilatex",crew:"Shift",prev:"Nakaraang buwan",next:"Susunod na buwan",
 MN:["Enero","Pebrero","Marso","Abril","Mayo","Hunyo","Hulyo","Agosto","Setyembre","Oktubre","Nobyembre","Disyembre"],
 WD:["Lun","Mar","Miy","Huw","Biy","Sab","Lin"],WDL:["Linggo","Lunes","Martes","Miyerkules","Huwebes","Biyernes","Sabado"],
 date:(d,m)=>d+"/"+m,pickL:"📅 Pumili ng petsa – ano ang shift ko sa araw na iyon?",pickE:"Ang iskedyul ay mula 1 Dis 2026 hanggang 31 Dis 2027 lang",today:"Ngayon",next1:"Susunod",first:"Susunod",end:"Tapos na ang iskedyul",
@@ -356,7 +358,7 @@ function renderStatic(){
   $("go").innerHTML=svg("dl")+"<span>"+esc(T.go)+"</span>";$("remN").textContent=T.remN;$("ok").textContent="";
   
   $("times").innerHTML=["R","D","N"].map(c=>`<div class="trow"><div class="ic ${c}">${svg(c)}</div><label><span class="l" style="margin:0 0 4px;display:block;font-size:12px;color:var(--mut);font-weight:700">${esc(T.names[c])} · ${esc(T.start)}</span><input type="time" id="s-${c}" value="${times[c].s}"></label><label><span style="margin:0 0 4px;display:block;font-size:12px;color:var(--mut);font-weight:700">${esc(T.leadL)}</span><select id="l-${c}">${LEADS.map(m=>`<option value="${m}"${m===leadBy[c]?" selected":""}>${m?esc(T.lead(m)):esc(T.none)}</option>`).join("")}</select></label></div>`).join("");
-  $("foot").textContent=T.foot;
+  $("foot").textContent=T.foot;$("disc").textContent=T.disc;$("privx").textContent=T.privx;
   const D=DNX[lang]||DNX.sk,lb=s=>"<span>"+esc(s)+"</span>";
   $("t2").innerHTML=svg("cal")+lb(D.nav[0]);$("t3").innerHTML=svg("food")+lb(D.nav[1])+(lunchDue()?'<i class="dot" aria-hidden="true"></i>':"");$("t1").innerHTML=svg("clock")+lb(D.nav[2]);
   $("t4").innerHTML='<b class="eu" aria-hidden="true">€</b>'+lb(D.nav[3]);$("t5").innerHTML=svg("video")+lb(D.nav[4]);
