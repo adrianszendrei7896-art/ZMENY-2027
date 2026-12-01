@@ -109,6 +109,12 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .months{display:flex;gap:6px;overflow-x:auto;margin-top:12px;scrollbar-width:none}
 .months button{flex:none;border:1px solid var(--line);background:none;border-radius:20px;min-height:36px;padding:0 13px;font-size:13px;font-weight:700;color:var(--mut)}
 .months button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rem{margin:0 0 10px}
+.remQ{width:100%;gap:8px;border:1px solid #3ee6b833;background:#3ee6b80f;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:14px;padding:7px 12px;min-height:36px;text-align:left;font-size:13px;font-weight:600;color:#e8edf5b3}
+.remQ .bq{color:#3ee6b8b3;display:flex;font-size:15px}.remQ .qt{flex:1;min-width:0}.remQ .qc{color:#3ee6b8;font-weight:800;white-space:nowrap}
+.remQ.set{opacity:.6}.remQ[aria-expanded=true]{display:none}
+.remB{background:#1e283acc;border:1px solid #3ee6b822;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.remB>.row{justify-content:space-between}.remX{border:0;background:none;color:var(--mut);font-size:24px;line-height:1;width:36px;height:36px;border-radius:10px}
 .rem h2{margin:0;font-size:18px;font-weight:800}
 .rem p{font-size:13px;color:var(--mut);margin:6px 0 12px}
 .trow{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
@@ -186,6 +192,18 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
   <section id="xmas" hidden></section><section id="party" hidden></section><section class="firm" id="firmCard"></section>
   <div class="seg crews" id="crews" role="group"></div>
   <div class="hero" id="hero"></div>
+  <section class="rem" id="rem">
+    <button class="remQ row" id="remQ" aria-expanded="false" aria-controls="remBody"><span class="bq" id="bellic"></span><span class="qt" id="remQt"></span><span class="qc" id="remQc"></span></button>
+    <div class="card remB" id="remBody" hidden>
+    <div class="row"><h2 id="remT"></h2><button class="remX" id="remX" aria-label="×">×</button></div>
+    <p id="remC" style="margin:4px 0 8px;font-weight:700;color:var(--mint);font-size:14px"></p><p id="remP"></p>
+    <div id="times"></div>
+    <label class="opt"><input type="checkbox" id="oFood"><span id="oFoodL"></span></label>
+    <button class="go row" id="go"></button>
+    <div class="ok" id="ok" role="status"></div>
+    <p class="note" id="remN"></p>
+    </div>
+  </section>
   <div class="tiles" id="tiles"></div>
   <section class="card" id="cal">
     <div class="row nav"><button id="prev"></button><h2 id="mname"></h2><button id="next"></button></div>
@@ -197,15 +215,6 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
     <label class="pick"><span id="pickL"></span><input type="date" id="pickD" min="2026-12-01" max="2027-12-31"></label><p id="pickE" hidden></p>
   </section>
   <section class="card" id="vacS"></section>
-  <section class="card rem" id="rem">
-    <div class="row"><span style="font-size:22px;color:var(--mint);display:flex" id="bellic"></span><h2 id="remT"></h2></div>
-    <p id="remC" style="margin:4px 0 8px;font-weight:700;color:var(--mint);font-size:14px"></p><p id="remP"></p>
-    <div id="times"></div>
-    <label class="opt"><input type="checkbox" id="oFood"><span id="oFoodL"></span></label>
-    <button class="go row" id="go"></button>
-    <div class="ok" id="ok" role="status"></div>
-    <p class="note" id="remN"></p>
-  </section>
   <section class="card" id="cont"></section>
   <p class="note" id="foot"></p>
   <p class="note" id="disc"></p>
@@ -356,7 +365,7 @@ function renderStatic(){
   $("crews").setAttribute("aria-label",T.crew);
   $("prev").innerHTML=svg("left");$("next").innerHTML=svg("right");
   $("prev").setAttribute("aria-label",T.prev);$("next").setAttribute("aria-label",T.next);
-  $("bellic").innerHTML=svg("bell");$("remT").textContent=T.remT;$("remP").textContent=T.remP;
+  $("bellic").innerHTML=svg("bell");$("remT").textContent=T.remT;remQ();$("remP").textContent=T.remP;
   $("go").innerHTML=svg("dl")+"<span>"+esc(T.go)+"</span>";$("remN").textContent=T.remN;$("ok").textContent="";
   
   $("times").innerHTML=["R","D","N"].map(c=>`<div class="trow"><div class="ic ${c}">${svg(c)}</div><label><span class="l" style="margin:0 0 4px;display:block;font-size:12px;color:var(--mut);font-weight:700">${esc(T.names[c])} · ${esc(T.start)}</span><input type="time" id="s-${c}" value="${times[c].s}"></label><label><span style="margin:0 0 4px;display:block;font-size:12px;color:var(--mut);font-weight:700">${esc(T.leadL)}</span><select id="l-${c}">${LEADS.map(m=>`<option value="${m}"${m===leadBy[c]?" selected":""}>${m?esc(T.lead(m)):esc(T.none)}</option>`).join("")}</select></label></div>`).join("");
@@ -580,9 +589,17 @@ $("times").addEventListener("change",e=>{const [k,c]=e.target.id.split("-");if(k
 $("vacS").addEventListener("input",e=>{if(e.target.id!=="vN"&&e.target.id!=="vP")return;VS[e.target.id==="vN"?"n":"p"]=Math.max(0,parseInt(e.target.value)||0);store.set("vacSet",VS);const f=e.target.id,p=e.target.selectionStart;renderVac();const el=$(f);el.focus();try{el.setSelectionRange(p,p)}catch(x){}});
 for(const [id,k] of [["oFood","food"]])$(id).addEventListener("change",e=>{OPT[k]=e.target.checked;store.set("remOpt",OPT)});
 
+function remQ(){const RQ={sk:["Chceš si nastaviť upozornenie pred zmenou?","Klikni sem ›","Upozornenie pred zmenou je nastavené","Zmeniť ›"],
+en:["Want a reminder before your shift?","Tap here ›","Shift reminder is set","Change ›"],
+uk:["Хочеш нагадування перед зміною?","Натисни тут ›","Нагадування перед зміною налаштовано","Змінити ›"],
+fil:["Gusto mo ba ng paalala bago ang shift?","I-tap dito ›","Naka-set na ang paalala bago ang shift","Baguhin ›"]};const r=RQ[lang]||RQ.sk,d=!!store.get("icsDone",false);$("remQt").textContent=d?r[2]:r[0];$("remQc").textContent=d?r[3]:r[1];$("remQ").classList.toggle("set",d)}
+function openRem(o){$("remBody").hidden=!o;$("remQ").setAttribute("aria-expanded",o);if(o)setTimeout(()=>$("rem").scrollIntoView({behavior:"smooth",block:"start"}),30)}
+$("remQ").addEventListener("click",()=>openRem(true));$("remX").addEventListener("click",()=>openRem(false));
+document.addEventListener("click",e=>{const a=e.target.closest('a[href="#rem"]');if(a){e.preventDefault();openRem(true)}},true);
+addEventListener("hashchange",()=>{if(location.hash==="#rem")openRem(true)});if(location.hash==="#rem")setTimeout(()=>openRem(true),300);
 $("go").addEventListener("click",()=>{
   const txt=makeICS(),name="rozpis-zmien-"+crew+".ics";
-  try{const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(txt);a.download=name;document.body.appendChild(a);a.click();a.remove();$("ok").textContent=T.ok;store.set("icsDone",true)}catch(err){$("ok").textContent="–"}
+  try{const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(txt);a.download=name;document.body.appendChild(a);a.click();a.remove();$("ok").textContent=T.ok;store.set("icsDone",true);remQ()}catch(err){$("ok").textContent="–"}
 });
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{for(const en of es)$("t2").classList.toggle("on",en.isIntersecting)},{rootMargin:"-40% 0px -55% 0px"});io.observe($("cal"))}
 function goDay(m,d,el){month=m;sel=d;renderMonth();closeDnes();setTimeout(()=>$(el||"detail").scrollIntoView({behavior:"smooth",block:"center"}),30)}
@@ -592,7 +609,7 @@ $("dnes").addEventListener("click",e=>{if(e.target.id==="dnes"||e.target.closest
   const g=e.target.closest("[data-go]"),f=e.target.closest("[data-fm]"),r=e.target.closest("[data-rem]");
   if(g){const [m,d]=g.dataset.go.split(",").map(Number);goDay(m,d);return}
   if(f){const k=f.dataset.fm;if(FOOD.has(k)){FOOD.delete(k);delete MEAL[k];saveMeal()}else FOOD.add(k);store.set("food",[...FOOD]);renderMonth();renderDnes();return}
-  if(r){closeDnes();setTimeout(()=>$("rem").scrollIntoView({behavior:"smooth"}),30)}});
+  if(r){closeDnes();openRem(true)}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("dnes").classList.contains("open"))closeDnes()});
 const IX={sk:{h1:"Vitaj v aplikácii Spilatex",p1:"Spilatex z Levíc vyrába špeciálne priadze od roku 2005 – pre ochranné odevy, filtre, autá aj šport. Najprv si vyber jazyk.",h2:"Zaškoľovanie a o firme",p2:"Všetko, čo potrebuješ vedieť o práci v Spilatexe, máš v telefóne.",fA:[["▶","Zaškoľovacie videá","Cesta materiálu od balíka po niť a obsluha strojov."],["❓","Kvíz s certifikátom","Over si, čo vieš – po úspešnom kvíze dostaneš potvrdenie."],["📖","Slovník","Odborné výrazy v slovenčine, angličtine, ukrajinčine a filipínčine."],["🏭","O firme","Čo vyrábame, kam ide naša priadza, kvalita a benefity."]],h3:"Pre zamestnancov",p3:"Ktorá je tvoja zmena? Podľa nej ti ukážeme tvoje dni.",fB:[["📅","Kalendár zmien","Ťukni na deň a uvidíš, kto robí."],["🔔","Pripomienky","Zmeny a objednanie obeda do kalendára v telefóne."],["🍽","Obedy","Objednanie cez WEGA a označenie objednaných dní."],["€","Výplata","Orientačný výpočet budúcej výplaty."]],priv:"🔒 Všetko, čo si tu zadáš, ostáva len v tvojom telefóne.",next:"Ďalej",back:"Späť",go:"Začať",again:"Zobraziť úvod znova",crew:"Zmena",cT:"Spilatex",cS:"Špeciálne priadze z Levíc od roku 2005",cV:"Videá",cQ:"Kvíz",cF:"O firme",chT:"Chatuj s kolegami",chS:"Verejný chat, súkromné správy aj GIFy"},
 en:{h1:"Welcome to the Spilatex app",p1:"Spilatex in Levice has been making special yarns since 2005 – for protective clothing, filters, cars and sportswear. First, choose your language.",h2:"Training and the company",p2:"Everything you need to know about working at Spilatex, right on your phone.",fA:[["▶","Training videos","The path of the material from bale to yarn and machine operation."],["❓","Quiz with certificate","Test what you know – pass the quiz and get a certificate."],["📖","Glossary","Work terms in Slovak, English, Ukrainian and Filipino."],["🏭","About the company","What we make, where our yarn goes, quality and benefits."]],h3:"For employees",p3:"Which shift are you on? We will show your days based on it.",fB:[["📅","Shift calendar","Tap a day to see who is working."],["🔔","Reminders","Shifts and meal ordering in your phone calendar."],["🍽","Meals","Order via WEGA and mark the days you ordered."],["€","Pay","An estimate of your next pay."]],priv:"🔒 Everything you enter here stays only on your phone.",next:"Next",back:"Back",go:"Start",again:"Show the intro again",crew:"Shift",cT:"Spilatex",cS:"Special yarns from Levice since 2005",cV:"Videos",cQ:"Quiz",cF:"Company",chT:"Chat with colleagues",chS:"Public chat, private messages and GIFs"},
