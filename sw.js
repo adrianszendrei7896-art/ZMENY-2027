@@ -1,4 +1,4 @@
-const C="zmeny-v26";
+const C="zmeny-v27";
 const FILES=["./","./index.html","./vyplata.html","./videa.html","./chat.html","./install.html","./manifest.json","./icon-192_1.png","./icon-512_1.png","./icon-maskable_1.png","./apple-touch-icon.png",
 "./video-bale-sk.jpg","./video-bale-en.jpg","./video-cesta-sk.jpg","./video-cesta-en.jpg","./video-obsluha-sk.jpg","./video-obsluha-en.jpg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>{})))));self.skipWaiting()});

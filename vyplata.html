@@ -62,13 +62,22 @@ details summary::after{content:" ▾";color:var(--mut)}
 #wiz .hint{background:#3ee6b812;border:1px solid #3ee6b855;color:#bff5e6;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600}
 #wiz .nx{margin-top:auto;min-height:54px;border:0;border-radius:16px;background:var(--mint);color:var(--mintT);font-weight:800;font-size:17px}
 #wiz .bk{border:0;background:none;color:var(--mut);font-weight:700;min-height:44px}
+.card.set{border:1px solid #3ee6b855;background:#3ee6b80d}
+.card.set summary{display:flex;align-items:center;gap:12px;min-height:44px}
+.card.set summary::after{content:"▾";margin-left:auto;color:var(--mint);font-size:18px;transition:transform .2s}
+.card.set details[open] summary::after{transform:rotate(180deg)}
+.card.set summary b{display:block;font-size:17px}
+.card.set summary small{display:block;font-size:12px;color:#bff5e6;font-weight:600;line-height:1.35}
+.gear{flex:none;width:40px;height:40px;border-radius:12px;background:var(--mint);color:var(--mintT);display:grid;place-items:center;font-size:22px}
+.gbtn{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid #3ee6b855;background:#3ee6b81a;color:var(--mint);font-size:20px;display:grid;place-items:center}
+@keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px var(--mint)}}.card.set.fl{animation:flash 1.2s}
 </style>
 <script data-goatcounter="https://spilatex.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div id="wiz" role="dialog" aria-modal="true" aria-labelledby="wzH"><div class="in" id="wzBox"></div></div>
 <div class="wrap">
-  <div class="row head" style="justify-content:space-between;gap:12px"><div><small><a class="back" href="./" data-i="back"></a></small><h1 data-i="h1"></h1></div><div class="seg lang" id="lang" role="group" aria-label="Language"><button data-l="sk">SK</button><button data-l="en">EN</button><button data-l="uk">UA</button><button data-l="fil">FIL</button></div></div>
+  <div class="row head" style="justify-content:space-between;gap:12px"><div><small><a class="back" href="./" data-i="back"></a></small><h1 data-i="h1"></h1></div><div class="row" style="gap:8px;flex:none"><button class="gbtn" id="setGo" aria-controls="setC"><span aria-hidden="true">⚙</span></button><div class="seg lang" id="lang" role="group" aria-label="Language"><button data-l="sk">SK</button><button data-l="en">EN</button><button data-l="uk">UA</button><button data-l="fil">FIL</button></div></div></div>
   <div class="months" id="months"></div>
 
   <div class="hero">
@@ -80,6 +89,28 @@ details summary::after{content:" ▾";color:var(--mut)}
   <div class="warn" role="note"><span aria-hidden="true" style="font-size:18px;line-height:1">⚠</span><div data-h="warn1"></div></div>
   <div class="warn" role="note" style="background:#3ee6b812;border-color:#3ee6b855;color:#bff5e6"><span aria-hidden="true" style="font-size:18px;line-height:1">🔒</span><div data-h="warn2"></div></div>
   <button class="btn main" id="wizBtn" style="margin:0 0 12px"></button>
+  <section class="card set" id="setC">
+    <details id="setD">
+      <summary><span class="gear" aria-hidden="true">⚙</span><span><b data-i="setS"></b><small data-i="setHint"></small></span></summary>
+      <p class="n" style="margin-top:8px"><span data-i="setP"></span> <b id="sy"></b>.</p>
+      <div class="fields">
+        <div class="f"><label for="s_rate" data-i="l_s_rate"></label><input id="s_rate" inputmode="decimal"></div>
+        <div class="f"><label for="s_hluk" data-i="l_s_hluk"></label><input id="s_hluk" inputmode="decimal"></div>
+        <div class="f"><label for="s_avg" data-i="l_s_avg"></label><input id="s_avg" inputmode="decimal"></div>
+        <div class="f"><label for="s_shift" data-i="l_s_shift"></label><input id="s_shift" inputmode="decimal"></div>
+        <div class="f"><label for="y_noc" data-i="l_y_noc"></label><input id="y_noc" inputmode="decimal"></div>
+        <div class="f"><label for="y_so" data-i="l_y_so"></label><input id="y_so" inputmode="decimal"></div>
+        <div class="f"><label for="y_ne" data-i="l_y_ne"></label><input id="y_ne" inputmode="decimal"></div>
+        <div class="f"><label for="y_nczd" data-i="l_y_nczd"></label><input id="y_nczd" inputmode="decimal"></div>
+        <div class="f"><label for="s_mas" data-i="l_s_mas"></label><input id="s_mas" inputmode="decimal"></div>
+        <div class="f"><label for="s_cena" data-i="l_s_cena"></label><input id="s_cena" inputmode="decimal"></div>
+        <div class="f wide"><label for="s_bon" data-i="l_s_bon"></label><input id="s_bon" inputmode="decimal"></div>
+        <div class="f"><label for="s_dds" data-i="l_s_dds"></label><input id="s_dds" inputmode="decimal"></div>
+        <div class="f"><label for="s_ddsF" data-i="l_s_ddsF"></label><input id="s_ddsF" inputmode="decimal"></div>
+        <label class="f wide" style="display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:600"><input type="checkbox" id="s_ddsP" style="width:20px;height:20px;min-height:0;accent-color:#3ee6b8;flex:none;margin:2px 0 0"><span data-i="l_s_ddsP"></span></label>
+      </div>
+    </details>
+  </section>
 
   <section class="card">
     <h2 data-i="mH"></h2>
@@ -127,28 +158,6 @@ details summary::after{content:" ▾";color:var(--mut)}
     <div id="year"></div>
   </section>
 
-  <section class="card">
-    <details>
-      <summary data-i="setS"></summary>
-      <p class="n" style="margin-top:8px"><span data-i="setP"></span> <b id="sy"></b>.</p>
-      <div class="fields">
-        <div class="f"><label for="s_rate" data-i="l_s_rate"></label><input id="s_rate" inputmode="decimal"></div>
-        <div class="f"><label for="s_hluk" data-i="l_s_hluk"></label><input id="s_hluk" inputmode="decimal"></div>
-        <div class="f"><label for="s_avg" data-i="l_s_avg"></label><input id="s_avg" inputmode="decimal"></div>
-        <div class="f"><label for="s_shift" data-i="l_s_shift"></label><input id="s_shift" inputmode="decimal"></div>
-        <div class="f"><label for="y_noc" data-i="l_y_noc"></label><input id="y_noc" inputmode="decimal"></div>
-        <div class="f"><label for="y_so" data-i="l_y_so"></label><input id="y_so" inputmode="decimal"></div>
-        <div class="f"><label for="y_ne" data-i="l_y_ne"></label><input id="y_ne" inputmode="decimal"></div>
-        <div class="f"><label for="y_nczd" data-i="l_y_nczd"></label><input id="y_nczd" inputmode="decimal"></div>
-        <div class="f"><label for="s_mas" data-i="l_s_mas"></label><input id="s_mas" inputmode="decimal"></div>
-        <div class="f"><label for="s_cena" data-i="l_s_cena"></label><input id="s_cena" inputmode="decimal"></div>
-        <div class="f wide"><label for="s_bon" data-i="l_s_bon"></label><input id="s_bon" inputmode="decimal"></div>
-        <div class="f"><label for="s_dds" data-i="l_s_dds"></label><input id="s_dds" inputmode="decimal"></div>
-        <div class="f"><label for="s_ddsF" data-i="l_s_ddsF"></label><input id="s_ddsF" inputmode="decimal"></div>
-        <label class="f wide" style="display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:600"><input type="checkbox" id="s_ddsP" style="width:20px;height:20px;min-height:0;accent-color:#3ee6b8;flex:none;margin:2px 0 0"><span data-i="l_s_ddsP"></span></label>
-      </div>
-    </details>
-  </section>
 
   <section class="card">
     <h2 data-i="privH"></h2>
@@ -184,7 +193,7 @@ warn1:"<b>Výpočet je len orientačný.</b> Skutočná výplata sa môže líš
 warn2:"<b style=\"color:var(--mint)\">Tvoje údaje vidíš len ty.</b> Každý, kto appku používa, vidí iba svoje vlastné údaje. Ukladajú sa len v jeho telefóne a nikto iný k nim nemá prístup, ani kolegovia, ani autor appky.",
 mH:"Tento mesiac zadávaš ty",mP:"Kým nepoznáš sumy, predvyplní sa minulý mesiac.",l_qlp:"QLP (€)",l_odm:"Mesačná odmena (€)",l_extra:"13. / 14. plat, prémia alebo iný príjem (€)",extra:"13. / 14. plat, prémia",l_s_ddsP:"Spilatex prispieva na 3. pilier 2 % z hrubej mzdy (ak máš zmluvu) – vyrátať automaticky",l_ot:"Nadčas (hodiny)",l_otSo:"z toho v sobotu (h)",l_otNe:"z toho v nedeľu (h)",l_obedy:"Obedy (počet)",
 hH:"Hodiny",crewL:"Z ktorej zmeny načítať pracovné hodiny",l_h:"Odpracované (h)",l_hN:"Noc (h)",l_hSo:"Sobota (h)",l_hNe:"Nedeľa (h)",l_hSv:"Sviatok (h)",l_hDov:"Dovolenka (h)",fromSched:"Načítať hodiny z rozpisu zmien",
-tH:"Rozpis ako na páske",pH:"Sporenie – 3. pilier",setS:"Nastavenia",setP:"Zadávaš raz. Príplatky sú pre rok",
+tH:"Rozpis ako na páske",pH:"Sporenie – 3. pilier",setS:"Nastavenia",setHint:"Sadzba, príplatky, stravné, 3. pilier – zmeníš ich kedykoľvek, aj neskôr.",setGo:"Nastavenia",setP:"Zadávaš raz. Príplatky sú pre rok",
 l_s_rate:"Hodinovka (€/h)",l_s_hluk:"Hluk (€/h)",l_s_avg:"Priemer z pásky (€/h)",l_s_shift:"Platené h na zmenu",l_y_noc:"Noc (€/h)",l_y_so:"Sobota (€/h)",l_y_ne:"Nedeľa (€/h)",l_y_nczd:"Nezdaniteľná časť (€)",l_s_mas:"Masáže a pod. (€)",l_s_cena:"Zrážka za 1 obed (€)",l_s_bon:"Daňový bonus na deti (€ mesačne)",l_s_dds:"3. pilier – ja (€/mes.)",l_s_ddsF:"3. pilier – firma (€/mes.)",
 privH:"Súkromie",privP:"Údaje sú viditeľné len pre každého zvlášť. Ukladajú sa iba v tomto telefóne a nikam sa neposielajú, takže k nim nikto iný nemá prístup, ani kolegovia, ani autor appky.",
 wipe:"Vymazať všetky moje údaje",wipe2:"Naozaj? Ťukni znova a všetko sa vymaže",
@@ -202,7 +211,7 @@ warn1:"<b>This is only an estimate.</b> Your actual pay may differ. Your payslip
 warn2:"<b style=\"color:var(--mint)\">Only you can see your data.</b> Everyone who uses the app sees only their own data. It is stored only on their phone and nobody else can access it, not coworkers and not the app's author.",
 mH:"You enter this month",mP:"Until you know the amounts, last month's values are filled in.",l_qlp:"QLP (€)",l_odm:"Monthly bonus (€)",l_extra:"13th / 14th salary, bonus or other income (€)",extra:"13th / 14th salary, bonus",l_s_ddsP:"Spilatex pays 2% of gross pay into the 3rd pillar (if you have a contract) – calculate automatically",l_ot:"Overtime (hours)",l_otSo:"of which Saturday (h)",l_otNe:"of which Sunday (h)",l_obedy:"Lunches (count)",
 hH:"Hours",crewL:"Load working hours from shift",l_h:"Worked (h)",l_hN:"Night (h)",l_hSo:"Saturday (h)",l_hNe:"Sunday (h)",l_hSv:"Public holiday (h)",l_hDov:"Vacation (h)",fromSched:"Load hours from the shift schedule",
-tH:"Breakdown like on the payslip",pH:"Savings – 3rd pillar",setS:"Settings",setP:"Enter once. Premiums are for",
+tH:"Breakdown like on the payslip",pH:"Savings – 3rd pillar",setS:"Settings",setHint:"Hourly rate, premiums, meals, 3rd pillar – change them any time, even later.",setGo:"Settings",setP:"Enter once. Premiums are for",
 l_s_rate:"Hourly rate (€/h)",l_s_hluk:"Noise allowance (€/h)",l_s_avg:"Average from payslip (€/h)",l_s_shift:"Paid hours per shift",l_y_noc:"Night (€/h)",l_y_so:"Saturday (€/h)",l_y_ne:"Sunday (€/h)",l_y_nczd:"Tax-free allowance (€)",l_s_mas:"Massages etc. (€)",l_s_cena:"Deduction per lunch (€)",l_s_bon:"Child tax bonus (€ per month)",l_s_dds:"3rd pillar – me (€/month)",l_s_ddsF:"3rd pillar – employer (€/month)",
 privH:"Privacy",privP:"Each person's data is visible only to them. It is stored only on this phone and never sent anywhere, so nobody else can access it, not coworkers and not the app's author.",
 wipe:"Delete all my data",wipe2:"Sure? Tap again to delete everything",
@@ -220,7 +229,7 @@ warn1:"<b>Розрахунок лише орієнтовний.</b> Фактич
 warn2:"<b style=\"color:var(--mint)\">Ваші дані бачите лише ви.</b> Кожен, хто користується застосунком, бачить лише свої дані. Вони зберігаються тільки в його телефоні, і ніхто інший не має до них доступу — ні колеги, ні автор застосунку.",
 mH:"Цього місяця вводите ви",mP:"Поки не знаєте суми, підставляються дані минулого місяця.",l_qlp:"QLP (€)",l_odm:"Місячна премія (€)",l_extra:"13-та / 14-та зарплата, премія чи інший дохід (€)",extra:"13-та / 14-та зарплата, премія",l_s_ddsP:"Spilatex сплачує в 3-й стовп 2 % від брутто (якщо є договір) – рахувати автоматично",l_ot:"Понаднормові (год)",l_otSo:"з них у суботу (год)",l_otNe:"з них у неділю (год)",l_obedy:"Обіди (кількість)",
 hH:"Години",crewL:"З якої зміни завантажити робочі години",l_h:"Відпрацьовано (год)",l_hN:"Ніч (год)",l_hSo:"Субота (год)",l_hNe:"Неділя (год)",l_hSv:"Свято (год)",l_hDov:"Відпустка (год)",fromSched:"Завантажити години з графіка змін",
-tH:"Розбивка як у розрахунковому листку",pH:"Заощадження – 3-й стовп",setS:"Налаштування",setP:"Вводите один раз. Доплати на рік",
+tH:"Розбивка як у розрахунковому листку",pH:"Заощадження – 3-й стовп",setS:"Налаштування",setHint:"Ставка, доплати, харчування, 3-й стовп – змінюйте будь-коли, навіть пізніше.",setGo:"Налаштування",setP:"Вводите один раз. Доплати на рік",
 l_s_rate:"Погодинна ставка (€/год)",l_s_hluk:"Доплата за шум (€/год)",l_s_avg:"Середній заробіток з листка (€/год)",l_s_shift:"Оплачувані год за зміну",l_y_noc:"Ніч (€/год)",l_y_so:"Субота (€/год)",l_y_ne:"Неділя (€/год)",l_y_nczd:"Неоподатковувана сума (€)",l_s_mas:"Масажі тощо (€)",l_s_cena:"Утримання за 1 обід (€)",l_s_bon:"Податковий бонус на дітей (€ на місяць)",l_s_dds:"3-й стовп – я (€/міс.)",l_s_ddsF:"3-й стовп – фірма (€/міс.)",
 privH:"Конфіденційність",privP:"Дані бачить лише кожен сам. Вони зберігаються тільки в цьому телефоні й нікуди не надсилаються, тож ніхто інший не має до них доступу — ні колеги, ні автор застосунку.",
 wipe:"Видалити всі мої дані",wipe2:"Точно? Натисніть ще раз, і все буде видалено",
@@ -238,7 +247,7 @@ warn1:"<b>Tantiya lang ang kalkulasyong ito.</b> Maaaring iba ang aktuwal na sah
 warn2:"<b style=\"color:var(--mint)\">Ikaw lang ang nakakakita ng iyong data.</b> Bawat gumagamit ng app ay sarili lang niyang data ang nakikita. Nakaimbak lang ito sa kanyang telepono at walang ibang may access dito — hindi ang mga katrabaho, hindi rin ang gumawa ng app.",
 mH:"Ikaw ang maglalagay ngayong buwan",mP:"Habang hindi mo pa alam ang halaga, gagamitin ang data noong nakaraang buwan.",l_qlp:"QLP (€)",l_odm:"Buwanang bonus (€)",l_extra:"13th / 14th month pay, bonus o iba pang kita (€)",extra:"13th / 14th month pay, bonus",l_s_ddsP:"Nagbabayad ang Spilatex ng 2 % ng gross sa 3rd pillar (kung may kontrata) – kalkulahin nang awtomatiko",l_ot:"Overtime (oras)",l_otSo:"dito, tuwing Sabado (oras)",l_otNe:"dito, tuwing Linggo (oras)",l_obedy:"Tanghalian (bilang)",
 hH:"Mga oras",crewL:"Mula sa aling shift kukunin ang mga oras ng trabaho",l_h:"Oras na nagtrabaho",l_hN:"Gabi (oras)",l_hSo:"Sabado (oras)",l_hNe:"Linggo (oras)",l_hSv:"Holiday (oras)",l_hDov:"Bakasyon (oras)",fromSched:"Kunin ang mga oras mula sa iskedyul ng shift",
-tH:"Detalye gaya ng sa payslip",pH:"Ipon – 3rd pillar",setS:"Mga setting",setP:"Isang beses mo lang ilalagay. Mga dagdag-bayad para sa taon",
+tH:"Detalye gaya ng sa payslip",pH:"Ipon – 3rd pillar",setS:"Mga setting",setHint:"Rate kada oras, dagdag-bayad, pagkain, 3rd pillar – mababago mo anumang oras.",setGo:"Mga setting",setP:"Isang beses mo lang ilalagay. Mga dagdag-bayad para sa taon",
 l_s_rate:"Rate kada oras (€/oras)",l_s_hluk:"Dagdag dahil sa ingay (€/oras)",l_s_avg:"Average na kita mula sa payslip (€/oras)",l_s_shift:"Bayad na oras kada shift",l_y_noc:"Gabi (€/oras)",l_y_so:"Sabado (€/oras)",l_y_ne:"Linggo (€/oras)",l_y_nczd:"Halagang hindi binubuwisan (€)",l_s_mas:"Masahe at iba pa (€)",l_s_cena:"Kaltas kada tanghalian (€)",l_s_bon:"Tax bonus para sa mga anak (€ kada buwan)",l_s_dds:"3rd pillar – ako (€/buwan)",l_s_ddsF:"3rd pillar – kompanya (€/buwan)",
 privH:"Privacy",privP:"Bawat isa ay sarili lang niyang data ang nakikita. Nakaimbak lang ito sa teleponong ito at hindi ipinapadala kahit saan, kaya walang ibang may access — hindi ang mga katrabaho, hindi rin ang gumawa ng app.",
 wipe:"Burahin ang lahat ng aking data",wipe2:"Sigurado ka? I-tap ulit at mabubura ang lahat",
@@ -352,7 +361,7 @@ function render(){
 }
 function applyLang(){
   document.documentElement.lang=lang==="uk"?"uk":lang;document.title=T.title;
-  document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=T[el.dataset.i]});
+  document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=T[el.dataset.i]});$("setGo").setAttribute("aria-label",T.setGo);$("setGo").title=T.setGo;
   document.querySelectorAll("[data-h]").forEach(el=>{el.innerHTML=T[el.dataset.h]});
   for(const b of $("lang").children)b.setAttribute("aria-pressed",b.dataset.l===lang);
   ask=false;
@@ -424,6 +433,7 @@ $("wiz").addEventListener("input",e=>{const id=e.target.dataset.w;if(!id)return;
 $("wiz").addEventListener("change",e=>{const id=e.target.dataset.w;if(!id||e.target.type!=="checkbox")return;const el=$(id);el.checked=e.target.checked;el.dispatchEvent(new Event("input",{bubbles:true}))});
 $("wiz").addEventListener("click",e=>{const b=e.target.closest("[data-wn]");if(!b)return;if(b.dataset.wn==="done"){store.set("vy_wiz",true);if(!store.get("vy_set",null))store.set("vy_set",S);$("wiz").style.display="none";document.body.style.overflow="";scrollTo(0,0);return}wst=+b.dataset.wn;wizRender();$("wiz").scrollTop=0});
 $("wizBtn").addEventListener("click",wizOpen);
+$("setGo").addEventListener("click",()=>{const c=$("setC");$("setD").open=true;c.scrollIntoView({behavior:"smooth",block:"start"});c.classList.remove("fl");void c.offsetWidth;c.classList.add("fl")});
 applyLang();render();
 $("wizBtn").textContent=(WZ[lang]||WZ.sk).btn;if(!store.get("vy_wiz",false)&&!store.get("vy_set",null))wizOpen();
 const cm=$("months").querySelector("[aria-current=true]");if(cm)$("months").scrollLeft=cm.offsetLeft-80;
