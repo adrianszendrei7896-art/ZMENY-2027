@@ -93,6 +93,18 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .legend span{display:flex;align-items:center;gap:5px}
 .detail{margin-top:12px}
 .detail h3{margin:0 0 8px;font-size:15px;font-weight:800}
+.whoL{display:flex;flex-direction:column;gap:6px}
+.whoL .wr{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:8px 10px}
+.whoL .wr.me{box-shadow:inset 0 0 0 2px var(--mint)}
+.whoL .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:17px}
+.whoL .wt b{display:block;font-size:15px;font-weight:800}.whoL .wt span{display:block;font-size:13px;color:var(--mut);font-weight:700}
+.whoL .wc{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:150px}
+.whoL .wc i{font-style:normal;font-weight:800;font-size:14px;min-width:30px;height:30px;padding:0 8px;border-radius:9px;display:grid;place-items:center;background:var(--deep);color:var(--ink)}
+.whoL .wc i.on{background:var(--mint);color:#fff}
+#cal .whoL .ic.R{background:#3ee6b8}#cal .whoL .ic.D{background:#3d8bff}#cal .whoL .ic.N{background:#2c3e63}#cal .whoL .ic.X{color:#9aa4b5;background:#e6eaf1}
+.jt{margin:-4px 0 14px;padding:12px 14px}.jt h2{margin:0 0 2px;font-size:15px;font-weight:800}.jt p{margin:0 0 10px;font-size:12px;color:var(--mut);font-weight:600}
+.jt .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.jt label span{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:0 0 4px}
+.jt .rs{margin-top:8px;background:none;border:0;color:var(--mint);font:inherit;font-size:13px;font-weight:700;padding:6px 0}
 .who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .who div{background:var(--card);border-radius:14px;padding:8px 2px;text-align:center}
 .who div.me{box-shadow:inset 0 0 0 2px var(--mint)}
@@ -191,6 +203,7 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
   </div>
   <section id="xmas" hidden></section><section id="party" hidden></section><section class="firm" id="firmCard"></section>
   <div class="seg crews" id="crews" role="group"></div>
+  <section class="card jt" id="jt" hidden></section>
   <div class="hero" id="hero"></div>
   <section class="rem" id="rem">
     <button class="remQ row" id="remQ" aria-expanded="false" aria-controls="remBody"><span class="bq" id="bellic"></span><span class="qt" id="remQt"></span><span class="qc" id="remQc"></span></button>
@@ -347,7 +360,9 @@ const cell=(m,d,cr)=>P[m][CREWS.indexOf(cr)][d-1];
 const work=c=>"RDNS".includes(c);
 const kind=c=>c==="d"?"V":work(c)?c:"X";
 const label=c=>c==="d"?T.vac:c==="-"?T.shut:c==="."?T.free:T.names[c];
-const tr=c=>times[c]?times[c].s+" – "+times[c].e:"";
+let timesJ=store.get("timesJ",null);
+const tm=(c,cr=crew)=>cr==="J"&&timesJ&&c==="R"?timesJ:times[c];
+const tr=(c,cr=crew)=>{const t=tm(c,cr);return t?t.s+" – "+t.e:""};
 const yOf=i=>i===0?2026:2027,mOf=i=>i===0?12:i,LAST=12;
 const now=new Date(),ny=now.getFullYear(),nmo=now.getMonth()+1;
 const nowI=ny===2026&&nmo===12?0:ny===2027?nmo:-1,inY=nowI>=0;
@@ -374,7 +389,10 @@ function renderStatic(){
   $("t2").innerHTML=svg("cal")+lb(D.nav[0]);$("t3").innerHTML=svg("food")+lb(D.nav[1])+(lunchDue()?'<i class="dot" aria-hidden="true"></i>':"");$("t1").innerHTML=svg("clock")+lb(D.nav[2]);
   $("t4").innerHTML='<b class="eu" aria-hidden="true">€</b>'+lb(D.nav[3]);$("t5").innerHTML=svg("video")+lb(D.nav[4]);
 }
-function renderCrews(){$("crews").innerHTML=[...CREWS].map(c=>`<button data-c="${c}" aria-pressed="${c===crew}">${esc(cn(c))}</button>`).join("")}
+const JTX={sk:{h:"Moja pracovná doba",p:"Nastav si, kedy začínaš a končíš. Platí pre tvoje zmeny, pripomienky aj kalendár.",s:"Začiatok",e:"Koniec",r:"Obnoviť 06:00 – 14:00"},en:{h:"My working hours",p:"Set when you start and finish. Used for your shifts, reminders and calendar.",s:"Start",e:"End",r:"Reset to 06:00 – 14:00"},uk:{h:"Мій робочий час",p:"Вкажіть, коли починаєте й закінчуєте. Діє для змін, нагадувань і календаря.",s:"Початок",e:"Кінець",r:"Скинути на 06:00 – 14:00"},fil:{h:"Oras ng trabaho ko",p:"Itakda kung kailan ka nagsisimula at natatapos. Para sa shift, paalala at kalendaryo.",s:"Simula",e:"Tapos",r:"Ibalik sa 06:00 – 14:00"}};
+function renderJT(){const el=$("jt");if(crew!=="J"){el.hidden=true;return}el.hidden=false;const J=JTX[lang]||JTX.sk,t=tm("R","J");
+  el.innerHTML=`<h2>🕒 ${esc(J.h)}</h2><p>${esc(J.p)}</p><div class="g"><label><span>${esc(J.s)}</span><input type="time" id="jS" value="${t.s}"></label><label><span>${esc(J.e)}</span><input type="time" id="jE" value="${t.e}"></label></div>${timesJ?`<button class="rs" id="jR">${esc(J.r)}</button>`:""}`}
+function renderCrews(){renderJT();$("crews").innerHTML=[...CREWS].map(c=>`<button data-c="${c}" aria-pressed="${c===crew}">${esc(cn(c))}</button>`).join("")}
 function offRun(m,d){let n=0;iter(m,d,(m2,d2)=>{if(work(cell(m2,d2,crew).c))return n>0;n++});return n}
 function renderHero(){
   if(ny>2027){$("hero").innerHTML=`<div class="nm">${esc(T.end)}</div>`;$("tiles").innerHTML="";return}
@@ -423,6 +441,9 @@ const dkey=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+Str
 const idxOf=(y,mo)=>y===2026&&mo===12?0:y===2027?mo:-1;
 function deadline(m,d){const dt=DT(m,d),wd=dt.getDay(),x=new Date(dt);
   if(wd===6||wd===0)x.setDate(dt.getDate()-(wd===6?2:3));else x.setDate(dt.getDate()-1);x.setHours(20,0,0,0);return x}
+function whoHtml(m,d){const G=[];for(const c of CREWS){const x=cell(m,d,c).c,k=kind(x),w=work(x)&&x!=="S",t=w?tm(x,c):null,key=w?k+t.s+t.e:k==="V"?"V":x==="S"?"S":"X";let g=G.find(z=>z.key===key);if(!g){g={key,k,x,t,cs:[]};G.push(g)}g.cs.push(c)}
+  const ord=g=>g.t?(g.k==="N"?2000:0)+ +g.t.s.replace(":",""):g.key==="S"?3000:g.key==="V"?4000:5000;G.sort((a,b)=>ord(a)-ord(b));
+  return `<div class="whoL">${G.map(g=>`<div class="wr${g.cs.includes(crew)?" me":""}"><div class="ic ${g.k}">${g.k==="X"?"–":svg(g.k)}</div><div class="wt"><b>${esc(g.key==="X"?T.free:label(g.x))}</b>${g.t?`<span>${g.t.s} – ${g.t.e}</span>`:""}</div><div class="wc">${g.cs.map(c=>`<i class="${c===crew?"on":""}">${esc(c==="J"?cn(c):c)}</i>`).join("")}</div></div>`).join("")}</div>`}
 function dayExtra(){const k=fk(month,sel),dl=deadline(month,sel),late=dl<new Date(),ot=OTL[k]||0;
   return `<p class="dl${late?" late":""}">${late?esc(T.dlLate):esc(T.dlB)+": "+T.WDL[dl.getDay()]+" "+T.date(dl.getDate(),dl.getMonth()+1)+" 20:00"}</p>
   <div class="fbtns"><button data-v="1" class="${VAC.has(k)?"on":""}">${esc(VAC.has(k)?T.vacOn:T.vacOff)}</button><button data-p="1" class="${PN.has(k)?"on":""}">${esc(PN.has(k)?T.pnOn:T.pnOff)}</button></div>
@@ -475,7 +496,7 @@ function renderDetail(){
   const el=$("detail");
   if(!sel){el.innerHTML=`<p class="note" style="margin:0">${esc(T.tap)}</p>`;return}
   const dt=DT(month,sel),hol=T.H[mOf(month)+"-"+sel];
-  el.innerHTML=`<h3>${T.WDL[dt.getDay()]} ${T.date(sel,mOf(month))}${hol?" · "+esc(hol):""}</h3><div class="who">${[...CREWS].map(c=>{const x=cell(month,sel,c),k=kind(x.c);return `<div class="${c===crew?"me":""}"><span>${esc(cn(c))}</span><div class="ic ${k}">${k==="X"?"–":svg(k)}</div><span>${esc(label(x.c))}${work(x.c)&&x.c!=="S"?"<br>"+tr(x.c):""}</span></div>`}).join("")}</div>`+(work(cell(month,sel,crew).c)?`<a class="food" href="http://195.168.48.250/stravovanie/index.php?lng=${lang==="en"||lang==="fil"?"en":"sk"}" target="_blank" rel="noopener"><span class="fi" aria-hidden="true">🍽</span><span>${esc(T.food)} · ${T.date(sel,mOf(month))}<small>${esc(T.foodS)}</small></span></a><div class="fbtns"><button data-f="day" class="${FOOD.has(fk(month,sel))?"on":""}">${esc(FOOD.has(fk(month,sel))?T.fOn:T.fOff)}</button><button data-f="week">${esc(weekDays(month,sel).every(([m,d])=>FOOD.has(fk(m,d)))?T.fWkOff:T.fWk)}</button></div><p class="note" style="margin:10px 2px 4px">${esc(ML[lang]||ML.sk)}</p><div class="mls">${"ABCDE".split("").map(x=>`<button data-ml="${x}" class="${MEAL[fk(month,sel)]===x?"on":""}" aria-pressed="${MEAL[fk(month,sel)]===x}">${x}</button>`).join("")}</div>${dayExtra()}`:"");
+  el.innerHTML=`<h3>${T.WDL[dt.getDay()]} ${T.date(sel,mOf(month))}${hol?" · "+esc(hol):""}</h3>${whoHtml(month,sel)}`+(work(cell(month,sel,crew).c)?`<a class="food" href="http://195.168.48.250/stravovanie/index.php?lng=${lang==="en"||lang==="fil"?"en":"sk"}" target="_blank" rel="noopener"><span class="fi" aria-hidden="true">🍽</span><span>${esc(T.food)} · ${T.date(sel,mOf(month))}<small>${esc(T.foodS)}</small></span></a><div class="fbtns"><button data-f="day" class="${FOOD.has(fk(month,sel))?"on":""}">${esc(FOOD.has(fk(month,sel))?T.fOn:T.fOff)}</button><button data-f="week">${esc(weekDays(month,sel).every(([m,d])=>FOOD.has(fk(m,d)))?T.fWkOff:T.fWk)}</button></div><p class="note" style="margin:10px 2px 4px">${esc(ML[lang]||ML.sk)}</p><div class="mls">${"ABCDE".split("").map(x=>`<button data-ml="${x}" class="${MEAL[fk(month,sel)]===x?"on":""}" aria-pressed="${MEAL[fk(month,sel)]===x}">${x}</button>`).join("")}</div>${dayExtra()}`:"");
   {const pc=month===0&&partyOn(sel);if(pc)el.insertAdjacentHTML("beforeend",`<p class="note" style="font-size:13px;color:var(--mint);font-weight:700">🎄 ${esc(PXl().t)} · ${esc(pName(pc))} · ${PARTY[pc][1]}</p>`)}
 }
 function renderStats(){
@@ -495,7 +516,7 @@ function makeICS(){
     L.push("BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+stamp,"SUMMARY:"+label(c)+" ("+cn(crew)+")");
     if(c==="S"){const e=DT(m,d+1);L.push("DTSTART;VALUE=DATE:"+yOf(m)+p2(mOf(m))+p2(d),"DTEND;VALUE=DATE:"+e.getFullYear()+p2(e.getMonth()+1)+p2(e.getDate()),"TRANSP:TRANSPARENT")}
     else{
-      const [sh,smin]=times[c].s.split(":").map(Number),[eh,emin]=times[c].e.split(":").map(Number);
+      const [sh,smin]=tm(c).s.split(":").map(Number),[eh,emin]=tm(c).e.split(":").map(Number);
       const st=new Date(yOf(m),mOf(m)-1,d,sh,smin),en=new Date(yOf(m),mOf(m)-1,d,eh,emin);if(en<=st)en.setDate(en.getDate()+1);
       const f=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())+"T"+p2(x.getHours())+p2(x.getMinutes())+"00";
       L.push("DTSTART:"+f(st),"DTEND:"+f(en));
@@ -521,7 +542,7 @@ fil:{nav:["Kalendaryo","Pagkain","Ngayon","Sahod","Video"],close:"Isara",has:"Sh
 const WEGA=()=>"http://195.168.48.250/stravovanie/index.php?lng="+(lang==="en"||lang==="fil"?"en":"sk");
 function dayRef(x){const i=idxOf(x.getFullYear(),x.getMonth()+1);return i>=0&&i<=LAST?{m:i,d:x.getDate()}:null}
 const isWork=(m,d)=>work(cell(m,d,crew).c)&&!AWAY(fk(m,d));
-function shiftIv(m,d){const c=cell(m,d,crew).c;if(!"RDN".includes(c)||AWAY(fk(m,d)))return null;const [sh,smn]=times[c].s.split(":").map(Number),[eh,emn]=times[c].e.split(":").map(Number);const st=new Date(yOf(m),mOf(m)-1,d,sh,smn),en=new Date(yOf(m),mOf(m)-1,d,eh,emn);if(en<=st)en.setDate(en.getDate()+1);return {c,st,en}}
+function shiftIv(m,d){const c=cell(m,d,crew).c;if(!"RDN".includes(c)||AWAY(fk(m,d)))return null;const [sh,smn]=tm(c).s.split(":").map(Number),[eh,emn]=tm(c).e.split(":").map(Number);const st=new Date(yOf(m),mOf(m)-1,d,sh,smn),en=new Date(yOf(m),mOf(m)-1,d,eh,emn);if(en<=st)en.setDate(en.getDate()+1);return {c,st,en}}
 function startRef(x){let s=dayRef(x);if(!s&&x<DT(0,1))s={m:0,d:1};return s}
 function nextWork(x){const s=startRef(x);let r=null;if(s)iter(s.m,s.d,(m,d)=>{if(isWork(m,d)){r={m,d};return true}});return r}
 function nextLunch(){const n=new Date(),s=startRef(n);let r=null;if(s)iter(s.m,s.d,(m,d)=>{if(isWork(m,d)&&deadline(m,d)>n){r={m,d};return true}});return r}
@@ -567,6 +588,8 @@ const RC={sk:c=>`Pre tvoju zmenu ${c}: telefón ťa upozorní len na tvoje rann�
 function renderRemC(){$("remC").textContent=(RC[lang]||RC.sk)(crew==="J"?cn(crew):crew);$("go").innerHTML=svg("dl")+"<span>"+esc(T.go)+" · "+esc(cn(crew))+"</span>"}
 function all(){$("pickL").textContent=T.pickL;$("pickE").textContent=T.pickE;renderStatic();mine();renderLegend();renderCont();$("oFood").checked=OPT.food;$("oFoodL").textContent=T.oFood;$("introAgain").textContent=(IX[lang]||IX.sk).again;renderFirmCard()}
 $("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;T=TX[lang];store.set("lang",lang);all();netB()});
+$("jt").addEventListener("change",()=>{const s0=$("jS").value,e0=$("jE").value;if(!s0||!e0)return;timesJ={s:s0,e:e0};store.set("timesJ",timesJ);renderJT();renderHero();renderDetail();renderDnes()});
+$("jt").addEventListener("click",e=>{if(e.target.id!=="jR")return;timesJ=null;try{localStorage.removeItem("timesJ")}catch(x){}renderJT();renderHero();renderDetail();renderDnes()});
 $("crews").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;crew=b.dataset.c;store.set("crew",crew);mine()});
 $("detail").addEventListener("click",e=>{const v=e.target.closest("[data-v]"),o=e.target.closest("[data-o]"),pb=e.target.closest("[data-p]");
   if(sel&&v){const k=fk(month,sel);VAC.has(k)?VAC.delete(k):(VAC.add(k),PN.delete(k));store.set("vac",[...VAC]);store.set("pn",[...PN]);renderMonth();renderVac();return}
