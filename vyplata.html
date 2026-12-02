@@ -107,6 +107,7 @@ details summary::after{content:" ▾";color:var(--mut)}
         <div class="f"><label for="y_nczd" data-i="l_y_nczd"></label><input id="y_nczd" inputmode="decimal"></div>
         <div class="f"><label for="s_mas" data-i="l_s_mas"></label><input id="s_mas" inputmode="decimal"></div>
         <div class="f"><label for="s_cena" data-i="l_s_cena"></label><input id="s_cena" inputmode="decimal"></div>
+        <div class="f wide"><label for="s_hrr" data-i="l_s_hrr"></label><input id="s_hrr" inputmode="decimal"><p class="note" data-i="hrrN" style="margin:4px 2px 0"></p></div>
         <div class="f wide"><label for="s_bon" data-i="l_s_bon"></label><input id="s_bon" inputmode="decimal"></div>
         <div class="f"><label for="s_dds" data-i="l_s_dds"></label><input id="s_dds" inputmode="decimal"></div>
         <div class="f"><label for="s_ddsF" data-i="l_s_ddsF"></label><input id="s_ddsF" inputmode="decimal"></div>
@@ -200,12 +201,12 @@ tH:"Rozpis ako na páske",pH:"Sporenie – 3. pilier",setS:"Nastavenia",setHint:
 l_s_rate:"Hodinovka (€/h)",l_s_hluk:"Hluk (€/h)",l_s_avg:"Priemer z pásky (€/h)",l_s_shift:"Platené h na zmenu",l_y_noc:"Noc (€/h)",l_y_so:"Sobota (€/h)",l_y_ne:"Nedeľa (€/h)",l_y_nczd:"Nezdaniteľná časť (€)",l_s_mas:"Masáže a pod. (€)",l_s_cena:"Zrážka za 1 obed (€)",l_s_bon:"Daňový bonus na deti (€ mesačne)",l_s_dds:"3. pilier – ja (€/mes.)",l_s_ddsF:"3. pilier – firma (€/mes.)",
 privH:"Súkromie",privP:"Údaje sú viditeľné len pre každého zvlášť. Ukladajú sa iba v tomto telefóne a nikam sa neposielajú, takže k nim nikto iný nemá prístup, ani kolegovia, ani autor appky.",
 wipe:"Vymazať všetky moje údaje",wipe2:"Naozaj? Ťukni znova a všetko sa vymaže",
-foot:"Všetky sumy sú orientačné. Appka nepočíta PN, OČR, neplatené voľno, exekúcie ani iné zrážky. Záväzná je vždy výplatná páska od zamestnávateľa.",
+foot:"Všetky sumy sú orientačné. Náhradu pri PN počíta podľa zákona (1.–3. deň 25 %, 4.–14. deň 55 %). Appka nepočíta OČR, neplatené voľno, exekúcie ani iné zrážky. Záväzná je vždy výplatná páska od zamestnávateľa.",
 crew:"Zmena",MN:["jan","feb","mar","apr","máj","jún","júl","aug","sep","okt","nov","dec"],MNL:["január","február","marec","apríl","máj","jún","júl","august","september","október","november","december"],
 hlbl:"Na účet (orientačne)",hnote:(c,h)=>"Predvyplnené z rozpisu zmeny "+c+" ("+h+" h na zmenu). Ak niečo nesedí, prepíš to.",
 hod:"Hodinová mzda",otM:"Mzda za nadčas",otP:"Nadčasový príplatok 50 %",avg50:"50 % priemeru",so:"Príplatok za sobotu",ne:"Príplatok za nedeľu",noc:"Príplatok za noc",sv:"Príplatok za sviatok",avg100:"100 % priemeru",dov:"Náhrada za dovolenku",avgW:"priemer",hluk:"Hluk",odm:"Mesačná odmena",
 ddsF:"Príspevok firmy na 3. pilier",ddsFs:"ide rovno na tvoj účet v DDS, nie na výplatu",
-OD:["Zdravotné poistenie","Nemocenské poistenie","Starobné poistenie","Invalidné poistenie","Poistenie v nezamestnanosti"],of:"z",
+OD:["Zdravotné poistenie","Nemocenské poistenie","Starobné poistenie","Invalidné poistenie","Poistenie v nezamestnanosti"],of:"z",l_s_hrr:"Hrubá mzda za minulý rok (€) – na výpočet PN",hrrN:"Nájdeš ju na páske za december alebo v ročnom zúčtovaní. Ak ju nezadáš, appka ju odhadne z bežného mesiaca.",pnR:"Náhrada pri PN",pnD:n=>n===1?"deň":n<5?"dni":"dní",dvz:"z denného základu",est:"odhad",spR:"Nemocenské od Sociálnej poisťovne",spS:" od 15. dňa PN – chodí zvlášť, nie vo výplate",
 tax:"Preddavok na daň",bonus:"bonus",strav:"Stravné",obedov:"obedov",ddsMe:"3. pilier – môj príspevok",ddsMes:"ide na tvoj účet v DDS",pay:"Na účet",
 pil:(t,m,f,y,r)=>`<b>Do 3. piliera tento mesiac: ${t}</b> (ty ${m} + firma ${f}). Za rok to je ${y}. Svoje príspevky si v ročnom zúčtovaní alebo daňovom priznaní odpočítaš zo základu dane, najviac 180 € ročne. Vráti sa ti tak až <b>${r}</b>.`,
 yH:"Prehľad za rok",yP:"Odhad podľa rozpisu a toho, čo si zadal. Svetlejšie mesiace sú len odhad.",yTot:"Spolu za rok 2027",yRef:"Z 3. piliera sa ti v ročnom zúčtovaní vráti až",otNote:" Nadčasy sú načítané zo zápisov v rozpise.",pilOff:"Sporenie v 3. pilieri si zapneš v nastaveniach."},
@@ -218,12 +219,12 @@ tH:"Breakdown like on the payslip",pH:"Savings – 3rd pillar",setS:"Settings",s
 l_s_rate:"Hourly rate (€/h)",l_s_hluk:"Noise allowance (€/h)",l_s_avg:"Average from payslip (€/h)",l_s_shift:"Paid hours per shift",l_y_noc:"Night (€/h)",l_y_so:"Saturday (€/h)",l_y_ne:"Sunday (€/h)",l_y_nczd:"Tax-free allowance (€)",l_s_mas:"Massages etc. (€)",l_s_cena:"Deduction per lunch (€)",l_s_bon:"Child tax bonus (€ per month)",l_s_dds:"3rd pillar – me (€/month)",l_s_ddsF:"3rd pillar – employer (€/month)",
 privH:"Privacy",privP:"Each person's data is visible only to them. It is stored only on this phone and never sent anywhere, so nobody else can access it, not coworkers and not the app's author.",
 wipe:"Delete all my data",wipe2:"Sure? Tap again to delete everything",
-foot:"All amounts are estimates. The app does not include sick leave, family care leave (OČR), unpaid leave, wage garnishments or other deductions. Your employer's payslip always applies.",
+foot:"All amounts are estimates. Sick-leave pay is calculated by law (days 1–3: 25%, days 4–14: 55%). The app does not include family care leave (OČR), unpaid leave, wage garnishments or other deductions. Your employer's payslip always applies.",
 crew:"Shift",MN:["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],MNL:["January","February","March","April","May","June","July","August","September","October","November","December"],
 hlbl:"To your account (estimate)",hnote:(c,h)=>"Filled in from shift "+c+"'s schedule ("+h+" h per shift). If something is off, change it.",
 hod:"Hourly wage",otM:"Overtime pay",otP:"Overtime premium 50%",avg50:"50% of average",so:"Saturday premium",ne:"Sunday premium",noc:"Night premium",sv:"Public holiday premium",avg100:"100% of average",dov:"Vacation pay",avgW:"average",hluk:"Noise allowance",odm:"Monthly bonus",
 ddsF:"Employer's 3rd pillar contribution",ddsFs:"goes straight to your pension savings account, not into your pay",
-OD:["Health insurance","Sickness insurance","Old-age insurance","Disability insurance","Unemployment insurance"],of:"of",
+OD:["Health insurance","Sickness insurance","Old-age insurance","Disability insurance","Unemployment insurance"],of:"of",l_s_hrr:"Gross pay last year (€) – for sick-leave pay",hrrN:"You'll find it on your December payslip or in the annual tax settlement. If you leave it empty, the app estimates it from a normal month.",pnR:"Sick-leave pay",pnD:"days",dvz:"of daily base",est:"estimate",spR:"Sickness benefit from Social Insurance",spS:" from day 15 of sick leave – paid separately, not in your pay",
 tax:"Income tax advance",bonus:"bonus",strav:"Meals",obedov:"lunches",ddsMe:"3rd pillar – my contribution",ddsMes:"goes to your pension savings account",pay:"To your account",
 pil:(t,m,f,y,r)=>`<b>To the 3rd pillar this month: ${t}</b> (you ${m} + employer ${f}). That is ${y} a year. You can deduct your own contributions from your tax base in the annual tax settlement or tax return, up to €180 a year. That gets you up to <b>${r}</b> back.`,
 yH:"Year overview",yP:"Estimate from the schedule and what you entered. Lighter months are only estimates.",yTot:"Total for 2027",yRef:"Your 3rd pillar gets you back up to",otNote:" Overtime is loaded from your entries in the schedule.",pilOff:"Turn on 3rd pillar savings in Settings."},
@@ -236,12 +237,12 @@ tH:"Розбивка як у розрахунковому листку",pH:"За
 l_s_rate:"Погодинна ставка (€/год)",l_s_hluk:"Доплата за шум (€/год)",l_s_avg:"Середній заробіток з листка (€/год)",l_s_shift:"Оплачувані год за зміну",l_y_noc:"Ніч (€/год)",l_y_so:"Субота (€/год)",l_y_ne:"Неділя (€/год)",l_y_nczd:"Неоподатковувана сума (€)",l_s_mas:"Масажі тощо (€)",l_s_cena:"Утримання за 1 обід (€)",l_s_bon:"Податковий бонус на дітей (€ на місяць)",l_s_dds:"3-й стовп – я (€/міс.)",l_s_ddsF:"3-й стовп – фірма (€/міс.)",
 privH:"Конфіденційність",privP:"Дані бачить лише кожен сам. Вони зберігаються тільки в цьому телефоні й нікуди не надсилаються, тож ніхто інший не має до них доступу — ні колеги, ні автор застосунку.",
 wipe:"Видалити всі мої дані",wipe2:"Точно? Натисніть ще раз, і все буде видалено",
-foot:"Усі суми орієнтовні. Застосунок не враховує лікарняні, догляд за членом сім'ї (OČR), неоплачувану відпустку, стягнення та інші утримання. Завжди діє розрахунковий листок від роботодавця.",
+foot:"Усі суми орієнтовні. Лікарняні рахуються за законом (1–3 день 25 %, 4–14 день 55 %). Застосунок не враховує догляд за членом сім'ї (OČR), неоплачувану відпустку, стягнення та інші утримання. Завжди діє розрахунковий листок від роботодавця.",
 crew:"Зміна",MN:["січ","лют","бер","кві","тра","чер","лип","сер","вер","жов","лис","гру"],MNL:["січень","лютий","березень","квітень","травень","червень","липень","серпень","вересень","жовтень","листопад","грудень"],
 hlbl:"На рахунок (орієнтовно)",hnote:(c,h)=>"Заповнено з графіка зміни "+c+" ("+h+" год за зміну). Якщо щось не так, виправте.",
 hod:"Погодинна оплата",otM:"Оплата понаднормових",otP:"Доплата за понаднормові 50 %",avg50:"50 % середнього",so:"Доплата за суботу",ne:"Доплата за неділю",noc:"Доплата за нічну роботу",sv:"Доплата за свято",avg100:"100 % середнього",dov:"Відпускні",avgW:"середній",hluk:"Доплата за шум",odm:"Місячна премія",
 ddsF:"Внесок фірми в 3-й стовп",ddsFs:"йде прямо на ваш пенсійний рахунок у DDS, а не в зарплату",
-OD:["Медичне страхування","Страхування на випадок хвороби","Пенсійне страхування","Страхування на інвалідність","Страхування на випадок безробіття"],of:"з",
+OD:["Медичне страхування","Страхування на випадок хвороби","Пенсійне страхування","Страхування на інвалідність","Страхування на випадок безробіття"],of:"з",l_s_hrr:"Брутто за минулий рік (€) – для лікарняних",hrrN:"Знайдете в листку за грудень або в річному розрахунку податку. Якщо не введете, застосунок оцінить її за звичайним місяцем.",pnR:"Лікарняні від роботодавця",pnD:"дн.",dvz:"від денної бази",est:"оцінка",spR:"Лікарняні від Соціальної страхової",spS:" з 15-го дня – виплачуються окремо, не в зарплаті",
 tax:"Аванс податку",bonus:"бонус",strav:"Харчування",obedov:"обідів",ddsMe:"3-й стовп – мій внесок",ddsMes:"йде на ваш пенсійний рахунок у DDS",pay:"На рахунок",
 pil:(t,m,f,y,r)=>`<b>У 3-й стовп цього місяця: ${t}</b> (ви ${m} + фірма ${f}). За рік це ${y}. Свої внески можна відрахувати з податкової бази в річному перерахунку або податковій декларації, максимум 180 € на рік. Так вам повернеться до <b>${r}</b>.`,
 yH:"Огляд за рік",yP:"Оцінка за графіком і тим, що ви ввели. Світліші місяці – лише оцінка.",yTot:"Разом за 2027 рік",yRef:"Із 3-го стовпа в річному перерахунку повернеться до",otNote:" Понаднормові завантажено з ваших записів у графіку.",pilOff:"Заощадження в 3-му стовпі вмикаються в налаштуваннях."},
@@ -254,12 +255,12 @@ tH:"Detalye gaya ng sa payslip",pH:"Ipon – 3rd pillar",setS:"Mga setting",setH
 l_s_rate:"Rate kada oras (€/oras)",l_s_hluk:"Dagdag dahil sa ingay (€/oras)",l_s_avg:"Average na kita mula sa payslip (€/oras)",l_s_shift:"Bayad na oras kada shift",l_y_noc:"Gabi (€/oras)",l_y_so:"Sabado (€/oras)",l_y_ne:"Linggo (€/oras)",l_y_nczd:"Halagang hindi binubuwisan (€)",l_s_mas:"Masahe at iba pa (€)",l_s_cena:"Kaltas kada tanghalian (€)",l_s_bon:"Tax bonus para sa mga anak (€ kada buwan)",l_s_dds:"3rd pillar – ako (€/buwan)",l_s_ddsF:"3rd pillar – kompanya (€/buwan)",
 privH:"Privacy",privP:"Bawat isa ay sarili lang niyang data ang nakikita. Nakaimbak lang ito sa teleponong ito at hindi ipinapadala kahit saan, kaya walang ibang may access — hindi ang mga katrabaho, hindi rin ang gumawa ng app.",
 wipe:"Burahin ang lahat ng aking data",wipe2:"Sigurado ka? I-tap ulit at mabubura ang lahat",
-foot:"Tantiya lang ang lahat ng halaga. Hindi kasama sa app ang sick leave, pag-aalaga sa kapamilya (OČR), unpaid leave, garnishment at iba pang kaltas. Ang payslip mula sa employer ang laging masusunod.",
+foot:"Tantiya lang ang lahat ng halaga. Kinakalkula ang sick leave ayon sa batas (araw 1–3: 25%, araw 4–14: 55%). Hindi kasama sa app ang pag-aalaga sa kapamilya (OČR), unpaid leave, garnishment at iba pang kaltas. Ang payslip mula sa employer ang laging masusunod.",
 crew:"Shift",MN:["Ene","Peb","Mar","Abr","May","Hun","Hul","Ago","Set","Okt","Nob","Dis"],MNL:["Enero","Pebrero","Marso","Abril","Mayo","Hunyo","Hulyo","Agosto","Setyembre","Oktubre","Nobyembre","Disyembre"],
 hlbl:"Matatanggap sa account (tantiya)",hnote:(c,h)=>"Kinuha mula sa iskedyul ng shift "+c+" ("+h+" oras kada shift). Kung may mali, itama ito.",
 hod:"Bayad kada oras",otM:"Bayad sa overtime",otP:"Dagdag sa overtime 50 %",avg50:"50 % ng average",so:"Dagdag tuwing Sabado",ne:"Dagdag tuwing Linggo",noc:"Dagdag sa night work",sv:"Dagdag tuwing holiday",avg100:"100 % ng average",dov:"Bayad sa bakasyon",avgW:"average",hluk:"Dagdag dahil sa ingay",odm:"Buwanang bonus",
 ddsF:"Ambag ng kompanya sa 3rd pillar",ddsFs:"diretso sa iyong pension account sa DDS, hindi sa sahod",
-OD:["Health insurance","Sickness insurance","Old-age pension insurance","Disability insurance","Unemployment insurance"],of:"mula sa",
+OD:["Health insurance","Sickness insurance","Old-age pension insurance","Disability insurance","Unemployment insurance"],of:"mula sa",l_s_hrr:"Gross na sahod noong nakaraang taon (€) – para sa sick leave",hrrN:"Makikita mo ito sa payslip ng Disyembre o sa taunang tax settlement. Kung hindi mo ilalagay, tatantiyahin ito ng app mula sa karaniwang buwan.",pnR:"Bayad sa sick leave",pnD:"araw",dvz:"ng daily base",est:"tantiya",spR:"Sickness benefit mula sa Social Insurance",spS:" mula ika-15 araw – hiwalay na binabayaran, wala sa sahod",
 tax:"Paunang buwis (tax advance)",bonus:"bonus",strav:"Pagkain",obedov:"tanghalian",ddsMe:"3rd pillar – ambag ko",ddsMes:"napupunta sa iyong pension account sa DDS",pay:"Sa account",
 pil:(t,m,f,y,r)=>`<b>Sa 3rd pillar ngayong buwan: ${t}</b> (ikaw ${m} + kompanya ${f}). Sa isang taon, ${y} ito. Maaari mong ibawas ang sarili mong ambag sa tax base sa annual tax settlement o tax return, hanggang 180 € kada taon. Kaya maaaring maibalik sa iyo ang hanggang <b>${r}</b>.`,
 yH:"Buod ng taon",yP:"Tantiya batay sa iskedyul at sa inilagay mo. Ang mas maputlang buwan ay tantiya lang.",yTot:"Kabuuan para sa 2027",yRef:"Mula sa 3rd pillar, maaaring maibalik sa annual tax settlement ang hanggang",otNote:" Kinuha ang overtime mula sa mga tala mo sa iskedyul.",pilOff:"I-on ang ipon sa 3rd pillar sa mga setting."}};
@@ -282,11 +283,11 @@ const cn=c=>c==="J"?(JN[lang]||JN.sk):T.crew+" "+c;
 
 const VACS=new Set(store.get("vac",[]));
 const PNS=new Set(store.get("pn",[]));
-function fromSchedule(mo){
+function fromSchedule(mo,noPN){
   if(mo.i==null)return null;
   const row=parse(DATA[mo.i][CREWS.indexOf(crew)]),h=S.shift;let o={h:0,hN:0,hSo:0,hNe:0,hSv:0,hDov:0,obedy:0};
   row.forEach((c,d)=>{const wd=new Date(mo.y,mo.m-1,d+1).getDay();
-    if("RDNS".includes(c)&&PNS.has(mo.k+"-"+String(d+1).padStart(2,"0")))return;
+    if(!noPN&&"RDNS".includes(c)&&PNS.has(mo.k+"-"+String(d+1).padStart(2,"0")))return;
     if("RDNS".includes(c)&&VACS.has(mo.k+"-"+String(d+1).padStart(2,"0"))){o.hDov+=h;return}
     if("RDNS".includes(c))o.obedy++;
     if("RDN".includes(c)){o.h+=h;if(c==="N")o.hN+=h;if(wd===6)o.hSo+=h;if(wd===0)o.hNe+=h}
@@ -298,11 +299,24 @@ function fromSchedule(mo){
 function monthData(idx){
   const mo=MONTHS[idx];let d=M[mo.k];
   if(!d){let prev=null;for(let j=idx-1;j>=0&&!prev;j--)if(M[MONTHS[j].k]&&!M[MONTHS[j].k].est)prev=M[MONTHS[j].k];d=Object.assign({qlp:prev?prev.qlp:"",odm:prev?prev.odm:"",ot:0,otSo:0,otNe:0,est:true},fromSchedule(mo)||{h:0,hN:0,hSo:0,hNe:0,hSv:0,hDov:0})}
-  return applyOT(d,mo);
+  d.mi=idx;return applyOT(d,mo);
 }
 function otLog(mo){const L=store.get("otlog",{}),o={ot:0,otSo:0,otNe:0,n:0};for(const k in L)if(k.startsWith(mo.k+"-")){const [y,m,dd]=k.split("-").map(Number),wd=new Date(y,m-1,dd).getDay(),h=+L[k]||0;o.ot+=h;o.n++;if(wd===6)o.otSo+=h;if(wd===0)o.otNe+=h}return o}
 function applyOT(d,mo){const o=otLog(mo);if(o.n){d.ot=o.ot;d.otSo=o.otSo;d.otNe=o.otNe}return d}
-function calc(d,yr){
+
+function codeAt(y,m,d){const mi=MONTHS.findIndex(x=>x.y===y&&x.m===m);if(mi<0)return "";const r=parse(DATA[MONTHS[mi].i][CREWS.indexOf(crew)]);return r[d-1]||""}
+const fk=(y,m,d)=>y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+function pnDays(){const out={};let run=0,gap=[];for(let t=new Date(2026,11,1);t<=new Date(2027,11,31);t.setDate(t.getDate()+1)){const y=t.getFullYear(),m=t.getMonth()+1,d=t.getDate(),k=fk(y,m,d);
+  if(PNS.has(k)){if(run&&gap.length){for(const g of gap){run++;out[g]=run}}gap=[];run++;out[k]=run}
+  else if(run){const c=codeAt(y,m,d);if(!"RDNSd".includes(c)&&!VACS.has(k)&&gap.length<5)gap.push(k);else{run=0;gap=[]}}}
+  return out}
+function pnPay(idx,yr){const mo=MONTHS[idx],P=pnDays();let n1=0,n2=0,n3=0;for(const k in P)if(k.startsWith(mo.k+"-")){const n=P[k];if(n<=3)n1++;else if(n<=14)n2++;else n3++}
+  if(!n1&&!n2&&!n3)return null;
+  let base=num(S.hrr),est=false;if(!base){const d0=Object.assign({},monthData(idx),fromSchedule(mo,true));base=r2((calc(d0,yr,true).g+num(S.mas))*12);est=true}
+  const dvz=Math.floor(base/365*10000+1e-6)/10000,a=cl2(dvz*0.25),b=cl2(dvz*0.55);
+  return {n1,n2,n3,dvz,est,emp:r2(n1*a+n2*b),sp:r2(n3*b),a,b}}
+const dn=n=>typeof T.pnD==="function"?T.pnD(n):T.pnD;
+function calc(d,yr,noPN){
   const Y=S.y[yr]||S.y[2027];
   const L=[];const add=(t,sub,v)=>{L.push([t,sub,v]);return v};
   const ot=num(d.ot);
@@ -322,18 +336,21 @@ function calc(d,yr){
   g+=add(T.odm,"",cl2(num(d.odm)));
   if(num(d.extra))g+=add(T.extra,"",cl2(num(d.extra)));
   g=r2(g);
-  const dds=d.noDds?0:num(S.dds),ddsF=d.noDds?0:(S.ddsP?r2(r2(g)*0.02):num(S.ddsF));
-  const vz=r2(g+S.mas),vzZ=r2(vz+ddsF);
+  const PP=noPN||d.mi==null?null:pnPay(d.mi,yr),pnv=PP?PP.emp:0;
+  if(PP&&PP.emp)add(T.pnR,[PP.n1?PP.n1+" "+dn(PP.n1)+" × 25 %":"",PP.n2?PP.n2+" "+dn(PP.n2)+" × 55 %":""].filter(Boolean).join(" + ")+" "+T.dvz+" "+eur(PP.dvz)+(PP.est?" ("+T.est+")":""),PP.emp);
+  const gW=g;g=r2(g+pnv);
+  const dds=d.noDds?0:num(S.dds),ddsF=d.noDds?0:(S.ddsP?r2(gW*0.02):num(S.ddsF));
+  const vz=r2(gW+S.mas),vzZ=r2(vz+ddsF);
   const od=[[0,5,vzZ],[1,1.4,vz],[2,4,vz],[3,3,vz],[4,1,vz]].map(([n,p,b])=>[n,p,fl2(b*p/100),b]);
   const odv=r2(od.reduce((a,x)=>a+x[2],0));
-  const zd=Math.max(0,r2(vz+ddsF-odv-Y.nczd));
+  const zd=Math.max(0,r2(vz+ddsF+pnv-odv-Y.nczd));
   const B=BANDS[yr]||BANDS[2027],R=[19,25,30,35];let dan=0,lo=0;const parts=[];
   [...B,Infinity].forEach((hi,i)=>{const p=Math.min(zd,hi)-lo;if(p>0){dan+=p*R[i]/100;parts.push(R[i]+" % "+T.of+" "+eur(r2(p)))}lo=hi});
   const tax=r2(fl2(dan)-num(S.bon));
   const net=r2(g-odv-tax);
   const cena=d.cena!=null?num(d.cena):S.cena;const strav=d.strav!=null&&d.strav!==""?num(d.strav):r2(num(d.obedy)*cena);
   const pay=r2(net-strav-dds);
-  return {L,g,vz,vzZ,od,odv,zd,tax,parts,net,pay,strav,cena,dds,ddsF};
+  return {L,g,vz,vzZ,od,odv,zd,tax,parts,net,pay,strav,cena,dds,ddsF,PP};
 }
 let ask=false;
 const FIELDS=["qlp","odm","ot","otSo","otNe","obedy","extra","h","hN","hSo","hNe","hSv","hDov"];
@@ -353,12 +370,13 @@ function render(){
   t+=c.od.map(([n,p,v,b])=>`<tr class="neg"><td>${T.OD[n]}<small>${p} % ${T.of} ${eur(b)}</small></td><td>−${eur(v)}</td></tr>`).join("");
   t+=`<tr class="neg"><td>${T.tax}<small>${c.parts.join(" + ")||"0"}${S.bon?" − "+T.bonus+" "+eur(S.bon):""}</small></td><td>${c.tax<0?"+"+eur(-c.tax):"−"+eur(c.tax)}</td></tr>`;
   t+=`<tr class="sum"><td>${T.net}</td><td>${eur(c.net)}</td></tr>`;
+  if(c.PP&&c.PP.sp)t+=`<tr><td>${T.spR}<small>${c.PP.n3} ${dn(c.PP.n3)}${T.spS}</small></td><td style="color:var(--mint)">~ ${eur(c.PP.sp)}</td></tr>`;
   t+=`<tr class="neg"><td>${T.strav}${d.strav!=null&&d.strav!==""?"":`<small>${num(d.obedy)} ${T.obedov} × ${c.cena}</small>`}</td><td>−${eur(c.strav)}</td></tr>${c.dds?`<tr class="neg"><td>${T.ddsMe}<small>${T.ddsMes}</small></td><td>−${eur(c.dds)}</td></tr>`:""}<tr class="sum"><td>${T.pay}</td><td>${eur(c.pay)}</td></tr>`;
   $("tbl").innerHTML=t;
   $("pil").innerHTML=c.dds||c.ddsF?T.pil(eur(r2(c.dds+c.ddsF)),eur(c.dds),eur(c.ddsF),eur(r2(12*(c.dds+c.ddsF))),eur(r2(Math.min(12*c.dds,180)*0.19))):T.pilOff;
   $("sy").textContent=mo.y;
   const Y=S.y[mo.y]||S.y[2027];
-  for(const k of ["rate","hluk","avg","shift","mas","cena","bon","dds","ddsF"])if(document.activeElement!==$("s_"+k))$("s_"+k).value=S[k]??"";
+  for(const k of ["rate","hluk","avg","shift","mas","cena","bon","dds","ddsF","hrr"])if(document.activeElement!==$("s_"+k))$("s_"+k).value=S[k]??"";
   $("s_ddsP").checked=!!S.ddsP;$("s_ddsF").disabled=!!S.ddsP;if(S.ddsP&&document.activeElement!==$("s_ddsF"))$("s_ddsF").value=c.ddsF;
   for(const k of ["noc","so","ne","nczd"])if(document.activeElement!==$("y_"+k))$("y_"+k).value=Y[k];
 }
