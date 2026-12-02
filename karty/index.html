@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0d12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Moje karty">
+<title>Moje karty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a modern phone wallet — calm, glossy, fast at the till
+   IDEA: a stack of plastic cards in a dark wallet, each in its shop's colour
+   PICTURE: the cards themselves, glossy gradients with a chip and monogram
+   COLOUR and TYPE: near-black ground with a violet–cyan glow; shop colours on the cards; Outfit
+   LAYOUT: logo header, two-column card grid; tap = one card big with barcode, open-app button below */
+:root{color-scheme:dark;--bg:#0c0d12;--ink:#f5f6fa;--mut:#8d91a3;--line:rgba(255,255,255,.09);--panel:rgba(255,255,255,.055);--acc:#7c5cff;--acc2:#22d3ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,rgba(124,92,255,.22),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(34,211,238,.13),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:14px;margin:4px 0 22px}
+.logo{width:52px;height:52px;flex:none;border-radius:15px;box-shadow:0 8px 24px rgba(124,92,255,.35)}
+.ttl{flex:1}
+h1{font-size:30px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
+.sub{color:var(--mut);font-size:14px;margin-top:3px}
+.ib{min-width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:0 14px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ib svg{width:20px;height:20px}
+.ib:focus-visible,.btn:focus-visible,.tile:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{position:relative;aspect-ratio:1.586;border-radius:20px;border:0;cursor:pointer;text-align:left;padding:13px 14px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px -8px var(--sh,rgba(0,0,0,.6));transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s;animation:pop .35s both}
+.tile:hover{transform:translateY(-3px)}
+.tile:active{transform:scale(.96)}
+.tile::before{content:"";position:absolute;width:140%;aspect-ratio:1;right:-75%;top:-80%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);pointer-events:none}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.14),transparent 40%);pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mono{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--c);display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.chip{width:26px;height:19px;border-radius:5px;background:linear-gradient(135deg,#f5d77a,#c99a2e);opacity:.9;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.tile .nm{font-weight:700;font-size:clamp(17px,4.6vw,21px);line-height:1.1;letter-spacing:-.01em}
+.tile .st{font-size:13px;opacity:.8;letter-spacing:.06em;margin-top:2px}
+.tile.empty .st{letter-spacing:0;display:inline-flex;align-items:center;gap:4px}
+.add{background:transparent!important;border:1.5px dashed rgba(255,255,255,.18);color:var(--mut);box-shadow:none;align-items:center;justify-content:center;font-weight:600;gap:6px}
+.add::before,.add::after{display:none}
+.add .plus{width:36px;height:36px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:22px;color:var(--ink)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.note{color:var(--mut);font-size:13px;margin-top:22px;display:flex;align-items:flex-start;gap:8px}
+.note i{width:8px;height:8px;border-radius:50%;background:var(--mut);margin-top:6px;flex:none}
+.note.ok i{background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.15)}
+.warn{background:rgba(255,176,32,.12);color:#ffd58a;border:1px solid rgba(255,176,32,.25);border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:14px;display:none}
+.view{position:fixed;inset:0;background:radial-gradient(800px 500px at 50% -10%,var(--glow,rgba(124,92,255,.25)),transparent 65%),var(--bg);overflow-y:auto;display:none;z-index:5}
+.view.on{display:block;animation:up .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@media(prefers-reduced-motion:reduce){.view.on,.tile{animation:none;transition:none}}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.bar h2{font-size:20px;margin:0;flex:1;line-height:1.1;font-weight:600;text-align:center}
+.face{position:relative;border-radius:24px;padding:18px;color:#fff;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 24px 50px -16px var(--sh,rgba(0,0,0,.7))}
+.face::before{content:"";position:absolute;width:120%;aspect-ratio:1;right:-60%;top:-70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.2),transparent);pointer-events:none}
+.fhead{display:flex;align-items:center;gap:10px;margin:0 0 14px;position:relative}
+.fhead .mono{width:36px;height:36px;font-size:17px}
+.face .nm{font-weight:700;font-size:24px;margin:0;flex:1;letter-spacing:-.01em}
+.plate{position:relative;background:#fff;border-radius:16px;padding:20px 16px 14px;color:#111;text-align:center}
+.plate svg{width:100%;height:auto;max-height:150px;display:block}
+.plate .num{font-size:clamp(17px,5vw,22px);font-weight:600;letter-spacing:.14em;margin-top:10px;word-break:break-all;font-variant-numeric:tabular-nums}
+.plate img{width:100%;border-radius:10px;display:block}
+#qr{display:flex;justify-content:center}#qr img,#qr canvas{width:min(240px,70vw)!important;height:auto!important}
+.hint{color:var(--mut);font-size:13px;text-align:center;margin:12px 0 0;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:18px;border:0;font-weight:700;font-size:17px;cursor:pointer;text-decoration:none;margin-top:14px;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:20px;height:20px}
+.pri{background:linear-gradient(135deg,var(--acc),#5b8cff 55%,var(--acc2));color:#fff;box-shadow:0 12px 28px -10px rgba(124,92,255,.7)}
+.sec{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.dng{background:transparent;color:#ff8a8a;border:1px solid rgba(255,107,107,.3)}
+label{display:block;font-size:13px;color:var(--mut);margin:16px 0 6px;font-weight:500}
+input,select,textarea{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--panel);padding:10px 14px;font-size:16px;color:var(--ink)}
+select option{background:#1a1c24}
+input[type=file]{padding:12px}
+textarea{min-height:120px;font:13px/1.4 ui-monospace,monospace}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:40px;height:40px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.sw button.sel{border-color:#fff;transform:scale(1.08)}
+.mini{font-size:13px;color:var(--mut);margin-top:6px}
+.dlg{position:fixed;inset:0;background:rgba(5,6,10,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:9;padding:16px}
+.dlg.on{display:flex}.dlg>div{background:#171922;border:1px solid var(--line);border-radius:22px;padding:20px;max-width:460px;width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img class="logo" alt="" src="icon-192.png"><div class="ttl"><h1>Moje karty</h1><div class="sub" id="cnt"></div></div><button class="ib" id="bBack" aria-label="Záloha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Záloha</button></header>
+  <div class="warn" id="warn">Toto okno nedovoľuje ukladať údaje – karty sa po zatvorení stratia. Otvor stránku v prehliadači (Chrome/Safari).</div>
+  <div class="grid" id="grid"></div>
+  <button class="btn sec" id="bShare" style="margin-top:22px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><b>Poslať karty manželke</b></button>
+  <p class="note" id="noteBox"><i></i><span><span id="sync"></span><br> Ťukni na obchod pre kartu, tlačidlom pod kartou otvoríš appku obchodu.</span></p>
+</div>
+
+<!-- card view -->
+<section class="view" id="vCard"><div class="wrap">
+  <div class="bar"><button class="ib" data-close aria-label="Späť">‹ Karty</button><h2 id="cTitle"></h2><button class="ib" id="cEdit">Upraviť</button></div>
+  <div class="face" id="cFace"><div class="fhead"><span class="mono" id="cMono"></span><p class="nm" id="cName"></p><span class="chip"></span></div><div class="plate" id="cPlate"></div></div>
+  <p class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Pri pokladni si zvýš jas obrazovky</p>
+  <a class="btn pri" id="cOpen" href="#">Otvoriť aplikáciu</a>
+</div></section>
+
+<!-- edit view -->
+<section class="view" id="vEdit"><div class="wrap">
+  <div class="bar"><button class="ib" id="eCancel">Zrušiť</button><h2 id="eTitle">Upraviť kartu</h2></div>
+  <form id="eForm">
+    <label for="fName">Názov obchodu</label><input id="fName" required autocomplete="off">
+    <label for="fNum">Číslo karty (pod čiarovým kódom)</label><input id="fNum" inputmode="text" autocomplete="off" placeholder="napr. 6340001234567">
+    <label for="fFmt">Typ kódu</label>
+    <select id="fFmt"><option value="auto">Automaticky</option><option value="ean">EAN-13 (13 číslic)</option><option value="c128">Code 128</option><option value="qr">QR kód</option></select>
+    <label for="fPhoto">Alebo fotka / screenshot karty</label><input id="fPhoto" type="file" accept="image/*">
+    <p class="mini" id="photoInfo"></p>
+    <label>Farba</label><div class="sw" id="fSw"></div>
+    <label for="fPkg">Android appka (balík) – nepovinné</label><input id="fPkg" autocomplete="off" placeholder="napr. sk.tesco.clubcard">
+    <button class="btn pri" type="submit">Uložiť</button>
+    <button class="btn dng" type="button" id="eDel">Odstrániť kartu</button>
+  </form>
+</div></section>
+
+<!-- backup view -->
+<section class="view" id="vBk"><div class="wrap">
+  <div class="bar"><button class="ib" data-close>‹ Karty</button><h2>Záloha</h2></div>
+  <p class="mini">Skopíruj text a ulož si ho (napr. do poznámok). Na novom telefóne ho vlož a daj Obnoviť.</p>
+  <textarea id="bkTxt" aria-label="Záloha"></textarea>
+  <button class="btn sec" id="bkCopy">Kopírovať</button>
+  <button class="btn pri" id="bkLoad">Obnoviť zo zálohy</button>
+</div></section>
+
+<div class="dlg" id="dlg"><div><p id="dlgTxt" style="margin:0 0 6px;font-weight:700"></p><button class="btn dng" id="dlgYes">Áno</button><button class="btn sec" id="dlgNo">Nie</button></div></div>
+
+<script>
+{
+const KEY='karty-v1';
+const COLORS=['#0a7a3e','#00539f','#e10915','#0050aa','#1b2c6b','#d6001c','#f39200','#6b2fa3','#00857c','#333840'];
+const DEF=[
+ {id:'slovnaft',name:'Slovnaft',color:'#0a7a3e',pkg:'sk.slovnaft.move',ios:'1643924171'},
+ {id:'tesco',name:'Tesco',color:'#00539f',pkg:'sk.tesco.clubcard',ios:'994507653'},
+ {id:'kaufland',name:'Kaufland',color:'#e10915',pkg:'com.kaufland.Kaufland',ios:'1087780386'},
+ {id:'lidl',name:'Lidl',color:'#0050aa',pkg:'com.lidl.eci.lidlplus',ios:'1238611143'},
+ {id:'dm',name:'dm',color:'#1b2c6b',pkg:'de.dm.meindm.android',ios:'1186271926'},
+ {id:'biedronka',name:'Biedronka',color:'#d6001c',pkg:'pl.jmpolska.clos0.mojabiedronka',ios:'1586839342'}
+].map(c=>({num:'',fmt:'auto',photo:'',...c}));
+let cards, canStore=true, cur=null, editId=null, selColor=COLORS[0], newPhoto=null;
+try{cards=JSON.parse(localStorage.getItem(KEY))}catch(e){canStore=false}
+if(!Array.isArray(cards))cards=DEF.map(c=>({...c}));
+try{localStorage.setItem(KEY+'-t','1')}catch(e){canStore=false}
+if(!canStore)document.getElementById('warn').style.display='block';
+const cache=()=>{try{localStorage.setItem(KEY,JSON.stringify(cards))}catch(e){}};
+let db=null,col=null;
+const syncTxt=t=>{const e=document.getElementById('sync');if(e)e.textContent=t;const b=document.getElementById('noteBox');if(b)b.classList.toggle('ok',/^Zdieľané/.test(t))};
+async function put(c){cache();if(!col)return;try{await col.doc(c.id).set({...c,o:cards.indexOf(c)})}catch(e){syncTxt(e&&e.code==='quota_exceeded'?'Úložisko je plné – zmenši alebo odstráň fotky.':'Zmenu sa nepodarilo zdieľať, skús znova.')}}
+async function del(id){cache();if(!col)return;try{await col.doc(id).delete()}catch(e){syncTxt('Odstránenie sa nepodarilo zdieľať.')}}
+const save=()=>{cache()};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAnd=/Android/.test(navigator.userAgent);
+
+function shade(h,p){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=x=>Math.max(0,Math.min(255,Math.round(p<0?x*(1+p):x+(255-x)*p)));return '#'+[f(r),f(g),f(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const grad=c=>`linear-gradient(145deg,${shade(c,.12)} 0%,${c} 45%,${shade(c,-.42)} 100%)`;
+function render(){
+  $('grid').innerHTML=cards.map((c,i)=>{
+    const has=c.num||c.photo;const st=c.num?'•••• '+esc(c.num.slice(-4)):(c.photo?'Fotka karty':'+ Pridaj číslo');
+    return `<button class="tile${has?'':' empty'}" data-id="${esc(c.id)}" style="background:${grad(c.color)};--c:${c.color};--sh:${c.color}99;animation-delay:${i*40}ms"><span class="top"><span class="mono">${esc(c.name.trim().charAt(0).toUpperCase())}</span><span class="chip"></span></span><span><span class="nm">${esc(c.name)}</span><br><span class="st">${st}</span></span></button>`;
+  }).join('')+`<button class="tile add" id="addT"><span class="plus">+</span>Pridať kartu</button>`;
+  const n=cards.filter(c=>c.num||c.photo).length;$('cnt').textContent=n+' z '+cards.length+' kariet pripravených';
+}
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));window.scrollTo(0,0)}
+
+/* ---- barcodes ---- */
+const C128='212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
+function code128(s){
+  const v=[];const dig=/^\d+$/.test(s);
+  if(dig&&s.length>=2){
+    v.push(105);let i=0;const even=s.length-(s.length%2);
+    for(;i<even;i+=2)v.push(+s.substr(i,2));
+    if(i<s.length){v.push(100);v.push(s.charCodeAt(i)-32)}
+  }else{v.push(104);for(const ch of s){const k=ch.charCodeAt(0)-32;if(k<0||k>94)return null;v.push(k)}}
+  let sum=v[0];for(let i=1;i<v.length;i++)sum+=v[i]*i;v.push(sum%103);v.push(106);
+  let bits='';for(const x of v){const p=C128[x];for(let j=0;j<p.length;j++)bits+=(j%2?'0':'1').repeat(+p[j])}
+  return bits;
+}
+const L='0001101 0011001 0010011 0111101 0100011 0110001 0101111 0111011 0110111 0001011'.split(' ');
+const G='0100111 0110011 0011011 0100001 0011101 0111001 0000101 0010001 0001001 0010111'.split(' ');
+const R='1110010 1100110 1101100 1000010 1011100 1001110 1010000 1000100 1001000 1110100'.split(' ');
+const PAR='LLLLLL LLGLGG LLGGLG LLGGGL LGLLGG LGGLLG LGGGLL LGLGLG LGLGGL LGGLGL'.split(' ');
+function eanOk(s){if(!/^\d{13}$/.test(s))return false;let t=0;for(let i=0;i<12;i++)t+=+s[i]*(i%2?3:1);return (10-t%10)%10===+s[12]}
+function ean13(s){
+  const p=PAR[+s[0]];let b='101';
+  for(let i=1;i<7;i++)b+=(p[i-1]==='L'?L:G)[+s[i]];
+  b+='01010';for(let i=7;i<13;i++)b+=R[+s[i]];return b+'101';
+}
+function svgBars(bits){
+  const q=10,w=bits.length+q*2;let r='';
+  for(let i=0;i<bits.length;){if(bits[i]==='1'){let j=i;while(bits[j]==='1')j++;r+=`<rect x="${i+q}" y="0" width="${j-i}" height="60"/>`;i=j}else i++}
+  return `<svg viewBox="0 0 ${w} 60" preserveAspectRatio="none" style="aspect-ratio:${w}/${Math.max(60,w*0.32)}" role="img" aria-label="Čiarový kód">${r}</svg>`;
+}
+let qrLib=null;
+function loadQR(){return qrLib||(qrLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)}))}
+
+function plate(c){
+  const n=(c.num||'').trim().replace(/\s+/g,'');
+  if(!n&&c.photo)return `<img src="${esc(c.photo)}" alt="Fotka karty">`;
+  if(!n)return `<p style="margin:20px 0">Zatiaľ tu nie je číslo karty.<br>Ťukni na <b>Upraviť</b>.</p>`;
+  let fmt=c.fmt;if(fmt==='auto')fmt=eanOk(n)?'ean':'c128';
+  let body;
+  if(fmt==='qr')body='<div id="qr"></div>';
+  else if(fmt==='ean'&&/^\d{13}$/.test(n))body=svgBars(ean13(n));
+  else{const b=code128(n);body=b?svgBars(b):'<p>Toto číslo sa nedá zakódovať.</p>'}
+  return body+`<div class="num">${esc(n.replace(/(.{4})/g,'$1 ').trim())}</div>`+(c.photo?`<img src="${esc(c.photo)}" alt="Fotka karty" style="margin-top:12px">`:'');
+}
+
+function openLink(c){
+  const name=encodeURIComponent(c.name);
+  if(isIOS)return c.ios?`https://apps.apple.com/sk/app/id${encodeURIComponent(c.ios)}`:`https://apps.apple.com/sk/search?term=${name}`;
+  if(c.pkg){const play='https://play.google.com/store/apps/details?id='+encodeURIComponent(c.pkg);
+    return isAnd?`intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${c.pkg};S.browser_fallback_url=${encodeURIComponent(play)};end`:play}
+  return `https://play.google.com/store/search?q=${name}&c=apps`;
+}
+
+function openCard(id){
+  cur=cards.find(c=>c.id===id);if(!cur)return;
+  if(!cur.num&&!cur.photo){openEdit(id);return}
+  $('cTitle').textContent=cur.name;$('cName').textContent=cur.name;
+  $('cFace').style.background=grad(cur.color);$('cFace').style.setProperty('--sh',cur.color+'aa');$('vCard').style.setProperty('--glow',cur.color+'55');$('cMono').textContent=cur.name.trim().charAt(0).toUpperCase();$('cMono').style.setProperty('--c',cur.color);$('cPlate').innerHTML=plate(cur);
+  $('cOpen').innerHTML='Otvoriť aplikáciu '+esc(cur.name)+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';$('cOpen').href=openLink(cur);
+  show('vCard');
+  const q=$('qr');if(q)loadQR().then(()=>{q.innerHTML='';new QRCode(q,{text:cur.num.trim(),width:480,height:480,correctLevel:QRCode.CorrectLevel.M})}).catch(()=>{q.textContent='QR sa nepodarilo načítať (treba internet).'});
+}
+
+function swatches(){ $('fSw').innerHTML=COLORS.map(c=>`<button type="button" data-c="${c}" aria-label="Farba ${c}" class="${c===selColor?'sel':''}" style="background:${c}"></button>`).join('') }
+function openEdit(id){
+  editId=id;newPhoto=null;const c=cards.find(x=>x.id===id)||{name:'',num:'',fmt:'auto',pkg:'',color:COLORS[cards.length%COLORS.length],photo:''};
+  $('eTitle').textContent=id?'Upraviť – '+c.name:'Nová karta';
+  $('fName').value=c.name;$('fNum').value=c.num;$('fFmt').value=c.fmt;$('fPkg').value=c.pkg||'';$('fPhoto').value='';
+  $('photoInfo').textContent=c.photo?'Fotka je uložená. Novou ju nahradíš.':'';
+  selColor=c.color;swatches();$('eDel').style.display=id?'flex':'none';show('vEdit');
+}
+$('fSw').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){selColor=b.dataset.c;swatches()}});
+$('fPhoto').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{const m=800,k=Math.min(1,m/Math.max(img.width,img.height)),cv=document.createElement('canvas');
+    cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    newPhoto=cv.toDataURL('image/jpeg',.72);if(newPhoto.length>230000)newPhoto=cv.toDataURL('image/jpeg',.45);URL.revokeObjectURL(u);$('photoInfo').textContent='Nová fotka pripravená – daj Uložiť.'};
+  img.src=u;
+});
+$('eForm').addEventListener('submit',e=>{
+  e.preventDefault();const name=$('fName').value.trim();if(!name)return;
+  let c=cards.find(x=>x.id===editId);
+  if(!c){c={id:'k'+Date.now(),ios:'',photo:''};cards.push(c)}
+  Object.assign(c,{name,num:$('fNum').value.trim(),fmt:$('fFmt').value,pkg:$('fPkg').value.trim(),color:selColor});
+  if(newPhoto)c.photo=newPhoto;
+  put(c);render();if(c.num||c.photo)openCard(c.id);else show('');
+});
+$('eCancel').addEventListener('click',()=>{const c=cards.find(x=>x.id===editId);if(c&&(c.num||c.photo))openCard(c.id);else show('')});
+
+let dlgCb=null;
+function ask(t,cb){$('dlgTxt').textContent=t;dlgCb=cb;$('dlg').classList.add('on')}
+$('dlgYes').addEventListener('click',()=>{$('dlg').classList.remove('on');dlgCb&&dlgCb()});
+$('dlgNo').addEventListener('click',()=>$('dlg').classList.remove('on'));
+$('eDel').addEventListener('click',()=>ask('Odstrániť kartu '+$('fName').value+'?',()=>{cards=cards.filter(x=>x.id!==editId);del(editId);render();show('')}));
+
+$('grid').addEventListener('click',e=>{if(e.target.closest('#addT')){openEdit(null);return}const t=e.target.closest('.tile');if(t)openCard(t.dataset.id)});
+$('cEdit').addEventListener('click',()=>openEdit(cur.id));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>show('')));
+$('bBack').addEventListener('click',()=>{$('bkTxt').value=JSON.stringify(cards);show('vBk')});
+$('bkCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('bkTxt').value);$('bkCopy').textContent='Skopírované ✓'}catch(e){$('bkTxt').select();$('bkCopy').textContent='Označené – skopíruj ručne'}setTimeout(()=>$('bkCopy').textContent='Kopírovať',2500)});
+$('bkLoad').addEventListener('click',()=>{try{const d=JSON.parse($('bkTxt').value);if(!Array.isArray(d)||!d.every(x=>x&&x.id&&x.name))throw 0;
+  ask('Nahradiť všetky karty zálohou?',async()=>{const old=cards.map(x=>x.id);cards=d.map(x=>({num:'',fmt:'auto',photo:'',pkg:'',ios:'',color:COLORS[0],...x,id:String(x.id).replace(/[^A-Za-z0-9_-]/g,'').slice(0,60)||('k'+Math.random().toString(36).slice(2)),name:String(x.name)}));render();show('');for(const id of old)if(!cards.some(c=>c.id===id))await del(id);for(const c of cards)await put(c)})}
+  catch(e){$('bkLoad').textContent='Neplatná záloha';setTimeout(()=>$('bkLoad').textContent='Obnoviť zo zálohy',2500)}});
+
+render();
+/* install + share */
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+syncTxt(canStore?'Karty sú uložené v tomto mobile – fungujú aj bez internetu.':'');
+const b64e=t=>btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=t=>decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/'))));
+function shareLink(){const d=cards.map(c=>({id:c.id,name:c.name,num:c.num,fmt:c.fmt,color:c.color,pkg:c.pkg||'',ios:c.ios||''}));return location.href.split('#')[0]+'#karty='+b64e(JSON.stringify(d))}
+$('bShare').addEventListener('click',async()=>{const u=shareLink();
+  try{if(navigator.share){await navigator.share({title:'Moje karty',text:'Moje zákaznícke karty – otvor a ťukni Pridať:',url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(u);$('bShare').querySelector('b').textContent='Odkaz skopírovaný ✓'}catch(e){$('bkTxt').value=u;show('vBk')}
+  setTimeout(()=>$('bShare').querySelector('b').textContent='Poslať karty manželke',2500)});
+function checkImport(){const m=location.hash.match(/^#karty=(.+)$/);if(!m)return;let d;
+  try{d=JSON.parse(b64d(m[1]));if(!Array.isArray(d))throw 0}catch(e){history.replaceState(null,'',location.pathname);return}
+  ask('Pridať '+d.length+' kariet z odkazu? Rovnaké obchody sa prepíšu, fotky ostanú.',()=>{
+    for(const x of d){if(!x||!x.name)continue;const id=String(x.id||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,60)||('k'+Math.random().toString(36).slice(2));
+      const c=cards.find(y=>y.id===id);const v={num:String(x.num||''),fmt:['auto','ean','c128','qr'].includes(x.fmt)?x.fmt:'auto',name:String(x.name),color:/^#[0-9a-fA-F]{6}$/.test(x.color||'')?x.color:COLORS[0],pkg:String(x.pkg||''),ios:String(x.ios||'')};
+      if(c)Object.assign(c,v);else cards.push({id,photo:'',...v})}
+    cache();render()});
+  history.replaceState(null,'',location.pathname)}
+checkImport();window.addEventListener('hashchange',checkImport);
+}
+</script>
+</body>
+</html>
