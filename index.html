@@ -424,9 +424,9 @@ function renderHero(){
   $("hero").innerHTML=`<div class="row" style="justify-content:space-between"><span class="pill">${esc(show.t)}</span><span class="tm">${work(show.c)&&show.c!=="S"?tr(show.c):""}</span></div>
   <div class="row main"><div class="big-ic ${k}">${svg(k==="X"?"V":k)}</div><div><div class="nm">${esc(label(show.c))}</div><div class="sub">${show.t===T.today?esc(T.after(after)):T.WDL[dt.getDay()]+" "+T.date(show.d,mOf(show.m))+" "+yOf(show.m)}</div></div></div>`;
   let until=0,found=false;iter(sm,sd,(m,d)=>{if(!work(cell(m,d,crew).c)){found=true;return true}until++});
-  const ci=CREWS.indexOf(crew),tvSum=TVD.slice(1).reduce((a,r)=>a+r[ci],0);let nights=0;for(let d=1;d<=dim(sm);d++)if(cell(sm,d,crew).c==="N")nights++;
+  const ci=CREWS.indexOf(crew),tvSum=(TVD[sm]||[])[ci]||0;let nights=0;for(let d=1;d<=dim(sm);d++)if(cell(sm,d,crew).c==="N")nights++;
   $("tiles").innerHTML=`<div class="tile"><div class="row" style="color:var(--mut)"><span style="color:var(--mint);display:flex">${svg("V")}</span>${esc(T.offIn)}</div><b>${found?(until===0?esc(T.offNow):esc(T.days(until))):"–"}</b></div>
-  <div class="tile"><div class="row"><span style="color:var(--nightI);display:flex">${svg("N")}</span>${esc(T.nights(MNm(sm)))}</div><b>${nights}</b></div><div class="tile" style="grid-column:1/-1"><div class="row"><span style="color:var(--mint);display:flex">${svg("cal")}</span>${esc(T.tv)}</div><b>${tvSum} <span style="font-size:14px;color:var(--mut);font-weight:600">${esc(T.tvY)}</span></b></div>`;
+  <div class="tile"><div class="row"><span style="color:var(--nightI);display:flex">${svg("N")}</span>${esc(T.nights(MNm(sm)))}</div><b>${nights}</b></div><div class="tile" style="grid-column:1/-1"><div class="row"><span style="color:var(--mint);display:flex">${svg("cal")}</span>${esc(T.tv+" · "+MNm(sm))}</div><b>${tvSum}</b></div>`;
 }
 function renderMonth(){
   $("mname").textContent=MNm(month)+" "+yOf(month);
