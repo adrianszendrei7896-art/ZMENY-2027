@@ -77,6 +77,13 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
 #sheet .seg{margin:8px 0 10px}
 #sheet h3{margin:0 0 2px;font-size:18px}#sheet p{margin:0 0 8px;color:var(--mut);font-size:13px;font-weight:700}
 .head{flex-wrap:wrap}.head>div:first-child{flex:1 1 150px}
+.code{font-family:ui-monospace,Menlo,monospace;font-weight:800;color:var(--mut);font-size:11px;letter-spacing:.3px}
+.vb{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#3ee6b8;color:#0b2a22;font-size:10px;font-weight:900;flex:none}
+.warnN{display:block;width:100%;background:#ff5a5f22;border:1px solid #ff5a5f88;color:#ffb3b5;border-radius:8px;padding:2px 7px;font-size:11px;font-weight:800;margin-top:2px}
+.warnN.y{background:#f2b70522;border-color:#f2b70588;color:#ffe08a}
+.msg .who{flex-wrap:wrap}
+.bigc{font-family:ui-monospace,Menlo,monospace;font-size:28px;font-weight:900;letter-spacing:2px;text-align:center;background:var(--deep);border-radius:14px;padding:10px;margin:8px 0;color:var(--mint)}
+.adm{border:1px dashed #f2b705;border-radius:14px;padding:8px 10px;margin-top:10px}
 /*fit-screen*/html{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{max-width:100vw}img,video,iframe,canvas,svg,table{max-width:100%}input,select,textarea{max-width:100%}p,b,span,small,h1,h2,h3,li,td,label,a,button{overflow-wrap:break-word}
 </style>
 <script data-goatcounter="https://spilatex.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -104,6 +111,8 @@ const MAXLEN=500,KEEP_PUB=400,KEEP_DM=300;
 const GIPHY_KEY="";
 const GIFS=["ahoj","vdaka","rano","noc","pauza","obed","makat","civka","fajront","ok","super","haha","wow","fakt","skoda","meskam","vymena","dovolenka"];
 const GIFT="🎞 GIF";
+/* Správca chatu: jeho podpis potvrdzuje ✔ overených kolegov. Súkromný kľúč je len v telefóne správcu. */
+const ADM={x:"Ec-QG8kbJ_E-1QzPCOgv-XNyHfYMTpiSuGIkgXSZMKw",y:"t0riovJSW3Lun5ViE3Z2a-JutM1uyOfrtgjjFKA0H78"};
 function okGif(g){if(typeof g!=="string"||g.length>400)return null;
   if(/^b:[a-z]{2,12}$/.test(g))return GIFS.includes(g.slice(2))?g:null;
   if(/^https:\/\/(media\d?\.giphy\.com|i\.giphy\.com|media\d?\.tenor\.com|c\.tenor\.com)\/[A-Za-z0-9_\-./%?=&]+$/.test(g))return g;return null}
@@ -134,6 +143,41 @@ newDm:"✉ Bagong pribadong mensahe",pick:"Kanino ka gustong sumulat?",pickN:"Mg
 dm:"✉ Sumulat nang pribado",hide:"🚫 Itago ang mga mensahe niya",unhide:"👁 Ipakita ulit",edit:"Baguhin",save:"I-save",cancel:"Kanselahin",you:"ikaw",on:"Konektado",off:"Walang koneksyon – sinusubukan ulit…",conn:"Kumokonekta…",fail:"Hindi naipadala – i-tap para subukan ulit.",
 crew:c=>c==="J"?"Isang shift":"Shift "+c,today:"Ngayon",yday:"Kahapon",noCrypto:"Hindi kayang mag-encrypt ng browser na ito, kaya hindi gagana rito ang pribadong mensahe.",editH:"Pangalan at shift mo",hidden:n=>"Nakatagong tao: "+n}};
 
+const TX2={
+sk:{vOk:"Overený správcom",clash:n=>"⚠ POZOR: toto NIE JE overený "+n+" – iný telefón",dup:"⚠ Rovnaké meno používa aj iný človek – pozri kód #",code:"Kód",myCode:"Tvoj kód",
+codeP:"Kód je odtlačok tajného kľúča v tvojom telefóne. Nedá sa sfalšovať ani skopírovať. Ak chceš ✔ overenie, ukáž tento kód správcovi osobne.",
+codeO:"Kód je odtlačok tajného kľúča v jeho telefóne – nedá sa sfalšovať. Ak niekto píše pod rovnakým menom s iným kódom, nie je to on.",
+vNote:"✔ = správca osobne overil, že je to naozaj on/ona. Každý má svoj kód (#…), ktorý sa nedá napodobniť – pri podozrení porovnaj kód.",
+admH:"Správca",admVer:"✔ Overiť – kód som skontroloval osobne",admUnver:"Zrušiť overenie",admBan:"⛔ Zablokovať pre všetkých",admUnban:"Odblokovať",
+admOn:"👑 Správcovský režim je zapnutý v tomto telefóne.",admBad:"Neplatný správcovský kľúč.",nameTaken:"Toto meno patrí overenému kolegovi. Zvoľ si iné.",
+noSign:"Tento prehliadač nevie podpisovať správy, preto tu do chatu nemôžeš písať. Otvor appku v novšom Chrome alebo Safari.",banned:"Správca ťa v chate zablokoval.",
+renamed:"Po zmene mena zmizne ✔ – správca ťa musí overiť znova.",newPhone:"Nový telefón alebo vymazaná appka = nový kód. Overenie treba zopakovať."},
+en:{vOk:"Verified by admin",clash:n=>"⚠ WARNING: this is NOT the verified "+n+" – different phone",dup:"⚠ Someone else uses the same name – check code #",code:"Code",myCode:"Your code",
+codeP:"The code is a fingerprint of the secret key in your phone. It can't be faked or copied. For ✔ verification, show this code to the admin in person.",
+codeO:"The code is a fingerprint of the secret key in their phone – it can't be faked. If someone writes under the same name with a different code, it isn't them.",
+vNote:"✔ = the admin checked in person that it really is them. Everyone has their own code (#…) that can't be copied – compare codes if in doubt.",
+admH:"Admin",admVer:"✔ Verify – I checked the code in person",admUnver:"Remove verification",admBan:"⛔ Block for everyone",admUnban:"Unblock",
+admOn:"👑 Admin mode is on on this phone.",admBad:"Invalid admin key.",nameTaken:"This name belongs to a verified colleague. Choose another.",
+noSign:"This browser can't sign messages, so you can't write in the chat here. Open the app in a newer Chrome or Safari.",banned:"The admin blocked you in the chat.",
+renamed:"Changing your name removes ✔ – the admin has to verify you again.",newPhone:"New phone or deleted app = new code. Verification has to be repeated."},
+uk:{vOk:"Перевірено адміністратором",clash:n=>"⚠ УВАГА: це НЕ перевірений "+n+" – інший телефон",dup:"⚠ Таке саме ім'я використовує інша людина – дивись код #",code:"Код",myCode:"Твій код",
+codeP:"Код – це відбиток секретного ключа у твоєму телефоні. Його не можна підробити чи скопіювати. Щоб отримати ✔, покажи цей код адміністратору особисто.",
+codeO:"Код – це відбиток секретного ключа в його телефоні, його не підробити. Якщо хтось пише під тим самим ім'ям з іншим кодом – це не він.",
+vNote:"✔ = адміністратор особисто перевірив, що це справді він/вона. Кожен має свій код (#…), який не можна скопіювати – якщо сумніваєшся, порівняй код.",
+admH:"Адміністратор",admVer:"✔ Підтвердити – код перевірив особисто",admUnver:"Скасувати перевірку",admBan:"⛔ Заблокувати для всіх",admUnban:"Розблокувати",
+admOn:"👑 Режим адміністратора увімкнено на цьому телефоні.",admBad:"Недійсний ключ адміністратора.",nameTaken:"Це ім'я належить перевіреному колезі. Обери інше.",
+noSign:"Цей браузер не вміє підписувати повідомлення, тож писати в чат тут не можна. Відкрий застосунок у новішому Chrome або Safari.",banned:"Адміністратор заблокував тебе в чаті.",
+renamed:"Після зміни імені ✔ зникне – адміністратор має перевірити тебе знову.",newPhone:"Новий телефон або видалений застосунок = новий код. Перевірку треба повторити."},
+fil:{vOk:"Na-verify ng admin",clash:n=>"⚠ BABALA: HINDI ito ang na-verify na si "+n+" – ibang telepono",dup:"⚠ May ibang gumagamit ng parehong pangalan – tingnan ang code #",code:"Code",myCode:"Code mo",
+codeP:"Ang code ay fingerprint ng lihim na susi sa telepono mo. Hindi ito mapepeke o makokopya. Para sa ✔ verification, ipakita ang code na ito sa admin nang personal.",
+codeO:"Ang code ay fingerprint ng lihim na susi sa telepono niya – hindi ito mapepeke. Kung may sumusulat sa parehong pangalan pero iba ang code, hindi siya iyon.",
+vNote:"✔ = personal na tiniyak ng admin na siya talaga iyon. Bawat isa ay may sariling code (#…) na hindi makokopya – ikumpara ang code kung may duda.",
+admH:"Admin",admVer:"✔ I-verify – personal kong tiningnan ang code",admUnver:"Alisin ang verification",admBan:"⛔ I-block para sa lahat",admUnban:"I-unblock",
+admOn:"👑 Naka-on ang admin mode sa teleponong ito.",admBad:"Hindi wastong admin key.",nameTaken:"Pag-aari ng na-verify na kasama ang pangalang ito. Pumili ng iba.",
+noSign:"Hindi kayang pumirma ng mensahe ng browser na ito, kaya hindi ka makakasulat sa chat dito. Buksan ang app sa mas bagong Chrome o Safari.",banned:"Na-block ka ng admin sa chat.",
+renamed:"Kapag pinalitan mo ang pangalan, mawawala ang ✔ – kailangan kang i-verify ulit ng admin.",newPhone:"Bagong telepono o binurang app = bagong code. Kailangang ulitin ang verification."}};
+for(const l in TX2)Object.assign(TX[l],TX2[l]);
+
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -149,6 +193,10 @@ let READ=store.get("chatRead",{});            // "pub"|uid -> time
 let BLOCK=new Set(store.get("chatBlock",[]));
 let SEEN=new Set(store.get("chatSeen",[]));
 let SINCE=store.get("chatSince",0);
+let VER=store.get("chatVer",{});              // uid -> {n,c,ok,b,t} – podpísané správcom
+let NAMES=store.get("chatNames",{});          // normalizované meno -> prvý uid, ktorý ho použil (v tomto telefóne)
+let ADMK=store.get("chatAdm",null);           // len v telefóne správcu
+if(!store.get("chatV2",0)){PUB=PUB.filter(m=>m.sv);store.set("chatPub",PUB);store.set("chatV2",1)}  // staré nepodpísané správy preč
 let editing=false,view=store.get("chatView","pub"),openU=null,status="conn",sending=false;
 const CAN=!!(window.crypto&&crypto.subtle&&window.isSecureContext);
 
@@ -163,6 +211,27 @@ async function shared(p){const k=p.x+p.y;if(KC[k])return KC[k];
   return KC[k]=await crypto.subtle.deriveKey({name:"ECDH",public:pk},await myKey(),{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
 async function enc(p,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await shared(p),new TextEncoder().encode(JSON.stringify(obj)));return {iv:b64(iv),ct:b64(ct)}}
 async function dec(p,iv,ct){const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(iv)},await shared(p),ub64(ct));return JSON.parse(new TextDecoder().decode(pt))}
+/* ---------- podpisy (ECDSA P-256) – nikto sa nemôže vydávať za iného ---------- */
+const SK={};let MYSIG=null,ADMSIG=null;
+async function vKey(p){return SK[p.x]||(SK[p.x]=await crypto.subtle.importKey("jwk",{kty:"EC",crv:"P-256",x:p.x,y:p.y,ext:true},{name:"ECDSA",namedCurve:"P-256"},false,["verify"]))}
+async function sKey(j){return crypto.subtle.importKey("jwk",{kty:"EC",crv:"P-256",x:j.x,y:j.y,d:j.d,ext:true},{name:"ECDSA",namedCurve:"P-256"},false,["sign"])}
+async function sign(k,str){return b64(await crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},k,new TextEncoder().encode(str)))}
+async function verify(p,sig,str){try{return await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},await vKey(p),ub64(sig),new TextEncoder().encode(str))}catch(e){return false}}
+async function signMe(str){if(!MYSIG)MYSIG=await sKey(ME.prv);return sign(MYSIG,str)}
+async function signAdm(str){if(!ADMSIG)ADMSIG=await sKey({...ADM,d:ADMK});return sign(ADMSIG,str)}
+const codeOf=u=>String(u||"").slice(0,8).toUpperCase().replace(/^(.{4})(.{4})$/,"$1-$2");
+const shortC=u=>String(u||"").slice(0,4).toUpperCase();
+const HG={"а":"a","е":"e","о":"o","р":"p","с":"c","у":"y","х":"x","і":"i","ї":"i","к":"k","м":"m","т":"t","н":"h","в":"b","0":"o","1":"i","l":"i","3":"e","5":"s"};
+const norm=n=>String(n||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/./g,ch=>HG[ch]||ch).replace(/[^a-z0-9а-яієґ]/g,"");
+const isVer=(u,n)=>{const v=VER[u];return !!(v&&v.ok&&!v.b&&norm(v.n)===norm(n))};
+const isBan=u=>!!(VER[u]&&VER[u].b);
+function verOwner(n){const k=norm(n);for(const u in VER){const v=VER[u];if(v.ok&&!v.b&&norm(v.n)===k)return u}return null}
+function noteName(u,n){const k=norm(n);if(k&&!NAMES[k]){NAMES[k]=u;store.set("chatNames",NAMES)}}
+/* stav mena: "ok" overený, "fake" vydáva sa za overeného, "dup" iný človek s rovnakým menom, "" nič */
+function nameState(u,n){if(isVer(u,n))return "ok";const o=verOwner(n);if(o&&o!==u)return "fake";const f=NAMES[norm(n)];if(f&&f!==u)return "dup";return ""}
+function nameHtml(u,n,c,extra){const st=nameState(u,n);
+  return `${esc(n)}${st==="ok"?` <span class="vb" title="${esc(T.vOk)}">✓</span>`:""} <span class="code">#${esc(shortC(u))}</span>${c?`<span>${esc(T.crew(c))}${extra||""}</span>`:""}`+
+    (st==="fake"?`<span class="warnN">${esc(T.clash(n))}</span>`:st==="dup"?`<span class="warnN y">${esc(T.dup)}${esc(shortC(u))}</span>`:"")}
 async function makeMe(n,c){
   if(CAN){const kp=await crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},true,["deriveKey"]);
     const prv=await crypto.subtle.exportKey("jwk",kp.privateKey),pub={x:prv.x,y:prv.y};return {n,c,u:await uidOf(pub),pub,prv}}
@@ -181,18 +250,27 @@ async function onMsg(m){
   if(!m||m.event!=="message"||!m.id||SEEN.has(m.id))return false;
   SEEN.add(m.id);if(m.time>SINCE)SINCE=m.time;
   let d;try{d=JSON.parse(m.message)}catch(e){return false}
-  if(!d||d.v!==1)return false;
+  if(!d||d.v!==1||!CAN||typeof d.s!=="string")return false;               // bez podpisu = zahodiť
+  const sig=d.s;delete d.s;const str=m.topic+"\n"+JSON.stringify(d);
+  if(typeof d.ts!=="number"||Math.abs(d.ts/1e3-m.time)>900)return false;   // ochrana proti znovuposlaniu starej správy
+  if(m.topic===TP_KEY&&d.k==="ver"){                                       // zoznam overených od správcu
+    if(!Array.isArray(d.l)||!(await verify(ADM,sig,str)))return false;
+    let ch=false;for(const e of d.l){if(!Array.isArray(e))continue;const [u,n,c,ok,b,t]=e;if(typeof u!=="string"||typeof t!=="number")continue;
+      if(!VER[u]||VER[u].t<t){VER[u]={n:String(n||"").slice(0,30),c:String(c||""),ok:ok?1:0,b:b?1:0,t};ch=true}}
+    if(ch)store.set("chatVer",VER);return ch}
   const p=d.p&&typeof d.p.x==="string"&&typeof d.p.y==="string"?{x:d.p.x,y:d.p.y}:null;
-  let u=String(d.u||"");
-  if(p&&CAN){try{u=await uidOf(p)}catch(e){return false}}        // identita = odtlačok kľúča, nedá sa podvrhnúť v súkromných správach
-  if(!okCrew(d.c))return false;
+  if(!p||!(await verify(p,sig,str)))return false;                          // podpis musí sedieť s kľúčom odosielateľa
+  let u;try{u=await uidOf(p)}catch(e){return false}
+  if(!okCrew(d.c)||typeof d.n!=="string")return false;
+  if(isBan(u)&&!(ME&&u===ME.u))return false;
+  noteName(u,d.n);
   if(m.topic===TP_PUB&&d.k==="m"&&typeof d.t==="string"){
     seeUser(u,d.n,d.c,p,m.time);
     const mine=ME&&u===ME.u;
-    if(mine){const loc=PUB.find(x=>x.lid&&x.lid===d.lid);if(loc){loc.id=m.id;loc.time=m.time;delete loc.lid;delete loc.fail;return true}}
-    const g=okGif(d.g);PUB.push({id:m.id,time:m.time,u,n:String(d.n).slice(0,30),c:d.c,t:d.t.slice(0,MAXLEN),g:g||undefined,mine});PUB.sort((a,b)=>a.time-b.time);return true}
+    if(mine){const loc=PUB.find(x=>x.lid&&x.lid===d.lid);if(loc){loc.id=m.id;loc.time=m.time;loc.sv=1;delete loc.lid;delete loc.fail;return true}}
+    const g=okGif(d.g);PUB.push({id:m.id,time:m.time,u,n:String(d.n).slice(0,30),c:d.c,t:d.t.slice(0,MAXLEN),g:g||undefined,mine,sv:1});PUB.sort((a,b)=>a.time-b.time);return true}
   if(m.topic===TP_KEY&&d.k==="key"){seeUser(u,d.n,d.c,p,m.time);return true}
-  if(ME&&m.topic===tpIn(ME.u)&&d.k==="dm"&&p&&CAN){
+  if(ME&&m.topic===tpIn(ME.u)&&d.k==="dm"){
     try{const o=await dec(p,d.iv,d.ct);if(typeof o.t!=="string")return false;
       seeUser(u,d.n,d.c,p,m.time);(DM[u]=DM[u]||[]).push({id:m.id,time:m.time,me:false,t:o.t.slice(0,MAXLEN),g:okGif(o.g)||undefined});DM[u].sort((a,b)=>a.time-b.time);
       if(document.hidden)ping();return true}catch(e){return false}}
@@ -219,7 +297,16 @@ async function poll(){
   pollT=setTimeout(poll,document.hidden?60000:8000)}
 
 /* ---------- posielanie ---------- */
-async function post(topic,obj){const r=await fetch(`${SRV}/${topic}`,{method:"POST",body:JSON.stringify(obj)});if(!r.ok)throw new Error("HTTP "+r.status)}
+async function post(topic,obj,adm){obj={...obj,ts:Date.now()};for(const k in obj)if(obj[k]===undefined)delete obj[k];
+  obj.s=adm?await signAdm(topic+"\n"+JSON.stringify(obj)):await signMe(topic+"\n"+JSON.stringify(obj));
+  const r=await fetch(`${SRV}/${topic}`,{method:"POST",body:JSON.stringify(obj)});if(!r.ok)throw new Error("HTTP "+r.status)}
+/* správca rozosiela podpísaný zoznam overených (po 25), aby ho mali aj noví – server drží správy len 12 h */
+async function pubVer(force){if(!ADMK||!CAN)return;const last=store.get("chatVerAnn",0);if(!force&&Date.now()-last<3*36e5)return;
+  const all=Object.entries(VER).map(([u,v])=>[u,v.n,v.c,v.ok,v.b,v.t]);
+  try{for(let i=0;i<all.length;i+=25)await post(TP_KEY,{v:1,k:"ver",l:all.slice(i,i+25)},true);store.set("chatVerAnn",Date.now())}catch(e){}}
+async function admSet(u,ch){const d=DIR[u]||(ME&&u===ME.u?{n:ME.n,c:ME.c}:{n:"?",c:""});const o=VER[u]||{ok:0,b:0};
+  VER[u]={n:d.n,c:d.c,ok:o.ok,b:o.b,...ch,t:Date.now()};store.set("chatVer",VER);
+  try{await post(TP_KEY,{v:1,k:"ver",l:[[u,VER[u].n,VER[u].c,VER[u].ok,VER[u].b,VER[u].t]]},true)}catch(e){}render(true)}
 const mePart=()=>({v:1,n:ME.n,c:ME.c,u:ME.u,p:ME.pub||undefined});
 async function announce(force){if(!ME)return;const last=store.get("chatAnn",0);if(!force&&Date.now()-last<6*36e5)return;
   try{await post(TP_KEY,{...mePart(),k:"key"});store.set("chatAnn",Date.now())}catch(e){}}
@@ -249,16 +336,16 @@ function bubbles(arr,isDm){let h="",last="";
   for(const m of arr){const dl=dayLbl(m.time);if(dl!==last){h+=`<div class="day">${esc(dl)}</div>`;last=dl}
     const mine=isDm?m.me:m.mine,key=m.lid||m.id;
     h+=`<div class="msg${mine?" mine":""}${m.fail?" fail":""}"${m.fail?` data-retry="${esc(key)}" role="button"`:""}>`+
-      (!isDm&&!mine?`<button class="who" data-u="${esc(m.u)}">${esc(m.n)}<span>${esc(T.crew(m.c))}</span></button>`:"")+
-      (!isDm&&mine?`<div class="who">${esc(ME.n)}<span>${esc(T.crew(ME.c))} · ${esc(T.you)}</span></div>`:"")+
+      (!isDm&&!mine?`<button class="who" data-u="${esc(m.u)}">${nameHtml(m.u,m.n,m.c)}</button>`:"")+
+      (!isDm&&mine?`<button class="who" data-u="${esc(ME.u)}">${nameHtml(ME.u,ME.n,ME.c," · "+esc(T.you))}</button>`:"")+
       (m.g?`<img class="gif" src="${esc(gifSrc(m.g))}" alt="GIF" loading="lazy">`:"")+(m.t&&!(m.g&&m.t===GIFT)?`<div class="tx">${esc(m.t)}</div>`:"")+`<div class="tm">${m.fail?"⚠ "+esc(T.fail):(m.lid?"…":hm(m.time))}</div></div>`}
   return h}
 function unreadPub(){const r=READ.pub||0;return PUB.filter(m=>!m.mine&&m.time>r&&!BLOCK.has(m.u)).length}
 function unreadDm(u){const r=READ[u]||0;return (DM[u]||[]).filter(m=>!m.me&&m.time>r).length}
 function unreadDmAll(){return Object.keys(DM).filter(u=>!BLOCK.has(u)).reduce((s,u)=>s+unreadDm(u),0)}
-function bar(){return `<div class="bar"><button id="gifB" aria-label="${esc(T.gifH)}">GIF</button><textarea id="txt" rows="1" maxlength="${MAXLEN}" placeholder="${esc(T.ph)}" aria-label="${esc(T.ph)}">${esc(store.get("chatDraft",""))}</textarea><button id="snd" aria-label="${esc(T.send)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></div>`}
+function bar(){if(!CAN)return `<p class="note">${esc(T.noSign)}</p>`;if(ME&&isBan(ME.u))return `<p class="note" style="color:var(--red)">${esc(T.banned)}</p>`;return `<div class="bar"><button id="gifB" aria-label="${esc(T.gifH)}">GIF</button><textarea id="txt" rows="1" maxlength="${MAXLEN}" placeholder="${esc(T.ph)}" aria-label="${esc(T.ph)}">${esc(store.get("chatDraft",""))}</textarea><button id="snd" aria-label="${esc(T.send)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></div>`}
 function head(){const up=unreadPub(),ud=unreadDmAll();
-  return `<div class="me">👤 <b>${esc(ME.n)}</b> · ${esc(T.crew(ME.c))}<button id="edit">${esc(T.edit)}</button><span style="margin-left:auto" class="st ${status}" id="st"><i></i>${esc(T[status])}</span></div>
+  return `<div class="me">👤 <b>${esc(ME.n)}</b>${isVer(ME.u,ME.n)?` <span class="vb" title="${esc(T.vOk)}">✓</span>`:""} <button class="code" data-u="${esc(ME.u)}" style="border:0;background:none;padding:0">#${esc(codeOf(ME.u))}</button> · ${esc(T.crew(ME.c))}<button id="edit">${esc(T.edit)}</button><span style="margin-left:auto" class="st ${status}" id="st"><i></i>${esc(T[status])}</span></div>
   <div class="seg tabs" role="group"><button data-v="pub" aria-pressed="${view==="pub"}">💬 ${esc(T.pub)}${up&&view!=="pub"?`<span class="cnt">${up}</span>`:""}</button><button data-v="dm" aria-pressed="${view==="dm"}">🔒 ${esc(T.priv)}${ud?`<span class="cnt">${ud}</span>`:""}</button></div>`}
 function render(keepInput){
   document.documentElement.lang=lang;document.title=T.ttl+" – Spilatex";
@@ -268,16 +355,16 @@ function render(keepInput){
   if(!ME||editing){M.innerHTML=joinForm(editing);return}
   const ta=$("txt"),hadFocus=ta&&document.activeElement===ta,val=ta?ta.value:null,listEl=$("list"),atBottom=!listEl||listEl.scrollHeight-listEl.scrollTop-listEl.clientHeight<80;
   let body="";
-  if(view==="pub"){const arr=PUB.filter(m=>!BLOCK.has(m.u));
-    body=`<div class="list" id="list">${arr.length?`<p class="note">${esc(T.pubNote)} ${esc(T.rules)}</p>`+bubbles(arr,false):`<div class="empty">💬<br>${esc(T.empty)}<p class="note">${esc(T.pubNote)}</p><p class="note">${esc(T.rules)}</p></div>`}</div>`+bar();
+  if(view==="pub"){const arr=PUB.filter(m=>!BLOCK.has(m.u)&&(!isBan(m.u)||m.mine));
+    body=`<div class="list" id="list">${arr.length?`<p class="note">${esc(T.pubNote)} ${esc(T.rules)}</p><p class="note">${esc(T.vNote)}</p>`+bubbles(arr,false):`<div class="empty">💬<br>${esc(T.empty)}<p class="note">${esc(T.pubNote)}</p><p class="note">${esc(T.rules)}</p></div>`}</div>`+bar();
     READ.pub=Math.max(READ.pub||0,...arr.map(m=>m.time),0)}
   else if(openU){const who=DIR[openU]||{n:"?",c:""},arr=DM[openU]||[];
-    body=`<div class="ch"><button id="cBack" aria-label="←">←</button><div class="av">${esc((who.n||"?").slice(0,1).toUpperCase())}</div><div><b>${esc(who.n)}</b><small>${esc(who.c?T.crew(who.c):"")} · 🔒</small></div></div>
+    body=`<div class="ch"><button id="cBack" aria-label="←">←</button><div class="av">${esc((who.n||"?").slice(0,1).toUpperCase())}</div><button class="who" data-u="${esc(openU)}" style="flex:1;min-width:0;text-align:left;border:0;background:none;color:inherit;padding:0;width:auto;height:auto;font-size:inherit"><b>${nameHtml(openU,who.n,"")}</b><small>${esc(who.c?T.crew(who.c):"")} · 🔒</small></button></div>
       <div class="list" id="list">${arr.length?bubbles(arr,true):`<div class="empty">🔒<br>${esc(T.emptyDm)}</div>`}</div>`+(who.p&&CAN?bar():`<p class="note">${esc(T.noCrypto)}</p>`);
     READ[openU]=Math.max(READ[openU]||0,...arr.map(m=>m.time),0)}
   else{const us=Object.keys(DM).filter(u=>DM[u].length&&!BLOCK.has(u)).sort((a,b)=>DM[b].at(-1).time-DM[a].at(-1).time);
     body=`<div class="list" id="list">${CAN?`<button class="btn main" id="newDm" style="margin-top:0">${esc(T.newDm)}</button>`:`<p class="note">${esc(T.noCrypto)}</p>`}
-      ${us.length?us.map(u=>{const w=DIR[u]||{n:"?"},l=DM[u].at(-1),n=unreadDm(u);return `<button class="conv" data-open="${esc(u)}"><span class="av">${esc((w.n||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(w.n)} <span style="color:var(--mut);font-weight:700;font-size:12px">${esc(w.c?T.crew(w.c):"")}</span></b><small>${l.me?esc(T.you)+": ":""}${esc(l.g?GIFT:l.t)}</small></div>${n?`<span class="cnt">${n}</span>`:`<small style="flex:none">${hm(l.time)}</small>`}</button>`}).join(""):`<div class="empty">🔒<br>${esc(T.noConv)}</div>`}
+      ${us.length?us.map(u=>{const w=DIR[u]||{n:"?"},l=DM[u].at(-1),n=unreadDm(u);return `<button class="conv" data-open="${esc(u)}"><span class="av">${esc((w.n||"?").slice(0,1).toUpperCase())}</span><div><b>${nameHtml(u,w.n,"")} <span style="color:var(--mut);font-weight:700;font-size:12px">${esc(w.c?T.crew(w.c):"")}</span></b><small>${l.me?esc(T.you)+": ":""}${esc(l.g?GIFT:l.t)}</small></div>${n?`<span class="cnt">${n}</span>`:`<small style="flex:none">${hm(l.time)}</small>`}</button>`}).join(""):`<div class="empty">🔒<br>${esc(T.noConv)}</div>`}
       <p class="priv">${esc(T.privNote)}</p>${BLOCK.size?`<p class="note">${esc(T.hidden(BLOCK.size))}</p>`:""}</div>`}
   M.innerHTML=head()+body;
   store.set("chatRead",READ);
@@ -290,7 +377,7 @@ function joinForm(edit){const c0=ME?.c||store.get("crew",null);
   <label class="l">${esc(T.crewL)}</label><div class="seg crews" id="jc" role="group">${[..."ABCDJ"].map(c=>`<button data-c="${c}" aria-pressed="${c===c0}">${esc(c==="J"?T.crew("J"):c)}</button>`).join("")}</div>
   <div class="err" id="jerr" role="alert"></div>
   <button class="btn main" id="jgo">${esc(edit?T.save:T.join)}</button>${edit?`<button class="btn" id="jx">${esc(T.cancel)}</button>`:""}
-  <p class="priv">${esc(T.privNote)}<br>${esc(T.rules)}</p><p class="note" style="font-size:12px;opacity:.8;margin-top:10px">${esc(T.dataN)}</p></div>`}
+  <p class="priv">${esc(T.privNote)}<br>${esc(T.rules)}<br>${esc(T.vNote)}</p>${edit?`<p class="note">${esc(T.renamed)}</p>`:`<p class="note">${esc(T.newPhone)}</p>`}${!CAN?`<p class="err">${esc(T.noSign)}</p>`:""}${ADMK?`<p class="note">${esc(T.admOn)}</p>`:""}<p class="note" style="font-size:12px;opacity:.8;margin-top:10px">${esc(T.dataN)}</p></div>`}
 function grow(t){t.style.height="auto";t.style.height=Math.min(120,t.scrollHeight+2)+"px"}
 function ping(){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
 function sheet(h){$("sheetBox").innerHTML=h;$("sheet").classList.add("open")}
@@ -310,6 +397,14 @@ async function gSearch(q){gQ=q;if(!q.trim()){gRes=null;const el=$("gres");if(el)
     gRes=(j.data||[]).map(x=>{const im=x.images||{},g=okGif((im.fixed_height||im.original||{}).url),s=(im.fixed_width_small||im.fixed_height_small||im.fixed_height||{}).url;return g&&okGif(s)?{g,s}:null}).filter(Boolean)}
   catch(e){gRes="err"}
   const el=$("gres");if(el)el.innerHTML=gResHtml()}
+function personSheet(u){const mine=ME&&u===ME.u,d=mine?{n:ME.n,c:ME.c,p:ME.pub}:(DIR[u]||{}),st=nameState(u,d.n),v=VER[u]||{};
+  let a="";if(ADMK){a=`<div class="adm"><b>👑 ${esc(T.admH)}</b>`+
+    (st==="ok"?`<button class="btn" data-adm="unver" data-au="${esc(u)}">${esc(T.admUnver)}</button>`:`<button class="btn main" data-adm="ver" data-au="${esc(u)}">${esc(T.admVer)}</button>`)+
+    (mine?"":`<button class="btn" data-adm="${v.b?"unban":"ban"}" data-au="${esc(u)}">${esc(v.b?T.admUnban:T.admBan)}</button>`)+`</div>`}
+  sheet(`<h3>${esc(d.n||"?")}${st==="ok"?` <span class="vb">✓</span>`:""}</h3><p>${esc(d.c?T.crew(d.c):"")}${st==="ok"?" · "+esc(T.vOk):""}</p>
+  ${st==="fake"?`<p class="warnN">${esc(T.clash(d.n))}</p>`:st==="dup"?`<p class="warnN y">${esc(T.dup)}${esc(shortC(u))}</p>`:""}
+  <div class="l">${esc(mine?T.myCode:T.code)}</div><div class="bigc">${esc(codeOf(u))}</div><p class="note">${esc(mine?T.codeP:T.codeO)}</p>
+  ${!mine&&d.p&&CAN?`<button class="btn main" data-dm="${esc(u)}">${esc(T.dm)}</button>`:""}${mine?"":`<button class="btn" data-block="${esc(u)}">${esc(BLOCK.has(u)?T.unhide:T.hide)}</button>`}${a}<button class="btn" data-close>${esc(T.cancel)}</button>`)}
 function openConv(u){view="dm";openU=u;store.set("chatView",view);closeSheet();render()}
 
 /* ---------- udalosti ---------- */
@@ -320,11 +415,12 @@ $("main").addEventListener("click",async e=>{
   if(t.closest("#jx")){editing=false;render();return}
   if(t.closest("#jgo")){const n=$("jn").value.trim().replace(/\s+/g," "),c=[...$("jc").children].find(b=>b.getAttribute("aria-pressed")==="true")?.dataset.c;
     if(n.length<2){$("jerr").textContent=T.errName;$("jn").focus();return}if(!c){$("jerr").textContent=T.errCrew;return}
+    {const o=verOwner(n);if(o&&(!ME||o!==ME.u)){$("jerr").textContent=T.nameTaken;$("jn").focus();return}}
     $("jgo").disabled=true;
     if(ME){ME.n=n;ME.c=c}else{ME=await makeMe(n,c);if(!store.get("crew",null))store.set("crew",c)}
     store.set("chatMe",ME);store.set("chatName",n);editing=false;
     try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"chat-join",title:"Chat – nový člen",event:true})}catch(x){}
-    render();connect();announce(true);return}
+    if(ME)noteName(ME.u,n);render();connect();announce(true);return}
   if(t.closest("#edit")){editing=true;render();return}
   const v=t.closest("[data-v]");if(v){view=v.dataset.v;openU=null;store.set("chatView",view);render();return}
   if(t.closest("#gifB")){if(!sending)gifSheet();return}
@@ -332,12 +428,11 @@ $("main").addEventListener("click",async e=>{
     sending=true;try{if(view==="pub")await sendPub(s);else if(openU)await sendDm(openU,s)}finally{sending=false}return}
   const rt=t.closest("[data-retry]");if(rt){const k=rt.dataset.retry;
     if(view==="pub"){const m=PUB.find(x=>x.lid===k);if(m)sendPub(m.t,m)}else if(openU){const m=(DM[openU]||[]).find(x=>x.lid===k);if(m)sendDm(openU,m.t,m)}return}
-  const w=t.closest(".who[data-u]");if(w){const u=w.dataset.u,d=DIR[u]||{};
-    sheet(`<h3>${esc(d.n||"?")}</h3><p>${esc(d.c?T.crew(d.c):"")}</p>${d.p&&CAN?`<button class="btn main" data-dm="${esc(u)}">${esc(T.dm)}</button>`:""}<button class="btn" data-block="${esc(u)}">${esc(BLOCK.has(u)?T.unhide:T.hide)}</button><button class="btn" data-close>${esc(T.cancel)}</button>`);return}
+  const w=t.closest("[data-u]");if(w){personSheet(w.dataset.u);return}
   if(t.closest("#cBack")){openU=null;render();return}
   const o=t.closest("[data-open]");if(o){openConv(o.dataset.open);return}
-  if(t.closest("#newDm")){const us=Object.keys(DIR).filter(u=>DIR[u].p&&!BLOCK.has(u)).sort((a,b)=>DIR[a].n.localeCompare(DIR[b].n));
-    sheet(`<h3>${esc(T.pick)}</h3><p>${esc(T.pickN)}</p><div style="display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow-y:auto">${us.length?us.map(u=>`<button class="conv" data-dm="${esc(u)}"><span class="av">${esc(DIR[u].n.slice(0,1).toUpperCase())}</span><div><b>${esc(DIR[u].n)}</b><small>${esc(T.crew(DIR[u].c))}</small></div></button>`).join(""):`<p class="empty">${esc(T.none)}</p>`}</div><button class="btn" data-close>${esc(T.cancel)}</button>`);return}
+  if(t.closest("#newDm")){const us=Object.keys(DIR).filter(u=>DIR[u].p&&!BLOCK.has(u)&&!isBan(u)).sort((a,b)=>DIR[a].n.localeCompare(DIR[b].n));
+    sheet(`<h3>${esc(T.pick)}</h3><p>${esc(T.pickN)}</p><div style="display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow-y:auto">${us.length?us.map(u=>`<button class="conv" data-dm="${esc(u)}"><span class="av">${esc(DIR[u].n.slice(0,1).toUpperCase())}</span><div><b>${nameHtml(u,DIR[u].n,"")}</b><small>${esc(T.crew(DIR[u].c))}</small></div></button>`).join(""):`<p class="empty">${esc(T.none)}</p>`}</div><button class="btn" data-close>${esc(T.cancel)}</button>`);return}
 });
 $("main").addEventListener("input",e=>{if(e.target.id==="txt"){grow(e.target);store.set("chatDraft",e.target.value)}});
 $("main").addEventListener("keydown",e=>{if(e.target.id==="txt"&&e.key==="Enter"&&!e.shiftKey&&matchMedia("(pointer:fine)").matches){e.preventDefault();$("snd").click()}
@@ -348,6 +443,8 @@ $("sheet").addEventListener("click",e=>{const t=e.target;
   const gt=t.closest("[data-gtab]");if(gt){gTab=gt.dataset.gtab;gifSheet();const f=$("gq")||$("gl");if(f&&gTab!=="our")f.focus();return}
   if(t.closest("#glGo")){const g=linkToGif($("gl").value);if(g)sendGif(g);else $("gerr").textContent=T.gBad;return}
   const d=t.closest("[data-dm]");if(d){openConv(d.dataset.dm);return}
+  const ad=t.closest("[data-adm]");if(ad&&ADMK){const u=ad.dataset.au,k=ad.dataset.adm;closeSheet();
+    admSet(u,k==="ver"?{ok:1,b:0}:k==="unver"?{ok:0}:k==="ban"?{b:1,ok:0}:{b:0});return}
   const b=t.closest("[data-block]");if(b){const u=b.dataset.block;BLOCK.has(u)?BLOCK.delete(u):BLOCK.add(u);save();closeSheet();render()}});
 $("sheet").addEventListener("input",e=>{if(e.target.id==="gq"){clearTimeout(gT);const q=e.target.value;gT=setTimeout(()=>gSearch(q),450)}if(e.target.id==="gl")$("gerr").textContent=""});
 $("sheet").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="gl"){e.preventDefault();$("glGo").click()}if(e.key==="Escape")closeSheet()});
@@ -356,8 +453,12 @@ window.addEventListener("online",connect);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(!es&&!pollT)connect();render(true)}});
 window.addEventListener("pageshow",e=>{if(e.persisted)connect()});
 if(location.hash==="#dm")view="dm";
+{const mh=location.hash.match(/^#adm=([A-Za-z0-9_-]{40,50})$/);if(mh){history.replaceState(null,"",location.pathname+location.search);
+  (async()=>{try{ADMK=mh[1];ADMSIG=null;const k=await sKey({...ADM,d:ADMK}),sg=await sign(k,"t");if(!(await verify(ADM,sg,"t")))throw 0;store.set("chatAdm",ADMK);alert(T.admOn);pubVer(true);render(true)}
+    catch(e){ADMK=store.get("chatAdm",null);ADMSIG=null;alert(T.admBad)}})()}}
 render();
 if(ME){connect();announce(false)}
+pubVer(false);
 </script>
 </body>
 </html>
