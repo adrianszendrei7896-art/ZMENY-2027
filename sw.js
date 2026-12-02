@@ -2,7 +2,7 @@ const C="zmeny-v34";
 const FILES=["./","./index.html","./vyplata.html","./videa.html","./chat.html","./install.html","./manifest.json","./icon-192_1.png","./icon-512_1.png","./icon-maskable_1.png","./apple-touch-icon.png",
 "./video-bale-sk.jpg","./video-bale-en.jpg","./video-cesta-sk.jpg","./video-cesta-en.jpg","./video-obsluha-sk.jpg","./video-obsluha-en.jpg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>{})))));self.skipWaiting()});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("zmeny-")&&x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{
   const r=e.request;if(r.method!=="GET")return;
   const u=new URL(r.url);
