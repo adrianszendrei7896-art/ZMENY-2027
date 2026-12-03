@@ -99,12 +99,14 @@ label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10p
 <div id="sheet" role="dialog" aria-modal="true"><div class="in2" id="sheetBox"></div></div>
 <script>
 "use strict";
-/* Verejný chat + šifrované súkromné správy cez bezplatnú službu ntfy.sh (bez registrácie).
+/* Chat len pre kolegov: kanál aj všetky správy sú zašifrované kódom chatu, ktorý nie je v kóde appky.
+   Bez kódu sa nedá nájsť kanál ani prečítať správy. Prenos ide cez bezplatnú službu ntfy.sh (bez registrácie).
    Server drží správy 12 hodín; appka si ich ukladá v telefóne. Súkromné správy sú šifrované
    (ECDH P-256 + AES-GCM) – kľúč je len v telefóne odosielateľa a adresáta. */
 const SRV=(()=>{try{const q=new URLSearchParams(location.search).get("srv");if(q&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return q}catch(e){}return "https://ntfy.sh"})();
-const ROOM="spilatex27-q7m4x";
-const TP_PUB=ROOM+"-pub",TP_KEY=ROOM+"-key",tpIn=u=>ROOM+"-in-"+u;
+/* Kontrolný odtlačok kódu chatu (PBKDF2 → SHA-256). Samotný kód tu nie je. Zmena kódu = nový odtlačok. */
+const TEAM_CHECK="7495bf5489ba43e5";
+let ROOM=null,TP_PUB=null,TP_KEY=null,TEAMK=null,TEAMOK=false;const tpIn=u=>ROOM+"-in-"+u;
 const MAXLEN=500,KEEP_PUB=400,KEEP_DM=300;
 /* GIFy: vlastný balík v priečinku gif/ + odkazy z GIPHY/Tenor. Ak sem dáš bezplatný GIPHY API kľúč
    (developers.giphy.com), zobrazí sa aj záložka Hľadať. */
@@ -177,6 +179,8 @@ admOn:"👑 Naka-on ang admin mode sa teleponong ito.",admBad:"Hindi wastong adm
 noSign:"Hindi kayang pumirma ng mensahe ng browser na ito, kaya hindi ka makakasulat sa chat dito. Buksan ang app sa mas bagong Chrome o Safari.",banned:"Na-block ka ng admin sa chat.",
 renamed:"Kapag pinalitan mo ang pangalan, mawawala ang ✔ – kailangan kang i-verify ulit ng admin.",newPhone:"Bagong telepono o binurang app = bagong code. Kailangang ulitin ang verification."}};
 for(const l in TX2)Object.assign(TX[l],TX2[l]);
+const TX3={"sk": {"lockH": "🔒 Chat len pre kolegov", "lockP": "Zadaj kód chatu. Dostaneš ho od kolegu alebo od správcu appky.", "lockPh": "napr. ABCD-EFGH-JKLM", "lockGo": "Odomknúť chat", "lockBad": "Nesprávny kód. Skontroluj ho a skús znova.", "lockWait": "Overujem…", "lockN": "Kód nikomu mimo firmy nedávaj. Bez neho sa správy nedajú prečítať.", "dataN": "Tvoje meno a zmenu uvidia ostatní v chate. Všetky správy sú zašifrované kódom chatu – služba ntfy.sh, cez ktorú idú, ich nevie prečítať. Uchováva ich asi 12 hodín. Neoficiálny chat – neprevádzkuje ho spoločnosť Spilatex."}, "en": {"lockH": "🔒 Chat for colleagues only", "lockP": "Enter the chat code. You get it from a colleague or from the app admin.", "lockPh": "e.g. ABCD-EFGH-JKLM", "lockGo": "Unlock chat", "lockBad": "Wrong code. Check it and try again.", "lockWait": "Checking…", "lockN": "Don't give the code to anyone outside the company. Without it, messages can't be read.", "dataN": "Others in the chat will see your name and shift. All messages are encrypted with the chat code – the ntfy.sh service they go through can't read them. It keeps them for about 12 hours. Unofficial chat – not run by Spilatex."}, "uk": {"lockH": "🔒 Чат лише для колег", "lockP": "Введи код чату. Отримаєш його від колеги або адміністратора застосунку.", "lockPh": "напр. ABCD-EFGH-JKLM", "lockGo": "Відкрити чат", "lockBad": "Неправильний код. Перевір і спробуй знову.", "lockWait": "Перевіряю…", "lockN": "Не давай код нікому поза компанією. Без нього повідомлення прочитати неможливо.", "dataN": "Твоє ім'я та зміну бачитимуть інші в чаті. Усі повідомлення зашифровані кодом чату – сервіс ntfy.sh, через який вони йдуть, не може їх прочитати. Зберігає їх приблизно 12 годин. Неофіційний чат – його не веде компанія Spilatex."}, "fil": {"lockH": "🔒 Chat para lang sa mga kasama", "lockP": "Ilagay ang code ng chat. Makukuha mo ito sa kasama o sa admin ng app.", "lockPh": "hal. ABCD-EFGH-JKLM", "lockGo": "Buksan ang chat", "lockBad": "Maling code. Tingnan ulit at subukan muli.", "lockWait": "Sinusuri…", "lockN": "Huwag ibigay ang code sa sinuman sa labas ng kumpanya. Kung wala ito, hindi mababasa ang mga mensahe.", "dataN": "Makikita ng iba sa chat ang pangalan at shift mo. Naka-encrypt ang lahat ng mensahe gamit ang code ng chat – hindi ito mababasa ng serbisyong ntfy.sh na dinadaanan nila. Itinatago nito ang mga ito nang mga 12 oras. Hindi opisyal na chat – hindi pinapatakbo ng Spilatex."}};
+for(const l in TX3)Object.assign(TX[l],TX3[l]);
 
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const $=id=>document.getElementById(id);
@@ -211,6 +215,19 @@ async function shared(p){const k=p.x+p.y;if(KC[k])return KC[k];
   return KC[k]=await crypto.subtle.deriveKey({name:"ECDH",public:pk},await myKey(),{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
 async function enc(p,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await shared(p),new TextEncoder().encode(JSON.stringify(obj)));return {iv:b64(iv),ct:b64(ct)}}
 async function dec(p,iv,ct){const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(iv)},await shared(p),ub64(ct));return JSON.parse(new TextDecoder().decode(pt))}
+/* ---------- kód chatu: z neho sa odvodí tajný kanál a kľúč na šifrovanie všetkých správ ---------- */
+const TE=new TextEncoder();
+const hexOf=a=>[...new Uint8Array(a)].map(b=>b.toString(16).padStart(2,"0")).join("");
+const normCode=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+async function hLbl(l,bits){const a=TE.encode(l),b=new Uint8Array(a.length+bits.length);b.set(a);b.set(bits,a.length);return new Uint8Array(await crypto.subtle.digest("SHA-256",b))}
+async function openTeam(code){code=normCode(code);if(code.length<8||!CAN)return false;
+  const base=await crypto.subtle.importKey("raw",TE.encode(code),"PBKDF2",false,["deriveBits"]);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:TE.encode("spilatex-chat-v3"),iterations:200000,hash:"SHA-256"},base,256));
+  if(hexOf(await hLbl("chk|",bits)).slice(0,16)!==TEAM_CHECK)return false;
+  ROOM="spx-"+hexOf(await hLbl("room|",bits)).slice(0,24);TP_PUB=ROOM+"-pub";TP_KEY=ROOM+"-key";
+  TEAMK=await crypto.subtle.importKey("raw",await hLbl("aes|",bits),{name:"AES-GCM"},false,["encrypt","decrypt"]);TEAMOK=true;return true}
+async function tEnc(str){const iv=crypto.getRandomValues(new Uint8Array(12));return {e:1,iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:"AES-GCM",iv},TEAMK,TE.encode(str)))}}
+async function tDec(w){return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(w.iv)},TEAMK,ub64(w.ct)))}
 /* ---------- podpisy (ECDSA P-256) – nikto sa nemôže vydávať za iného ---------- */
 const SK={};let MYSIG=null,ADMSIG=null;
 async function vKey(p){return SK[p.x]||(SK[p.x]=await crypto.subtle.importKey("jwk",{kty:"EC",crv:"P-256",x:p.x,y:p.y,ext:true},{name:"ECDSA",namedCurve:"P-256"},false,["verify"]))}
@@ -249,7 +266,8 @@ const okCrew=c=>"ABCDJ".includes(c)&&c.length===1;
 async function onMsg(m){
   if(!m||m.event!=="message"||!m.id||SEEN.has(m.id))return false;
   SEEN.add(m.id);if(m.time>SINCE)SINCE=m.time;
-  let d;try{d=JSON.parse(m.message)}catch(e){return false}
+  if(!TEAMOK)return false;
+  let d;try{const w=JSON.parse(m.message);if(!w||w.e!==1||typeof w.iv!=="string"||typeof w.ct!=="string")return false;d=JSON.parse(await tDec(w))}catch(e){return false}  // bez kódu chatu = nečitateľné
   if(!d||d.v!==1||!CAN||typeof d.s!=="string")return false;               // bez podpisu = zahodiť
   const sig=d.s;delete d.s;const str=m.topic+"\n"+JSON.stringify(d);
   if(typeof d.ts!=="number"||Math.abs(d.ts/1e3-m.time)>900)return false;   // ochrana proti znovuposlaniu starej správy
@@ -282,7 +300,7 @@ function since(){return SINCE?String(Math.max(0,SINCE-5)):"all"}
 function setStatus(s){status=s;const el=$("st");if(el){el.className="st "+s;el.innerHTML=`<i></i>${esc(T[s])}`}}
 let dirty=false,rt=null;function changed(){dirty=true;clearTimeout(rt);rt=setTimeout(()=>{if(dirty){dirty=false;save();render(true)}},60)}
 function connect(){
-  clearTimeout(retry);clearTimeout(pollT);if(es){es.close();es=null}
+  if(!TEAMOK)return;clearTimeout(retry);clearTimeout(pollT);if(es){es.close();es=null}
   if(!navigator.onLine){setStatus("off");retry=setTimeout(connect,5000);return}
   if(useSSE){
     es=new EventSource(`${SRV}/${topics()}/sse?since=${since()}`);
@@ -297,19 +315,19 @@ async function poll(){
   pollT=setTimeout(poll,document.hidden?60000:8000)}
 
 /* ---------- posielanie ---------- */
-async function post(topic,obj,adm){obj={...obj,ts:Date.now()};for(const k in obj)if(obj[k]===undefined)delete obj[k];
+async function post(topic,obj,adm){if(!TEAMOK)throw new Error("locked");obj={...obj,ts:Date.now()};for(const k in obj)if(obj[k]===undefined)delete obj[k];
   obj.s=adm?await signAdm(topic+"\n"+JSON.stringify(obj)):await signMe(topic+"\n"+JSON.stringify(obj));
-  const r=await fetch(`${SRV}/${topic}`,{method:"POST",body:JSON.stringify(obj)});if(!r.ok)throw new Error("HTTP "+r.status)}
+  const r=await fetch(`${SRV}/${topic}`,{method:"POST",body:JSON.stringify(await tEnc(JSON.stringify(obj)))});if(!r.ok)throw new Error("HTTP "+r.status)}
 /* správca rozosiela podpísaný zoznam overených (po 25), aby ho mali aj noví – server drží správy len 12 h */
-async function pubVer(force){if(!ADMK||!CAN)return;const last=store.get("chatVerAnn",0);if(!force&&Date.now()-last<3*36e5)return;
+async function pubVer(force){if(!ADMK||!CAN||!TEAMOK)return;const last=store.get("chatVerAnn-"+ROOM,0);if(!force&&Date.now()-last<3*36e5)return;
   const all=Object.entries(VER).map(([u,v])=>[u,v.n,v.c,v.ok,v.b,v.t]);
-  try{for(let i=0;i<all.length;i+=25)await post(TP_KEY,{v:1,k:"ver",l:all.slice(i,i+25)},true);store.set("chatVerAnn",Date.now())}catch(e){}}
+  try{for(let i=0;i<all.length;i+=25)await post(TP_KEY,{v:1,k:"ver",l:all.slice(i,i+25)},true);store.set("chatVerAnn-"+ROOM,Date.now())}catch(e){}}
 async function admSet(u,ch){const d=DIR[u]||(ME&&u===ME.u?{n:ME.n,c:ME.c}:{n:"?",c:""});const o=VER[u]||{ok:0,b:0};
   VER[u]={n:d.n,c:d.c,ok:o.ok,b:o.b,...ch,t:Date.now()};store.set("chatVer",VER);
   try{await post(TP_KEY,{v:1,k:"ver",l:[[u,VER[u].n,VER[u].c,VER[u].ok,VER[u].b,VER[u].t]]},true)}catch(e){}render(true)}
 const mePart=()=>({v:1,n:ME.n,c:ME.c,u:ME.u,p:ME.pub||undefined});
-async function announce(force){if(!ME)return;const last=store.get("chatAnn",0);if(!force&&Date.now()-last<6*36e5)return;
-  try{await post(TP_KEY,{...mePart(),k:"key"});store.set("chatAnn",Date.now())}catch(e){}}
+async function announce(force){if(!ME)return;const last=store.get("chatAnn-"+ROOM,0);if(!force&&Date.now()-last<6*36e5)return;
+  try{await post(TP_KEY,{...mePart(),k:"key"});store.set("chatAnn-"+ROOM,Date.now())}catch(e){}}
 async function sendPub(t,old,g){
   const lid=old?.lid||Math.random().toString(36).slice(2);if(old)g=old.g;
   if(old){delete old.fail}else PUB.push({lid,id:"l"+lid,time:Date.now()/1e3,u:ME.u,n:ME.n,c:ME.c,t,g:g||undefined,mine:true});
@@ -352,6 +370,7 @@ function render(keepInput){
   $("back").textContent=T.back;$("ttl").textContent=T.ttl;
   for(const b of $("lang").children)b.setAttribute("aria-pressed",b.dataset.l===lang);
   const M=$("main");
+  if(!TEAMOK){M.innerHTML=lockForm();return}
   if(!ME||editing){M.innerHTML=joinForm(editing);return}
   const ta=$("txt"),hadFocus=ta&&document.activeElement===ta,val=ta?ta.value:null,listEl=$("list"),atBottom=!listEl||listEl.scrollHeight-listEl.scrollTop-listEl.clientHeight<80;
   let body="";
@@ -378,6 +397,14 @@ function joinForm(edit){const c0=ME?.c||store.get("crew",null);
   <div class="err" id="jerr" role="alert"></div>
   <button class="btn main" id="jgo">${esc(edit?T.save:T.join)}</button>${edit?`<button class="btn" id="jx">${esc(T.cancel)}</button>`:""}
   <p class="priv">${esc(T.privNote)}<br>${esc(T.rules)}<br>${esc(T.vNote)}</p>${edit?`<p class="note">${esc(T.renamed)}</p>`:`<p class="note">${esc(T.newPhone)}</p>`}${!CAN?`<p class="err">${esc(T.noSign)}</p>`:""}${ADMK?`<p class="note">${esc(T.admOn)}</p>`:""}<p class="note" style="font-size:12px;opacity:.8;margin-top:10px">${esc(T.dataN)}</p></div>`}
+function lockForm(){return `<div class="card"><h2>${esc(T.lockH)}</h2><p>${esc(T.lockP)}</p>
+  <input class="in" id="kc" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${esc(T.lockPh)}">
+  <div class="err" id="kerr" role="alert"></div><button class="btn main" id="kgo">${esc(T.lockGo)}</button>
+  ${!CAN?`<p class="err">${esc(T.noSign)}</p>`:""}<p class="note">${esc(T.lockN)}</p></div>`}
+async function tryCode(c,fromLink){const b=$("kgo");if(b){b.disabled=true;b.textContent=T.lockWait}
+  let ok=false;try{ok=await openTeam(c)}catch(e){}
+  if(ok){store.set("chatCode",normCode(c));render();if(ME){connect();announce(true)}pubVer(false);return}
+  if(b){b.disabled=false;b.textContent=T.lockGo}const er=$("kerr");if(er&&!fromLink)er.textContent=T.lockBad}
 function grow(t){t.style.height="auto";t.style.height=Math.min(120,t.scrollHeight+2)+"px"}
 function ping(){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
 function sheet(h){$("sheetBox").innerHTML=h;$("sheet").classList.add("open")}
@@ -411,6 +438,7 @@ function openConv(u){view="dm";openU=u;store.set("chatView",view);closeSheet();r
 $("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;T=TX[lang];store.set("lang",lang);render(true)});
 $("main").addEventListener("click",async e=>{
   const t=e.target;
+  if(t.closest("#kgo")){tryCode($("kc").value);return}
   const cb=t.closest("#jc button");if(cb){for(const b of $("jc").children)b.setAttribute("aria-pressed",b===cb);return}
   if(t.closest("#jx")){editing=false;render();return}
   if(t.closest("#jgo")){const n=$("jn").value.trim().replace(/\s+/g," "),c=[...$("jc").children].find(b=>b.getAttribute("aria-pressed")==="true")?.dataset.c;
@@ -436,7 +464,8 @@ $("main").addEventListener("click",async e=>{
 });
 $("main").addEventListener("input",e=>{if(e.target.id==="txt"){grow(e.target);store.set("chatDraft",e.target.value)}});
 $("main").addEventListener("keydown",e=>{if(e.target.id==="txt"&&e.key==="Enter"&&!e.shiftKey&&matchMedia("(pointer:fine)").matches){e.preventDefault();$("snd").click()}
-  if(e.target.id==="jn"&&e.key==="Enter")$("jgo").click()});
+  if(e.target.id==="jn"&&e.key==="Enter")$("jgo").click();
+  if(e.target.id==="kc"&&e.key==="Enter")$("kgo").click()});
 $("sheet").addEventListener("click",e=>{const t=e.target;
   if(t===$("sheet")||t.closest("[data-close]")){closeSheet();return}
   const gb=t.closest("[data-gif]");if(gb){sendGif(gb.dataset.gif);return}
@@ -457,8 +486,11 @@ if(location.hash==="#dm")view="dm";
   (async()=>{try{ADMK=mh[1];ADMSIG=null;const k=await sKey({...ADM,d:ADMK}),sg=await sign(k,"t");if(!(await verify(ADM,sg,"t")))throw 0;store.set("chatAdm",ADMK);alert(T.admOn);pubVer(true);render(true)}
     catch(e){ADMK=store.get("chatAdm",null);ADMSIG=null;alert(T.admBad)}})()}}
 render();
-if(ME){connect();announce(false)}
-pubVer(false);
+(async()=>{const hk=location.hash.match(/^#k=([A-Za-z0-9-]{8,40})$/);if(hk)history.replaceState(null,"",location.pathname+location.search);
+  const c=hk?hk[1]:store.get("chatCode",null);if(!c||!CAN)return;
+  let ok=false;try{ok=await openTeam(c)}catch(e){}
+  if(!ok){if(!hk)store.set("chatCode",null);return}
+  store.set("chatCode",normCode(c));render();if(ME){connect();announce(false)}pubVer(false)})();
 </script>
 </body>
 </html>
