@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nainštaluj si appku Spilatex</title>
-<meta name="description" content="Rozpis zmien, výplata, obedy, zaškoľovacie videá a chat s kolegami – appka Spilatex do telefónu.">
-<meta property="og:title" content="📲 Appka Spilatex – nainštaluj si ju">
-<meta property="og:description" content="Rozpis zmien, výplata, obedy, videá a chat s kolegami. Ťukni a nainštaluj.">
-<meta property="og:image" content="https://adrianszendrei7896-art.github.io/ZMENY-2027/icon-512_1.png?v=3">
+<title>Nainštaluj si appku Moje zmeny</title>
+<meta name="description" content="Rozpis zmien do telefónu – appka Moje zmeny.">
+<meta property="og:title" content="📲 Appka Moje zmeny – nainštaluj si ju">
+<meta property="og:description" content="Rozpis zmien v telefóne. Ťukni a nainštaluj.">
+<meta property="og:image" content="https://adrianszendrei7896-art.github.io/ZMENY-2027/icon-512_1.png?v=4">
 <meta property="og:url" content="https://adrianszendrei7896-art.github.io/ZMENY-2027/install.html">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1c2433">
 <link rel="manifest" href="manifest.json?v=4">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Spilatex">
+<meta name="apple-mobile-web-app-title" content="Moje zmeny">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#1c2433;--card:#263149;--deep:#151c28;--line:#34425e;--ink:#e8edf5;--mut:#8a97ad;--mint:#3ee6b8;--mintT:#0d2a22}
@@ -48,7 +48,7 @@ ol li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:
 <body>
 <div class="app">
   <div class="lang" id="lang"><button data-l="sk">SK</button><button data-l="en">EN</button><button data-l="uk">UA</button><button data-l="fil">FIL</button></div>
-  <div class="logo"><img src="icon-192_1.png?v=3" alt=""><div><h1 id="h1"></h1></div></div>
+  <div class="logo"><img src="icon-192_1.png?v=4" alt=""><div><h1 id="h1"></h1></div></div>
   <p class="sub" id="sub"></p>
   <div id="box"></div>
 </div>
@@ -57,40 +57,40 @@ ol li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:
 "use strict";
 const APP=new URL("./",location.href).href, HERE=location.href.split("#")[0];
 const TX={
-sk:{h1:"Appka Spilatex",sub:"Rozpis zmien, výplata, obedy, zaškoľovacie videá a chat s kolegami.",
+sk:{h1:"Appka Moje zmeny",sub:"Rozpis zmien v telefóne.",
  iabH:"Najprv otvor stránku v prehliadači",iabBtn:"Otvoriť v prehliadači",
  iabAnd:["Ťukni na tlačidlo hore.","Ak sa nič nestane: vpravo hore ťukni na <span class=k>⋮</span> a vyber <span class=k>Otvoriť v Chrome</span> / <span class=k>Otvoriť v prehliadači</span>."],
  iabIos:["Ťukni na tlačidlo hore.","Ak sa nič nestane: vpravo hore (alebo dole) ťukni na <span class=k>⋯</span> a vyber <span class=k>Otvoriť v Safari</span> / <span class=k>Otvoriť v prehliadači</span>."],
  inst:"📲 Inštalovať appku",instH:"Ako nainštalovať",
- and:["Vpravo hore ťukni na <span class=k>⋮</span>.","Vyber <span class=k>Inštalovať aplikáciu</span> alebo <span class=k>Pridať na plochu</span>.","Potvrď <span class=k>Inštalovať</span>. Appka Spilatex bude na ploche."],
- ios:["Dole ťukni na <span class=k>Zdieľať ⬆</span> (v novom iOS najprv na <span class=k>⋯</span>).","Posuň nižšie a vyber <span class=k>Pridať na plochu</span>.","Vpravo hore ťukni <span class=k>Pridať</span>. Appka Spilatex bude na ploche."],
+ and:["Vpravo hore ťukni na <span class=k>⋮</span>.","Vyber <span class=k>Inštalovať aplikáciu</span> alebo <span class=k>Pridať na plochu</span>.","Potvrď <span class=k>Inštalovať</span>. Appka Moje zmeny bude na ploche."],
+ ios:["Dole ťukni na <span class=k>Zdieľať ⬆</span> (v novom iOS najprv na <span class=k>⋯</span>).","Posuň nižšie a vyber <span class=k>Pridať na plochu</span>.","Vpravo hore ťukni <span class=k>Pridať</span>. Appka Moje zmeny bude na ploche."],
  iosOther:"Na iPhone sa appka dá nainštalovať len zo Safari. Skopíruj odkaz a otvor ho v Safari.",copy:"📋 Skopírovať odkaz",copied:"✓ Skopírované",
  done:"✅ Appka je nainštalovaná – nájdeš ju na ploche.",open:"Otvoriť appku bez inštalácie →",openApp:"Otvoriť appku"},
-en:{h1:"Spilatex app",sub:"Shift schedule, pay, meals, training videos and chat with colleagues.",
+en:{h1:"Moje zmeny app",sub:"Your shift schedule on your phone.",
  iabH:"First open the page in your browser",iabBtn:"Open in browser",
  iabAnd:["Tap the button above.","If nothing happens: tap <span class=k>⋮</span> at the top right and choose <span class=k>Open in Chrome</span> / <span class=k>Open in browser</span>."],
  iabIos:["Tap the button above.","If nothing happens: tap <span class=k>⋯</span> at the top (or bottom) right and choose <span class=k>Open in Safari</span> / <span class=k>Open in browser</span>."],
  inst:"📲 Install the app",instH:"How to install",
- and:["Tap <span class=k>⋮</span> at the top right.","Choose <span class=k>Install app</span> or <span class=k>Add to Home screen</span>.","Confirm <span class=k>Install</span>. Spilatex will be on your home screen."],
- ios:["Tap <span class=k>Share ⬆</span> at the bottom (on new iOS first tap <span class=k>⋯</span>).","Scroll down and choose <span class=k>Add to Home Screen</span>.","Tap <span class=k>Add</span> at the top right. Spilatex will be on your home screen."],
+ and:["Tap <span class=k>⋮</span> at the top right.","Choose <span class=k>Install app</span> or <span class=k>Add to Home screen</span>.","Confirm <span class=k>Install</span>. Moje zmeny will be on your home screen."],
+ ios:["Tap <span class=k>Share ⬆</span> at the bottom (on new iOS first tap <span class=k>⋯</span>).","Scroll down and choose <span class=k>Add to Home Screen</span>.","Tap <span class=k>Add</span> at the top right. Moje zmeny will be on your home screen."],
  iosOther:"On iPhone the app can only be installed from Safari. Copy the link and open it in Safari.",copy:"📋 Copy link",copied:"✓ Copied",
  done:"✅ The app is installed – find it on your home screen.",open:"Open the app without installing →",openApp:"Open the app"},
-uk:{h1:"Застосунок Spilatex",sub:"Графік змін, зарплата, обіди, навчальні відео та чат з колегами.",
+uk:{h1:"Застосунок Moje zmeny",sub:"Графік змін у телефоні.",
  iabH:"Спершу відкрий сторінку в браузері",iabBtn:"Відкрити в браузері",
  iabAnd:["Торкнись кнопки вгорі.","Якщо нічого не сталося: торкнись <span class=k>⋮</span> угорі праворуч і вибери <span class=k>Відкрити в Chrome</span> / <span class=k>Відкрити в браузері</span>."],
  iabIos:["Торкнись кнопки вгорі.","Якщо нічого не сталося: торкнись <span class=k>⋯</span> угорі (або внизу) праворуч і вибери <span class=k>Відкрити в Safari</span> / <span class=k>Відкрити в браузері</span>."],
  inst:"📲 Встановити застосунок",instH:"Як встановити",
- and:["Торкнись <span class=k>⋮</span> угорі праворуч.","Вибери <span class=k>Встановити застосунок</span> або <span class=k>Додати на головний екран</span>.","Підтверди <span class=k>Встановити</span>. Spilatex з'явиться на екрані."],
- ios:["Торкнись <span class=k>Поділитися ⬆</span> внизу (у новій iOS спершу <span class=k>⋯</span>).","Прокрути нижче і вибери <span class=k>На початковий екран</span>.","Торкнись <span class=k>Додати</span> угорі праворуч. Spilatex з'явиться на екрані."],
+ and:["Торкнись <span class=k>⋮</span> угорі праворуч.","Вибери <span class=k>Встановити застосунок</span> або <span class=k>Додати на головний екран</span>.","Підтверди <span class=k>Встановити</span>. Moje zmeny з'явиться на екрані."],
+ ios:["Торкнись <span class=k>Поділитися ⬆</span> внизу (у новій iOS спершу <span class=k>⋯</span>).","Прокрути нижче і вибери <span class=k>На початковий екран</span>.","Торкнись <span class=k>Додати</span> угорі праворуч. Moje zmeny з'явиться на екрані."],
  iosOther:"На iPhone застосунок можна встановити лише з Safari. Скопіюй посилання та відкрий його в Safari.",copy:"📋 Копіювати посилання",copied:"✓ Скопійовано",
  done:"✅ Застосунок встановлено – він на головному екрані.",open:"Відкрити без встановлення →",openApp:"Відкрити застосунок"},
-fil:{h1:"Spilatex app",sub:"Iskedyul ng shift, sahod, pagkain, training video at chat sa mga kasama.",
+fil:{h1:"Moje zmeny app",sub:"Iskedyul ng shift sa iyong telepono.",
  iabH:"Buksan muna ang page sa browser",iabBtn:"Buksan sa browser",
  iabAnd:["I-tap ang button sa itaas.","Kung walang nangyari: i-tap ang <span class=k>⋮</span> sa kanang itaas at piliin ang <span class=k>Open in Chrome</span> / <span class=k>Buksan sa browser</span>."],
  iabIos:["I-tap ang button sa itaas.","Kung walang nangyari: i-tap ang <span class=k>⋯</span> sa kanang itaas (o ibaba) at piliin ang <span class=k>Open in Safari</span> / <span class=k>Buksan sa browser</span>."],
  inst:"📲 I-install ang app",instH:"Paano i-install",
- and:["I-tap ang <span class=k>⋮</span> sa kanang itaas.","Piliin ang <span class=k>Install app</span> o <span class=k>Add to Home screen</span>.","Kumpirmahin ang <span class=k>Install</span>. Nasa home screen na ang Spilatex."],
- ios:["I-tap ang <span class=k>Share ⬆</span> sa ibaba (sa bagong iOS, i-tap muna ang <span class=k>⋯</span>).","Mag-scroll pababa at piliin ang <span class=k>Add to Home Screen</span>.","I-tap ang <span class=k>Add</span> sa kanang itaas. Nasa home screen na ang Spilatex."],
+ and:["I-tap ang <span class=k>⋮</span> sa kanang itaas.","Piliin ang <span class=k>Install app</span> o <span class=k>Add to Home screen</span>.","Kumpirmahin ang <span class=k>Install</span>. Nasa home screen na ang Moje zmeny."],
+ ios:["I-tap ang <span class=k>Share ⬆</span> sa ibaba (sa bagong iOS, i-tap muna ang <span class=k>⋯</span>).","Mag-scroll pababa at piliin ang <span class=k>Add to Home Screen</span>.","I-tap ang <span class=k>Add</span> sa kanang itaas. Nasa home screen na ang Moje zmeny."],
  iosOther:"Sa iPhone, sa Safari lang mai-install ang app. Kopyahin ang link at buksan ito sa Safari.",copy:"📋 Kopyahin ang link",copied:"✓ Nakopya",
  done:"✅ Naka-install na ang app – nasa home screen mo.",open:"Buksan ang app nang hindi ini-install →",openApp:"Buksan ang app"}};
 
